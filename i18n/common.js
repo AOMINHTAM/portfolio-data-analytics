@@ -36,6 +36,7 @@ window.__I18N_VI__.common = {
   // Case study bottom prev/next titles
   "AWS Event-Driven ELT (V5)": "AWS Event-Driven ELT (V5)",
   "AWS Event-Driven ELT (V5.0.1)": "AWS Event-Driven ELT (V5.0.1)",
+  "AWS Event-Driven ELT (V5.4.0)": "AWS Event-Driven ELT (V5.4.0)",
   "Snowflake &amp; dbt Cloud ELT": "Cloud ELT Snowflake &amp; dbt",
   "Customer 360 &amp; RFM Segmentation": "Customer 360 &amp; Phân khúc RFM",
   "Product &amp; Conversion Funnel": "Hiệu suất Sản phẩm &amp; Phễu Chuyển đổi",

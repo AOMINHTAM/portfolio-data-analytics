@@ -1,6 +1,6 @@
 # 🌐 Ao Minh Tâm — Data & Analytics Engineering Portfolio
 
-Personal portfolio website of **Ao Minh Tâm** (Third-Year IT Undergraduate at HCMUNRE, open to **Data Intern** roles with a strong passion for **Analytics Engineering**), showcasing **Data Engineering** (AWS CloudFormation IaC, Event-Driven ELT V5.0.1, Snowflake, dbt, Airflow 3) and **Data Analytics** case studies (RFM, Conversion Funnels, Cohort Retention, Sankey Flows, Market Basket, Pareto ABC).
+Personal portfolio website of **Ao Minh Tâm** (Third-Year IT Undergraduate at HCMUNRE, open to **Data Intern** roles with a strong passion for **Analytics Engineering**), showcasing **Data Engineering** (AWS CloudFormation IaC, Event-Driven ELT V5.4.0, MetricFlow Semantic Layer, Redshift + DuckDB Dual-Target, Snowflake, dbt, Airflow 3) and **Data Analytics** case studies (RFM, Conversion Funnels, Cohort Retention, Sankey Flows, Market Basket, Pareto ABC).
 
 🔗 **Live Website:** https://aominhtam-portfolio.vercel.app/  
 📄 **Public Resume (PDF):** [assets/Ao-Minh-Tam-Resume.pdf](assets/Ao-Minh-Tam-Resume.pdf)  
@@ -32,7 +32,7 @@ Personal portfolio website of **Ao Minh Tâm** (Third-Year IT Undergraduate at H
 
 | Project | Track & Focus | Dataset & Scale | Stack |
 | :--- | :--- | :--- | :--- |
-| **[aws-data-pipeline](https://github.com/AOMINHTAM/aws-data-pipeline)** | Data Engineering (`V5.0.1` IaC & Event-Driven ELT) | Olist Kaggle (`99,441` orders, Sep 2016–Oct 2018) | AWS CloudFormation, S3, SQS + DLQ, CloudWatch, SNS, Redshift Serverless, Airflow 3 (`AssetWatcher`), dbt Core |
+| **[aws-data-pipeline](https://github.com/AOMINHTAM/aws-data-pipeline)** | Data Engineering (`V5.4.0` CloudOps, Star Schema & MetricFlow) | Olist Kaggle (`99,441` orders, `96,096` unique buyers, `112,650` items) | AWS CloudFormation, S3, SQS + DLQ, CloudWatch, SNS, Redshift Serverless, DuckDB ($0), Airflow 3 (`AssetWatcher`), dbt Core + MetricFlow (`161` tests, `36` metrics) |
 | **[dbt-snowflake-data-pipeline](https://github.com/AOMINHTAM/dbt-snowflake-data-pipeline)** | Data Engineering (Cloud ELT & Star Schema) | Snowflake TPC-H Sample Data | Snowflake, dbt Core, Apache Airflow (Cosmos), Docker |
 | **[customer-rfm-segmentation-analysis](https://github.com/AOMINHTAM/customer-rfm-segmentation-analysis)** | Data Analytics (Customer 360 & RFM) | Simulated E-Commerce (`51,290` line-items / `25,728` orders / `17,415` customers, 2020–2023) | Python, Pandas, NumPy, Squarify, Seaborn |
 | **[product-conversion-funnel-analysis](https://github.com/AOMINHTAM/product-conversion-funnel-analysis)** | Data Analytics (Funnel Diagnostics) | Maven Fuzzy Factory (`32,313` orders, `472,871` sessions, 2012–2015) | Python, Pandas, Plotly Funnel, Seaborn |

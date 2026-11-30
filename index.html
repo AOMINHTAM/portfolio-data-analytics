@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Ao Minh Tâm — Data and Analytics Engineer Portfolio Banner" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ao Minh Tâm | Data &amp; Analytics Engineer" />
-  <meta name="twitter:description" content="Portfolio showcasing Event-Driven AWS Cloud ELT Pipelines (V5.0.1), Dimensional Modeling, and E-Commerce Behavioral Analytics." />
+  <meta name="twitter:description" content="Portfolio showcasing Event-Driven AWS Cloud ELT Pipelines (V5.4.0), MetricFlow Semantic Layer, Dimensional Modeling, and E-Commerce Analytics." />
   <meta name="twitter:image" content="https://aominhtam-portfolio.vercel.app/images/og-cover.png" />
 
   <!-- Favicon Branding -->
@@ -343,7 +343,7 @@
             <span class="pulse-dot"></span>
             <span class="pipeline-pulse-title">LIVE ELT FLOW &bull; EVENT-DRIVEN ARCHITECTURE</span>
           </span>
-          <a href="projects/aws-data-pipeline.html" class="pipeline-pulse-link">Inspect V5.0.1 &rarr;</a>
+          <a href="projects/aws-data-pipeline.html" class="pipeline-pulse-link">Inspect V5.4.0 &rarr;</a>
         </div>
         <div class="pipeline-track" aria-label="Pipeline stages">
           <button type="button" class="pipeline-node is-active" data-pipeline-node="s3" aria-pressed="true">
@@ -419,12 +419,12 @@
               <div class="tech-tags">
                 <span>AWS CloudFormation (IaC)</span>
                 <span>CloudWatch Alarms, SNS &amp; IAM</span>
-                <span>Snowflake Data Cloud</span>
+                <span>Snowflake &amp; DuckDB ($0 Target)</span>
               </div>
             </div>
           </div>
           <div class="skill-applied">
-            <strong>Applied in:</strong> AWS E-Commerce Event-Driven ELT (V5.0.1) &amp; Snowflake Cloud ELT Pipeline
+            <strong>Applied in:</strong> AWS E-Commerce Event-Driven ELT (V5.4.0) &amp; Snowflake Cloud ELT Pipeline
           </div>
         </div>
         <div class="card skill-card">
@@ -435,7 +435,7 @@
               <span class="skill-tier-label">Hands-on</span>
               <div class="tech-tags">
                 <span>Apache Airflow 3 (AssetWatcher, Cosmos)</span>
-                <span>dbt Core (Incremental, Schema Tests)</span>
+                <span>dbt Core (MetricFlow, 161 Tests)</span>
                 <span>Kimball Star Schema &amp; Medallion</span>
               </div>
             </div>
@@ -443,7 +443,7 @@
               <span class="skill-tier-label working">Working Knowledge</span>
               <div class="tech-tags">
                 <span>Docker &amp; Ubuntu WSL2</span>
-                <span>GitHub Actions CI (Ruff, cfn-lint)</span>
+                <span>GitHub Actions CI (Ruff, cfn-lint, SQLFluff)</span>
                 <span>Unit Testing (Unittest / Pytest)</span>
               </div>
             </div>
@@ -476,14 +476,14 @@
           <div class="project-flip-inner">
             <div class="project-flip-face project-flip-front">
               <div class="project-flip-top">
-                <div class="project-badge">FLAGSHIP DE &bull; V5.0.1 (OCT – NOV 2026)</div>
+                <div class="project-badge">FLAGSHIP DE &bull; V5.4.0 (OCT – NOV 2026)</div>
                 <div class="project-flip-main">
                   <div class="project-flip-media">
-                  <img src="images/aws/architecture_v5_1.png" alt="AWS E-Commerce Data Pipeline V5.0.1 System Architecture Diagram" width="3720" height="2010" loading="lazy" />
-                </div>
-                <div class="project-flip-copy">
+                    <img src="images/aws/architecture_v5_1.png" alt="AWS E-Commerce Data Pipeline V5.4.0 System Architecture Diagram" width="2480" height="1240" loading="lazy" />
+                  </div>
+                  <div class="project-flip-copy">
                     <h3>AWS E-Commerce Modern Data Pipeline</h3>
-                <p class="project-hook">Turned 9 fragmented CSVs (<strong>99,441</strong> orders) into trusted BI datasets at <strong>$0</strong> idle compute.</p>
+                    <p class="project-hook">Turned 9 raw Olist CSVs (<strong>99,441</strong> orders) into a 2-Fact/3-Dim Star Schema &amp; <strong>36</strong> MetricFlow KPIs at <strong>$0</strong> idle compute.</p>
                   </div>
                 </div>
               </div>
@@ -491,8 +491,8 @@
                 <div class="tech-tags">
                   <span>AWS CloudFormation</span>
                   <span>S3 / SQS + DLQ</span>
-                  <span>Redshift Serverless</span>
-                  <span>Airflow 3 &amp; dbt</span>
+                  <span>Redshift &amp; DuckDB</span>
+                  <span>Airflow 3 &amp; dbt MetricFlow</span>
                 </div>
                 <div class="project-flip-hint">Hover to reveal details &#8635;</div>
               </div>
@@ -500,14 +500,14 @@
 
             <div class="project-flip-face project-flip-back">
               <div class="project-flip-back-head">
-                <div class="project-badge">FLAGSHIP DE &bull; V5.0.1</div>
+                <div class="project-badge">FLAGSHIP DE &bull; V5.4.0</div>
                 <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
               </div>
               <h4>AWS E-Commerce Modern Data Pipeline</h4>
               <ul class="project-bullets">
-                <li><strong>Problem:</strong> Raw CSVs, late reviews, and per-order ID resets distorted LTV and SLA reports, while cron polling wasted budget.</li>
-                <li><strong>Approach:</strong> Built an event-driven CloudFormation pipeline (S3 &rarr; SQS &rarr; Airflow 3 &rarr; Redshift &rarr; dbt) with safe atomic loads.</li>
-                <li><strong>Business Value:</strong> Delivered 3 Star Schema marts &amp; 4 BI CSVs at <strong>$0</strong> idle cost, backed by CloudWatch/SNS alerts, 11 dbt tests &amp; <code>21/21</code> unit tests (Docker).</li>
+                <li><strong>Problem:</strong> Raw CSVs, late reviews, and per-order ID resets distorted LTV and SLA tracking, while cron polling wasted budget.</li>
+                <li><strong>Approach:</strong> Built an event-driven CloudFormation pipeline (S3 &rarr; SQS &rarr; Airflow 3 &rarr; Redshift &amp; DuckDB) with <strong>36</strong> MetricFlow KPIs &amp; 3-stage SLAs.</li>
+                <li><strong>Business Value:</strong> Delivered 2-Fact/3-Dim Star Schema marts (<strong>96,096</strong> buyers) &amp; 4 BI CSVs at <strong>$0</strong> idle cost, guarded by CloudWatch/SNS, <strong>161</strong> dbt tests &amp; <code>28/28</code> unit tests (Docker).</li>
               </ul>
               <div class="project-links">
                 <a href="projects/aws-data-pipeline.html" class="btn btn-amber btn-sm" data-case-slug="aws-data-pipeline">Read Case Study &rarr;</a>

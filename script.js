@@ -458,7 +458,7 @@ function renderProjectsVisibility(animateTransition) {
           "Đang hiển thị các phân tích <strong>Data Analytics</strong> về Vòng đời Khách hàng, Phễu Chuyển đổi &amp; Giỏ hàng.";
       } else if (currentFilter === "de") {
         projectsIntro.innerHTML =
-          "Đang hiển thị <strong>2 dự án Data Engineering</strong> (AWS Event-Driven ELT V5.0.1 &amp; Snowflake Cloud ELT).";
+          "Đang hiển thị <strong>2 dự án Data Engineering</strong> (AWS Event-Driven ELT V5.4.0 &amp; Snowflake Cloud ELT).";
       }
     } else {
       if (currentFilter === "all" && !showAllProjects) {
@@ -472,7 +472,7 @@ function renderProjectsVisibility(animateTransition) {
           "Showing <strong>Data Analytics</strong> studies across Customer Lifecycle &amp; E-Commerce Funnel Diagnostics.";
       } else if (currentFilter === "de") {
         projectsIntro.innerHTML =
-          "Showing <strong>both Data Engineering projects</strong> (AWS Event-Driven ELT V5.0.1 &amp; Snowflake Cloud ELT).";
+          "Showing <strong>both Data Engineering projects</strong> (AWS Event-Driven ELT V5.4.0 &amp; Snowflake Cloud ELT).";
       }
     }
   }
@@ -1664,8 +1664,8 @@ let updateScrollProgress = function () {};
     },
     dbt: {
       stage: "MODEL",
-      en: "dbt Core (Cosmos): Builds Kimball Star Schema marts &amp; executes <strong>11 automated schema/freshness tests</strong>.",
-      vi: "dbt Core (Cosmos): Xây dựng Star Schema Marts chuẩn Kimball &amp; chạy <strong>11 kiểm thử tự động</strong> về chất lượng dữ liệu.",
+      en: "dbt Core + MetricFlow: Builds a 2-Fact/3-Dim Star Schema, <strong>36 governed metrics</strong> &amp; runs <strong>161 tests</strong>.",
+      vi: "dbt Core + MetricFlow: Dựng Star Schema 2-Fact/3-Dim, <strong>36 chỉ số chuẩn hóa</strong> &amp; chạy <strong>161 kiểm thử tự động</strong>.",
     },
   };
 
@@ -1855,8 +1855,8 @@ let updateScrollProgress = function () {};
       consoleEl.innerHTML = "";
       appendLog(
         isVi()
-          ? '[sẵn sàng] Bấm "Chạy lô Olist hợp lệ" hoặc "Bơm file lỗi (Test DLQ)" để mô phỏng luồng chạy V5.0.1.'
-          : '[ready] Click "Push Valid Olist Batch" or "Inject Corrupt File" to simulate V5.0.1 runtime behavior.',
+          ? '[sẵn sàng] Bấm "Chạy lô Olist hợp lệ" hoặc "Bơm file lỗi (Test DLQ)" để mô phỏng luồng chạy V5.4.0.'
+          : '[ready] Click "Push Valid Olist Batch" or "Inject Corrupt File" to simulate V5.4.0 runtime behavior.',
         "muted"
       );
     }
@@ -1913,8 +1913,8 @@ let updateScrollProgress = function () {};
         updateBadges();
         appendLog(
           vi
-            ? "[1240ms] dbt Core & Safe ACK: 11 dbt schema tests ĐẠT -> ops.pipeline_ingestion_audit = COMPLETED -> SQS DeleteMessage ACK."
-            : "[1240ms] dbt Core & Safe ACK: 11 dbt schema tests OK -> ops.pipeline_ingestion_audit = COMPLETED -> SQS DeleteMessage ACK."
+            ? "[1240ms] dbt Core & Safe ACK: 161 dbt tests & 36 MetricFlow KPIs ĐẠT -> ops.pipeline_ingestion_audit = COMPLETED -> SQS DeleteMessage ACK."
+            : "[1240ms] dbt Core & Safe ACK: 161 dbt tests & 36 MetricFlow KPIs OK -> ops.pipeline_ingestion_audit = COMPLETED -> SQS DeleteMessage ACK."
         );
       });
       scheduleStep(1520, () => {
@@ -2099,67 +2099,86 @@ let updateScrollProgress = function () {};
       ["raw_payments", "stg_payments"],
       ["raw_reviews", "stg_reviews"],
       ["raw_customers", "stg_customers"],
+      ["raw_sellers", "stg_sellers"],
       ["stg_orders", "fct_orders"],
       ["stg_items", "fct_orders"],
       ["stg_payments", "fct_orders"],
       ["stg_reviews", "fct_orders"],
+      ["stg_customers", "fct_orders"],
+      ["stg_orders", "fct_order_items"],
+      ["stg_items", "fct_order_items"],
+      ["stg_sellers", "fct_order_items"],
       ["stg_customers", "dim_customers"],
       ["stg_orders", "dim_customers"],
-      ["stg_items", "mart_products"],
+      ["stg_payments", "dim_customers"],
+      ["stg_sellers", "dim_sellers"],
+      ["stg_items", "dim_sellers"],
     ];
 
     const NODE_INFO = {
       raw_orders: {
-        en: "<strong>Bronze <code>raw_orders</code></strong> &rarr; Order timestamps & status &rarr; feeds <code>fct_orders</code> & <code>dim_customers</code>.",
-        vi: "<strong>Bronze <code>raw_orders</code></strong> &rarr; Mốc thời gian & trạng thái đơn &rarr; cấp dữ liệu cho <code>fct_orders</code> & <code>dim_customers</code>.",
+        en: "<strong>Bronze <code>raw_orders</code></strong> &rarr; Order timestamps & status &rarr; feeds <code>fct_orders</code>, <code>fct_order_items</code> & <code>dim_customers</code>.",
+        vi: "<strong>Bronze <code>raw_orders</code></strong> &rarr; Mốc thời gian & trạng thái đơn &rarr; cấp dữ liệu cho <code>fct_orders</code>, <code>fct_order_items</code> & <code>dim_customers</code>.",
       },
       raw_items: {
-        en: "<strong>Bronze <code>raw_order_items</code></strong> &rarr; Line-item price & freight &rarr; feeds <code>fct_orders</code> & <code>mart_product_sales</code>.",
-        vi: "<strong>Bronze <code>raw_order_items</code></strong> &rarr; Giá sản phẩm & phí vận chuyển từng dòng &rarr; nuôi <code>fct_orders</code> & <code>mart_product_sales</code>.",
+        en: "<strong>Bronze <code>raw_order_items</code></strong> &rarr; Line-item price, freight & seller ID &rarr; feeds <code>fct_orders</code>, <code>fct_order_items</code> & <code>dim_sellers</code>.",
+        vi: "<strong>Bronze <code>raw_order_items</code></strong> &rarr; Giá sản phẩm, phí ship & mã người bán &rarr; nuôi <code>fct_orders</code>, <code>fct_order_items</code> & <code>dim_sellers</code>.",
       },
       raw_payments: {
-        en: "<strong>Bronze <code>raw_payments</code></strong> &rarr; Multi-installment payment value &rarr; reconciled into <code>fct_orders</code>.",
-        vi: "<strong>Bronze <code>raw_payments</code></strong> &rarr; Giá trị thanh toán nhiều kỳ &rarr; đối soát vào <code>fct_orders</code>.",
+        en: "<strong>Bronze <code>raw_payments</code></strong> &rarr; Multi-installment payment value &rarr; reconciled into <code>fct_orders</code> & <code>dim_customers</code>.",
+        vi: "<strong>Bronze <code>raw_payments</code></strong> &rarr; Giá trị thanh toán nhiều kỳ &rarr; đối soát vào <code>fct_orders</code> & <code>dim_customers</code>.",
       },
       raw_reviews: {
-        en: "<strong>Bronze <code>raw_reviews</code></strong> &rarr; Customer 1–5 review scores &rarr; linked to delivery SLA in <code>fct_orders</code>.",
-        vi: "<strong>Bronze <code>raw_reviews</code></strong> &rarr; Điểm đánh giá 1–5 sao &rarr; gắn với SLA giao hàng tại <code>fct_orders</code>.",
+        en: "<strong>Bronze <code>raw_reviews</code></strong> &rarr; Customer 1–5 review scores &rarr; linked to 3-stage delivery SLA in <code>fct_orders</code>.",
+        vi: "<strong>Bronze <code>raw_reviews</code></strong> &rarr; Điểm đánh giá 1–5 sao &rarr; gắn với SLA giao hàng 3 chặng tại <code>fct_orders</code>.",
       },
       raw_customers: {
-        en: "<strong>Bronze <code>raw_customers</code></strong> &rarr; Zip/state geo & surrogate IDs &rarr; feeds <code>dim_customers</code>.",
-        vi: "<strong>Bronze <code>raw_customers</code></strong> &rarr; Mã vùng & ID thay thế &rarr; cấp dữ liệu cho <code>dim_customers</code>.",
+        en: "<strong>Bronze <code>raw_customers</code></strong> &rarr; Zip/state geo & surrogate IDs &rarr; feeds <code>fct_orders</code> & unique-buyer <code>dim_customers</code>.",
+        vi: "<strong>Bronze <code>raw_customers</code></strong> &rarr; Mã vùng & ID thay thế &rarr; cấp dữ liệu cho <code>fct_orders</code> & <code>dim_customers</code>.",
+      },
+      raw_sellers: {
+        en: "<strong>Bronze <code>raw_sellers</code></strong> &rarr; 3,095 marketplace sellers & geo state &rarr; feeds <code>stg_sellers</code> & <code>dim_sellers</code>.",
+        vi: "<strong>Bronze <code>raw_sellers</code></strong> &rarr; 3.095 nhà bán hàng & bang/thành phố &rarr; cấp dữ liệu cho <code>stg_sellers</code> & <code>dim_sellers</code>.",
       },
       stg_orders: {
-        en: "<strong>Silver <code>stg_orders</code></strong> &rarr; Cleaned status & delivery SLA timestamps &rarr; used by <code>fct_orders</code> & <code>dim_customers</code>.",
-        vi: "<strong>Silver <code>stg_orders</code></strong> &rarr; Chuẩn hóa trạng thái & mốc giao hàng &rarr; dùng bởi <code>fct_orders</code> & <code>dim_customers</code>.",
+        en: "<strong>Silver <code>stg_orders</code></strong> &rarr; Cleaned status & 3-stage SLA timestamps &rarr; used by <code>fct_orders</code>, <code>fct_order_items</code> & <code>dim_customers</code>.",
+        vi: "<strong>Silver <code>stg_orders</code></strong> &rarr; Chuẩn hóa trạng thái & mốc SLA 3 chặng &rarr; dùng bởi <code>fct_orders</code>, <code>fct_order_items</code> & <code>dim_customers</code>.",
       },
       stg_items: {
-        en: "<strong>Silver <code>stg_order_items</code></strong> &rarr; Order-level GMV & unit aggregates &rarr; shared by <code>fct_orders</code> & <code>mart_product_sales</code>.",
-        vi: "<strong>Silver <code>stg_order_items</code></strong> &rarr; Tổng hợp GMV & số lượng theo đơn &rarr; dùng chung cho <code>fct_orders</code> & <code>mart_product_sales</code>.",
+        en: "<strong>Silver <code>stg_order_items</code></strong> &rarr; Line-item price & freight &rarr; shared by <code>fct_orders</code>, <code>fct_order_items</code> & <code>dim_sellers</code>.",
+        vi: "<strong>Silver <code>stg_order_items</code></strong> &rarr; Giá & phí vận chuyển từng dòng &rarr; dùng cho <code>fct_orders</code>, <code>fct_order_items</code> & <code>dim_sellers</code>.",
       },
       stg_payments: {
-        en: "<strong>Silver <code>stg_payments</code></strong> &rarr; Summed installments per <code>order_id</code> &rarr; <code>fct_orders</code>.",
-        vi: "<strong>Silver <code>stg_payments</code></strong> &rarr; Cộng gộp các kỳ thanh toán theo <code>order_id</code> &rarr; <code>fct_orders</code>.",
+        en: "<strong>Silver <code>stg_payments</code></strong> &rarr; Summed installments per <code>order_id</code> &rarr; feeds <code>fct_orders</code> & <code>dim_customers</code>.",
+        vi: "<strong>Silver <code>stg_payments</code></strong> &rarr; Cộng gộp các kỳ thanh toán theo <code>order_id</code> &rarr; nuôi <code>fct_orders</code> & <code>dim_customers</code>.",
       },
       stg_reviews: {
-        en: "<strong>Silver <code>stg_reviews</code></strong> &rarr; Deduplicated latest score per order &rarr; <code>fct_orders</code>.",
-        vi: "<strong>Silver <code>stg_reviews</code></strong> &rarr; Lọc trùng lấy điểm đánh giá mới nhất mỗi đơn &rarr; <code>fct_orders</code>.",
+        en: "<strong>Silver <code>stg_reviews</code></strong> &rarr; Deduplicated latest score per order &rarr; feeds <code>fct_orders</code>.",
+        vi: "<strong>Silver <code>stg_reviews</code></strong> &rarr; Lọc trùng lấy điểm đánh giá mới nhất mỗi đơn &rarr; nuôi <code>fct_orders</code>.",
       },
       stg_customers: {
-        en: "<strong>Silver <code>stg_customers</code></strong> &rarr; Preserves <code>customer_id</code> + maps true <code>customer_unique_id</code> &rarr; <code>dim_customers</code>.",
-        vi: "<strong>Silver <code>stg_customers</code></strong> &rarr; Giữ <code>customer_id</code> & ánh xạ <code>customer_unique_id</code> &rarr; <code>dim_customers</code>.",
+        en: "<strong>Silver <code>stg_customers</code></strong> &rarr; Maps <code>customer_id</code> &rarr; true <code>customer_unique_id</code> for <code>fct_orders</code> & <code>dim_customers</code>.",
+        vi: "<strong>Silver <code>stg_customers</code></strong> &rarr; Ánh xạ <code>customer_id</code> &rarr; <code>customer_unique_id</code> cho <code>fct_orders</code> & <code>dim_customers</code>.",
+      },
+      stg_sellers: {
+        en: "<strong>Silver <code>stg_sellers</code></strong> &rarr; Standardized seller city/state attributes &rarr; feeds <code>fct_order_items</code> & <code>dim_sellers</code>.",
+        vi: "<strong>Silver <code>stg_sellers</code></strong> &rarr; Chuẩn hóa thông tin vùng miền người bán &rarr; nuôi <code>fct_order_items</code> & <code>dim_sellers</code>.",
       },
       fct_orders: {
-        en: "<strong>Gold <code>fct_orders</code></strong> (<code>delete+insert</code>) &larr; Traces <code>affected_order_ids</code> across all 4 upstream tables to capture late order updates (&gt;3 days).",
-        vi: "<strong>Gold <code>fct_orders</code></strong> (<code>delete+insert</code>) &larr; Quét <code>affected_order_ids</code> trên cả 4 bảng nguồn để bắt kịp cập nhật đơn muộn (&gt;3 ngày).",
+        en: "<strong>Gold <code>fct_orders</code></strong> (99,441 rows, <code>DISTKEY(customer_unique_id)</code>) &larr; Traces <code>affected_order_ids</code> across 5 sources + 3-stage SLA & MetricFlow KPIs.",
+        vi: "<strong>Gold <code>fct_orders</code></strong> (99.441 dòng, <code>DISTKEY(customer_unique_id)</code>) &larr; Quét <code>affected_order_ids</code> từ 5 nguồn + SLA 3 chặng & MetricFlow.",
+      },
+      fct_order_items: {
+        en: "<strong>Gold <code>fct_order_items</code></strong> (112,650 rows, <code>DISTKEY(order_id)</code>) &larr; Line-item Fact linking products, sellers & orders with <code>is_seller_late_dispatch</code>.",
+        vi: "<strong>Gold <code>fct_order_items</code></strong> (112.650 dòng, <code>DISTKEY(order_id)</code>) &larr; Bảng Fact chi tiết nối sản phẩm, người bán & đơn kèm cờ <code>is_seller_late_dispatch</code>.",
       },
       dim_customers: {
-        en: "<strong>Gold <code>dim_customers</code></strong> (99,441 rows) &larr; Keeps 1:1 <code>customer_id</code> Star Schema join while window-aggregating cohort LTV by <code>customer_unique_id</code>.",
-        vi: "<strong>Gold <code>dim_customers</code></strong> (99.441 dòng) &larr; Giữ join Star Schema 1:1 theo <code>customer_id</code> và cộng dồn LTV theo <code>customer_unique_id</code>.",
+        en: "<strong>Gold <code>dim_customers</code></strong> (96,096 unique buyers) &larr; Deduplicated at <code>customer_unique_id</code> grain so LTV sums match <code>fct_orders</code> without double-counting.",
+        vi: "<strong>Gold <code>dim_customers</code></strong> (96.096 khách duy nhất) &larr; Chuẩn hóa về grain <code>customer_unique_id</code> giúp tổng LTV khớp 100% <code>fct_orders</code>.",
       },
-      mart_products: {
-        en: "<strong>Gold <code>mart_product_sales</code></strong> &larr; Downstream category, SKU velocity & order item revenue mix built from <code>stg_order_items</code>.",
-        vi: "<strong>Gold <code>mart_product_sales</code></strong> &larr; Bảng mart danh mục, tốc độ bán SKU và cơ cấu doanh thu sản phẩm từ <code>stg_order_items</code>.",
+      dim_sellers: {
+        en: "<strong>Gold <code>dim_sellers</code></strong> (3,095 sellers, <code>DISTSTYLE ALL</code>) &larr; Powers Seller-vs-Carrier SLA root-cause breakdowns (9.32% late dispatch rate).",
+        vi: "<strong>Gold <code>dim_sellers</code></strong> (3.095 người bán, <code>DISTSTYLE ALL</code>) &larr; Phân tích nguyên nhân trễ đơn từ Nhà bán vs. Vận chuyển (9,32% giao trễ).",
       },
     };
 
@@ -2474,7 +2493,7 @@ let updateScrollProgress = function () {};
       candidate: "Ao Minh Tam",
       role: "Data Engineering / Data Analytics Intern",
       university: "HCMUNRE (IT Year 3)",
-      flagship: "AWS Event-Driven ELT V5.0.1 (S3 -> SQS/DLQ -> Airflow 3 -> Redshift -> dbt)",
+      flagship: "AWS Event-Driven ELT V5.4.0 (S3 -> SQS/DLQ -> Airflow 3 -> Redshift & DuckDB -> dbt MetricFlow)",
       email: "aominhtam@gmail.com",
       github: "https://github.com/AOMINHTAM",
       quickAction: "Run window.hireTam() in this console to copy email & open CV PDF",
@@ -2644,8 +2663,9 @@ let updateScrollProgress = function () {};
       { test: "dbt", tokens: ["dbt"] },
       { test: "star schema", tokens: ["star schema", "fct_orders"] },
       { test: "docker", tokens: ["docker"] },
-      { test: "github actions", tokens: ["21/21 unit tests", "cloudformation"] },
-      { test: "unit testing", tokens: ["21/21 unit tests"] },
+      { test: "github actions", tokens: ["28/28 unit tests", "cloudformation"] },
+      { test: "unit testing", tokens: ["28/28 unit tests"] },
+      { test: "duckdb", tokens: ["duckdb"] },
     ];
 
     let activeTagEl = null;

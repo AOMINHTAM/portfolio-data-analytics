@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Case Study: AWS Event-Driven ELT Pipeline (V5.0.1) | Ao Minh Tâm</title>
-  <meta name="description" content="Event-driven AWS ELT pipeline case study (V5.0.1) ingesting 99,441 Olist orders with CloudFormation IaC, S3, SQS + DLQ, Airflow 3 AssetWatcher, Redshift Serverless, and dbt Core." />
+  <title>Case Study: AWS Event-Driven ELT Pipeline (V5.4.0) | Ao Minh Tâm</title>
+  <meta name="description" content="Event-driven AWS ELT pipeline case study (V5.4.0) ingesting 99,441 Olist orders with CloudFormation IaC, S3, SQS + DLQ, Airflow 3 AssetWatcher, Redshift Serverless, DuckDB dual-target, and dbt MetricFlow Semantic Layer." />
   <meta name="author" content="Ao Minh Tâm" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0f1015" />
@@ -12,18 +12,18 @@
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Ao Minh Tâm Portfolio" />
-  <meta property="og:title" content="AWS Event-Driven ELT Pipeline (V5.0.1) | Ao Minh Tâm" />
-  <meta property="og:description" content="CloudFormation IaC, S3/SQS + DLQ fault isolation, Airflow 3 AssetWatcher, Redshift atomic swaps, and dbt Star Schema marts for 99,441 Olist orders." />
+  <meta property="og:title" content="AWS Event-Driven ELT Pipeline (V5.4.0) | Ao Minh Tâm" />
+  <meta property="og:description" content="CloudFormation IaC, S3/SQS + DLQ fault isolation, Airflow 3 AssetWatcher, Redshift atomic swaps, 2-Fact/3-Dim Star Schema, and dbt MetricFlow Semantic Layer (36 metrics, 161 dbt tests)." />
   <meta property="og:url" content="https://aominhtam-portfolio.vercel.app/projects/aws-data-pipeline.html" />
   <meta property="og:image" content="https://aominhtam-portfolio.vercel.app/images/aws/architecture_v5_1.png" />
   <meta property="og:image:secure_url" content="https://aominhtam-portfolio.vercel.app/images/aws/architecture_v5_1.png" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="3720" />
-  <meta property="og:image:height" content="2010" />
-  <meta property="og:image:alt" content="AWS E-Commerce Data Pipeline V5.0.1 System Architecture Diagram" />
+  <meta property="og:image:width" content="2480" />
+  <meta property="og:image:height" content="1240" />
+  <meta property="og:image:alt" content="AWS E-Commerce Data Pipeline V5.4.0 System Architecture Diagram" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AWS Event-Driven ELT Pipeline (V5.0.1) | Ao Minh Tâm" />
-  <meta name="twitter:description" content="CloudFormation IaC, SQS DLQ, Airflow 3 AssetWatcher, Redshift Serverless, and dbt Star Schema case study." />
+  <meta name="twitter:title" content="AWS Event-Driven ELT Pipeline (V5.4.0) | Ao Minh Tâm" />
+  <meta name="twitter:description" content="CloudFormation IaC, SQS DLQ, Airflow 3 AssetWatcher, Redshift Serverless + DuckDB, and dbt MetricFlow Semantic Layer case study." />
   <meta name="twitter:image" content="https://aominhtam-portfolio.vercel.app/images/aws/architecture_v5_1.png" />
   <script type="application/ld+json">
   {
@@ -31,21 +31,21 @@
     "@graph": [
       {
         "@type": "CreativeWork",
-        "name": "AWS E-Commerce Modern Data Pipeline (V5.0.1)",
-        "description": "Event-driven ELT pipeline for 99,441 Olist orders using AWS CloudFormation, S3, SQS + DLQ, CloudWatch, SNS, Redshift Serverless, Apache Airflow 3 (AssetWatcher), and dbt Core.",
+        "name": "AWS E-Commerce Modern Data Pipeline (V5.4.0)",
+        "description": "Event-driven ELT pipeline for 99,441 Olist orders using AWS CloudFormation, S3, SQS + DLQ, CloudWatch, SNS, Redshift Serverless, Apache Airflow 3 (AssetWatcher), DuckDB dual-target, and dbt Core + MetricFlow Semantic Layer.",
         "url": "https://aominhtam-portfolio.vercel.app/projects/aws-data-pipeline.html",
         "image": "https://aominhtam-portfolio.vercel.app/images/aws/architecture_v5_1.png",
         "codeRepository": "https://github.com/AOMINHTAM/aws-data-pipeline",
-        "dateModified": "2026-11-27",
+        "dateModified": "2026-11-30",
         "author": { "@id": "https://aominhtam-portfolio.vercel.app/#person", "@type": "Person", "name": "Ao Minh Tâm", "url": "https://aominhtam-portfolio.vercel.app/" },
-        "keywords": ["AWS", "CloudFormation", "S3", "SQS", "Redshift Serverless", "Apache Airflow 3", "dbt Core", "Data Engineering"]
+        "keywords": ["AWS", "CloudFormation", "S3", "SQS", "Redshift Serverless", "DuckDB", "Apache Airflow 3", "dbt Core", "MetricFlow", "Data Engineering"]
       },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aominhtam-portfolio.vercel.app/" },
           { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://aominhtam-portfolio.vercel.app/#projects" },
-          { "@type": "ListItem", "position": 3, "name": "AWS Event-Driven ELT Pipeline (V5.0.1)", "item": "https://aominhtam-portfolio.vercel.app/projects/aws-data-pipeline.html" }
+          { "@type": "ListItem", "position": 3, "name": "AWS Event-Driven ELT Pipeline (V5.4.0)", "item": "https://aominhtam-portfolio.vercel.app/projects/aws-data-pipeline.html" }
         ]
       }
     ]
@@ -91,12 +91,12 @@
       <a href="../index.html" class="back-link">&larr; Back to Home</a>
 
       <div class="detail-header">
-        <span class="project-badge">DATA ENGINEERING • V5.0.1 CLOUDFORMATION IaC &amp; EVENT-DRIVEN ELT</span>
+        <span class="project-badge">DATA ENGINEERING &bull; V5.4.0 CLOUDFORMATION IaC, STAR SCHEMA &amp; METRICFLOW</span>
         <h1>AWS E-Commerce Modern Data Pipeline (V5)</h1>
         <div class="detail-meta">
           <span><strong>Role:</strong> Data Engineer (Personal CloudOps Project)</span>
-          <span><strong>Timeline:</strong> Oct 2026 – Nov 2026 (Tags <code>v4.0.1</code> &rarr; <code>5.0.1</code>)</span>
-          <span><strong>Stack:</strong> AWS (CloudFormation, S3, SQS + DLQ, CloudWatch, SNS, Redshift Serverless, IAM), Apache Airflow 3 (Astro CLI, Cosmos), dbt Core, Docker</span>
+          <span><strong>Timeline:</strong> Oct 2026 – Nov 2026 (Tags <code>v4.0.1</code> &rarr; <code>5.4.0</code>)</span>
+          <span><strong>Stack:</strong> AWS (CloudFormation, S3, SQS + DLQ, CloudWatch, SNS, Redshift Serverless, IAM), Apache Airflow 3 (Astro CLI, Cosmos), dbt Core &amp; MetricFlow, DuckDB ($0), Docker</span>
         </div>
       </div>
 
@@ -117,16 +117,16 @@
               </div>
               <div class="scope-item">
                 <strong>Data Scale &amp; Range</strong>
-                99,441 orders, 112,650 order items (Sep 2016 – Oct 2018) &rarr; 4 BI CSVs (~56 MB)
+                99,441 orders, 96,096 unique buyers, 112,650 items, 3,095 sellers (Sep 2016 – Oct 2018) &rarr; 4 BI CSVs (49.84 MB)
               </div>
               <div class="scope-item">
                 <strong>Verification Status</strong>
-                <code>5.0.0</code> live-verified E2E on AWS; <code>5.0.1</code> hardened (21/21 unit tests &amp; CI pass)
+                <code>5.4.0</code> LIVE-verified on Redshift Serverless &amp; DuckDB ($0): 161 dbt tests, 36 MetricFlow metrics, 28/28 unit tests &amp; CI pass
               </div>
             </div>
           </div>
           <p>
-            In marketplace operations, raw transactional exports cannot be queried directly by Finance, Ops, or BI teams without breaking KPIs. Fixed batch polling wastes warehouse compute on empty runs, while naive reloads or multi-table joins introduce duplicate revenue, missed late updates, and miscounted repeat buyers. The goal was to turn a manual ETL prototype (<strong>V2</strong>) into an automated CloudOps platform (<strong>V5.0.1</strong>) delivering trustworthy Star Schema marts at <strong>$0</strong> idle compute.
+            In marketplace operations, raw transactional exports cannot be queried directly by Finance, Ops, or BI teams without breaking KPIs. Fixed batch polling wastes warehouse compute on empty runs, while naive reloads or multi-table joins introduce duplicate revenue, missed late updates, and miscounted repeat buyers. The goal was to turn a manual ETL prototype (<strong>V2</strong>) into an automated CloudOps &amp; Semantic platform (<strong>V5.4.0</strong>) delivering a 2-Fact / 3-Dim Star Schema and <strong>36 governed MetricFlow metrics</strong> at <strong>$0</strong> idle compute.
           </p>
 
           <div class="table-scroll">
@@ -143,48 +143,48 @@
                 <tr>
                   <td><strong>Fragmented Feeds &amp; Partial Load Failures</strong></td>
                   <td><code>TRUNCATE</code> + mid-load crashes or SQS retries cause missing orders or double-counted revenue on dashboards.</td>
-                  <td>Two-Phase <code>TEMP TABLE</code> swap + CSV header/empty-stage guards + <code>ops.pipeline_ingestion_audit</code> Safe ACK.</td>
-                  <td><strong>Reconciled Revenue &amp; Order KPIs</strong> across 99,441 orders without manual backfills.</td>
+                  <td>Two-Phase <code>TEMP TABLE</code> swap + CSV header/empty-stage guards + <code>ops.pipeline_ingestion_audit</code> Safe ACK + S3 <code>VersionId</code> pinning.</td>
+                  <td><strong>Reconciled Revenue &amp; Order KPIs</strong> across 99,441 orders &amp; 112,650 items without manual backfills.</td>
                 </tr>
                 <tr>
-                  <td><strong>Late Updates &amp; Split Customer Identities</strong></td>
-                  <td>Reviews/deliveries arrive &gt;3 days late; Olist issues a new <code>customer_id</code> per order, hiding repeat buyers and inflating fan-out joins.</td>
-                  <td>Multi-source incremental <code>fct_orders</code> (<code>affected_order_ids</code>) + 1:1 <code>dim_customers</code> with window LTV by <code>customer_unique_id</code>.</td>
-                  <td><strong>Accurate Cohort LTV &amp; Retention</strong> (<code>total_orders</code>, <code>lifetime_spend</code>) ready for BI.</td>
+                  <td><strong>Split Customer IDs &amp; Unclear SLA Delays</strong></td>
+                  <td>Olist issues a new <code>customer_id</code> per order (masking repeat LTV), while raw timestamps cannot isolate seller vs. carrier delays.</td>
+                  <td>Incremental <code>dim_customers</code> (<code>96,096</code> unique buyers), <code>dim_sellers</code>, <code>fct_order_items</code> &amp; 3-stage SLA breakdown + <strong>36 MetricFlow metrics</strong>.</td>
+                  <td><strong>Zero LTV Double-Counting</strong> + seller late-dispatch diagnostics ready for BI &amp; MetricFlow CLI.</td>
                 </tr>
                 <tr>
                   <td><strong>Stale SLA Alerts &amp; Idle Cron Costs</strong></td>
                   <td>Fixed <code>*/5</code> polling burns warehouse budget when no files arrive, while silent poison CSVs stall <code>delivery_status</code> reporting.</td>
-                  <td>S3 &rarr; SQS (<code>20s</code> Long Poll) &rarr; Airflow 3 <code>AssetWatcher</code> + DLQ (<code>maxReceiveCount=3</code>) + 4 CloudWatch Alarms + SNS.</td>
-                  <td><strong>$0 Idle Compute</strong> (0 empty runs) + real-time email alerting before broken data hits BI.</td>
+                  <td>S3 &rarr; SQS (<code>20s</code> Long Poll) &rarr; Airflow 3 <code>AssetWatcher</code> + DLQ (<code>maxReceiveCount=3</code>) + 4 CloudWatch Alarms + SNS + DuckDB <code>$0</code> dev target.</td>
+                  <td><strong>$0 Idle Compute</strong> (0 empty runs) + real-time email alerting + <strong>161</strong> 3-layer dbt tests blocking bad data.</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
           <div class="hypothesis-note">
-            <strong>BI-Ready Business Outputs (<code>3 Gold Star Schema Marts</code> &rarr; <code>4 BI CSVs, ~56 MB</code>):</strong> Consolidates 9 raw marketplace tables into decision-ready datasets supporting <strong>Revenue &amp; Payment Reconciliation</strong>, <strong>Customer Lifetime Value &amp; Repeat Purchase Tracking</strong> (via <code>customer_unique_id</code>), and <strong>Order Fulfillment &amp; Delivery SLA Monitoring</strong> (via <code>delivery_status</code>).
+            <strong>BI-Ready Business Outputs (<code>2 Facts + 3 Dimensions + Time Spine</code> &rarr; <code>4 BI CSVs, 49.84 MB</code>):</strong> Consolidates 9 raw marketplace tables into governed Gold marts and a <strong>dbt MetricFlow Semantic Layer</strong> supporting <strong>Revenue &amp; Payment Reconciliation</strong>, <strong>True Person-Level LTV</strong> (<code>96,096</code> unique customers), and <strong>3-Stage Logistics SLA &amp; Seller Diagnostics</strong>.
           </div>
         </div>
 
         <!-- Architecture Diagram & Evolution -->
         <div class="detail-block">
-          <h2>2. V5.0.1 System Architecture &amp; Evolution (V2 &rarr; V4 &rarr; V5)</h2>
+          <h2>2. V5.4.0 System Architecture &amp; Evolution (V2 &rarr; V4 &rarr; V5)</h2>
           <div class="arch-flow">
-            Amazon S3 (raw/*.csv) &rarr; SQS Main Queue (20s Long Poll, 900s Timeout) &rarr; Airflow 3 AssetWatcher &rarr; Task 1 (Two-Phase TEMP TABLE Swap + Guards) &rarr; Task 2 (Cosmos dbt Marts &amp; 11 Tests) &rarr; Task 3 (Deterministic Archive + Audit COMPLETED + Safe ACK)
+            Amazon S3 (raw/*.csv) &rarr; SQS Main Queue (20s Long Poll, 900s Timeout) &rarr; Airflow 3 AssetWatcher &rarr; Task 1 (Two-Phase TEMP TABLE Swap + Guards) &rarr; Task 2 (Cosmos dbt 2-Fact/3-Dim Star Schema &amp; 161 Tests + MetricFlow) &rarr; Task 3 (Version-Pinned Archive + Audit COMPLETED + Safe ACK)
           </div>
           <figure class="detail-figure">
             <a href="../images/aws/architecture_v5_1.png" target="_blank" rel="noopener noreferrer">
-              <img src="../images/aws/architecture_v5_1.png" alt="AWS E-Commerce Data Pipeline V5.0.1 System Architecture" width="3720" height="2010" />
+              <img src="../images/aws/architecture_v5_1.png" alt="AWS E-Commerce Data Pipeline V5.4.0 System Architecture" width="2480" height="1240" />
             </a>
-            <figcaption>End-to-End V5.0.1 Architecture: CloudFormation IaC, S3 Versioning, SQS + DLQ, 4 CloudWatch Alarms + SNS, Airflow 3 AssetWatcher, and Redshift Serverless. (Click image to open full resolution)</figcaption>
+            <figcaption>End-to-End V5 CloudOps Architecture: CloudFormation IaC, S3 Versioning, SQS + DLQ, 4 CloudWatch Alarms + SNS, Airflow 3 AssetWatcher, and Redshift Serverless (expanded in V5.4.0 with 2-Fact/3-Dim Star Schema, DuckDB Dual-Target &amp; MetricFlow). (Click image to open full resolution)</figcaption>
           </figure>
 
-          <!-- Interactive V5.0.1 CloudOps Simulator -->
-          <div class="sim-card" id="awsPipelineSimulator" aria-label="Interactive AWS V5.0.1 Event-Driven Pipeline Simulator">
+          <!-- Interactive V5.4.0 CloudOps Simulator -->
+          <div class="sim-card" id="awsPipelineSimulator" aria-label="Interactive AWS V5.4.0 Event-Driven Pipeline Simulator">
             <div class="sim-header">
               <div>
-                <span class="sim-eyebrow">INTERACTIVE SIMULATOR &bull; TEST V5.0.1 FAULT ISOLATION</span>
+                <span class="sim-eyebrow">INTERACTIVE SIMULATOR &bull; TEST V5.4.0 FAULT ISOLATION</span>
                 <h3 class="sim-title">Break &amp; Recover the Pipeline</h3>
               </div>
               <div class="sim-badges">
@@ -233,7 +233,7 @@
                   <th>Dimension</th>
                   <th>V2 (Manual Baseline)</th>
                   <th>V4 (<code>v4.0.1</code> — Data Core)</th>
-                  <th>V5 (<code>5.0.0</code> &rarr; <code>5.0.1</code> — CloudOps)</th>
+                  <th>V5 (<code>5.0.0</code> &rarr; <code>5.4.0</code> — CloudOps &amp; Semantic Layer)</th>
                 </tr>
               </thead>
               <tbody>
@@ -241,25 +241,25 @@
                   <td><strong>Provisioning</strong></td>
                   <td>Manual AWS Console / CLI</td>
                   <td>Manual AWS infra + 3-job GitHub Actions CI</td>
-                  <td><strong>AWS CloudFormation IaC</strong> (15 core + 4 conditional resources), <code>cfn-lint</code> CI, Native Auto-Rollback, <code>make cfn-delete</code></td>
+                  <td><strong>AWS CloudFormation IaC</strong> (15 core + 4 conditional resources), <code>cfn-lint</code> &amp; <code>SQLFluff</code> CI, Native Auto-Rollback, <code>make cfn-delete</code></td>
                 </tr>
                 <tr>
                   <td><strong>Orchestration</strong></td>
                   <td>Manual trigger (<code>schedule=None</code>)</td>
                   <td>Airflow 3 <code>Asset</code> + <code>AssetWatcher</code> (20s SQS Long Poll, zero <code>*/5</code> cron)</td>
-                  <td><code>AssetWatcher</code> hardened for Airflow 3 <code>Mapping</code> accessor + <code>VisibilityTimeout=900s</code> heartbeat</td>
+                  <td><code>AssetWatcher</code> hardened for Airflow 3 <code>Mapping</code> accessor, S3 hex <code>sequencer</code> ordering + <code>VisibilityTimeout=900s</code> heartbeat</td>
                 </tr>
                 <tr>
                   <td><strong>Ingestion &amp; Atomicity</strong></td>
                   <td>Static <code>COPY</code> / <code>TRUNCATE</code></td>
                   <td>Per-table <code>TEMP TABLE</code> + <code>DELETE/INSERT</code> + Empty-Stage Guard</td>
-                  <td><strong>Two-Phase Batch Staging</strong> + CSV Header Guard + <code>ops.pipeline_ingestion_audit</code> + <strong>Two-Proof Safe ACK</strong></td>
+                  <td><strong>Two-Phase Batch Staging</strong> + CSV Header Guard + S3 <code>VersionId</code> copy pinning + <code>ops.pipeline_ingestion_audit</code> + <strong>Two-Proof Safe ACK</strong></td>
                 </tr>
                 <tr>
-                  <td><strong>Failure &amp; Alerting</strong></td>
-                  <td>Silent failure / manual log check</td>
-                  <td>Transaction rollback + ACK retry safety</td>
-                  <td><strong>SQS DLQ</strong> (<code>maxReceiveCount=3</code>) + <strong>4 CloudWatch Alarms</strong> + <strong>SNS Email</strong> + DLQ Redrive</td>
+                  <td><strong>Modeling, Quality &amp; Alerting</strong></td>
+                  <td>Basic rebuilds / manual check</td>
+                  <td>Incremental <code>fct_orders</code> + <code>9</code> dbt tests</td>
+                  <td><strong>2-Fact/3-Dim Star Schema</strong> + <strong>MetricFlow (36 metrics)</strong> + Dual-Target (Redshift/DuckDB) + <strong>161 dbt tests</strong> + <strong>SQS DLQ + 4 CW Alarms + SNS</strong></td>
                 </tr>
               </tbody>
             </table>
@@ -267,9 +267,9 @@
 
           <figure class="detail-figure">
             <a href="../images/aws/notebook_03_evolution_timeline.png" target="_blank" rel="noopener noreferrer">
-              <img src="../images/aws/notebook_03_evolution_timeline.png" alt="AWS data pipeline architecture evolution timeline from V2 to V5.0.1" width="3420" height="1170" loading="lazy" />
+              <img src="../images/aws/notebook_03_evolution_timeline.png" alt="AWS data pipeline architecture evolution timeline from V2 to V5" width="3420" height="1170" loading="lazy" />
             </a>
-            <figcaption>Architectural evolution across V2, V3, V4 (<code>v4.0.1</code>), V5.0.0 (live E2E verified), and V5.0.1 (13 cross-review blind spots hardened).</figcaption>
+            <figcaption>Architectural evolution across V2, V3, V4 (<code>v4.0.1</code>), and V5 (<code>5.0.0</code> E2E CloudOps &rarr; <code>5.4.0</code> 2-Fact/3-Dim Star Schema, 161 dbt tests &amp; MetricFlow Semantic Layer).</figcaption>
           </figure>
         </div>
 
@@ -278,27 +278,27 @@
           <h2>3. Key Engineering Mechanisms &amp; Bug Fixes</h2>
           <ul>
             <li><strong>Declarative CloudFormation IaC (Dual Circular Dependency Fix):</strong> <code>infra/cloudformation/template.yaml</code> provisions S3 (AES256, Versioning, Lifecycle, HTTPS-only bucket policy), SQS + DLQ, split least-privilege IAM (<code>RedshiftS3ReadOnlyRole</code>, <code>AirflowRuntimePolicy</code>, <code>DlqOperatorPolicy</code>), 4 CloudWatch Alarms, and SNS. Resolved circular references between <code>S3RawBucket &harr; SqsMainQueuePolicy</code> and <code>SqsMainQueue &harr; SqsDeadLetterQueue</code> by constructing deterministic ARNs with <code>!Sub</code> instead of cross-referencing <code>!GetAtt</code>.</li>
-            <li><strong>Live Airflow 3 Task SDK Bug Caught &amp; Fixed:</strong> During live testing, <code>extract_messages_from_asset_events</code> initially skipped runs because Airflow 3's <code>context["triggering_asset_events"]</code> returns a <code>TriggeringAssetEventsAccessor</code> (<code>collections.abc.Mapping</code>, not a plain <code>dict</code>). Updated <code>include/sqs_parser.py</code> to validate against <code>Mapping</code> with unit-test regression coverage.</li>
+            <li><strong>Live Airflow 3 Task SDK Bug &amp; S3 Ordering Hardening:</strong> During live testing, <code>extract_messages_from_asset_events</code> initially skipped runs because Airflow 3's <code>context["triggering_asset_events"]</code> returns a <code>TriggeringAssetEventsAccessor</code> (<code>collections.abc.Mapping</code>, not a plain <code>dict</code>). Updated <code>include/sqs_parser.py</code> to validate against <code>Mapping</code> and added hex S3 <code>sequencer</code> coalescing (<code>_is_newer_s3_event</code>) + <code>VersionId</code> copy pinning (<code>build_s3_copy_source</code>) with unit-test regression coverage.</li>
             <li><strong>Two-Phase Batch Staging (DB Atomicity vs. Cross-System Orchestration):</strong> In Redshift, <code>TRUNCATE</code> auto-commits immediately and cannot be rolled back if <code>COPY</code> fails. Task 1 validates headers (<code>validate_csv_header</code>), stages all batch CSVs into session <code>TEMP TABLE</code>s, and enforces <code>ensure_non_empty_stage (&gt; 0)</code> before touching target tables. Only when 100% of batch files pass staging does Phase B run <code>DELETE + INSERT</code> and write <code>SWAPPED</code> into <code>ops.pipeline_ingestion_audit</code> inside a single <code>autocommit=False</code> Redshift transaction (DB-level atomicity—<em>not</em> a distributed 2PC transaction across S3/SQS).</li>
-            <li><strong>At-Least-Once Recovery, Deterministic Archive &amp; Safe ACK:</strong> SQS enforces <strong>at-least-once</strong> delivery (not strict exactly-once transport), so crashes between S3 archiving, audit logging, and SQS <code>DeleteMessage</code> trigger controlled redelivery within <code>VisibilityTimeout=900s</code>. To handle duplicates idempotently, each S3 event uses a deterministic <code>event_token</code> (<code>versionId</code> / <code>eTag</code> / <code>sequencer</code>) mapping retries across different DAG Runs to the same <code>audit_id</code> and <code>archive/&lt;audit_id&gt;/&lt;filename&gt;</code> path. If a raw S3 key is missing on redelivery, Task 1 and Task 3 invoke <code>verify_safe_to_ack_when_raw_missing()</code>—permitting SQS ACK <em>only</em> when both <code>ops.pipeline_ingestion_audit</code> shows <code>ARCHIVED</code>/<code>COMPLETED</code> and the archived S3 key exists—while deferring multi-record SQS ACKs until the full batch finishes.</li>
+            <li><strong>At-Least-Once Recovery, Deterministic Archive &amp; Safe ACK:</strong> SQS enforces <strong>at-least-once</strong> delivery (not strict exactly-once transport), so crashes between S3 archiving, audit logging, and SQS <code>DeleteMessage</code> trigger controlled redelivery within <code>VisibilityTimeout=900s</code>. Each S3 event uses a deterministic <code>event_token</code> (<code>versionId</code> / <code>eTag</code> / <code>sequencer</code>) mapping retries across different DAG Runs to the same <code>audit_id</code> and <code>archive/&lt;audit_id&gt;/&lt;filename&gt;</code> path. If a raw S3 key is missing on redelivery, Task 1 and Task 3 invoke <code>verify_safe_to_ack_when_raw_missing()</code>—permitting SQS ACK <em>only</em> when both <code>ops.pipeline_ingestion_audit</code> shows <code>ARCHIVED</code>/<code>COMPLETED</code> and the archived S3 key exists—while deferring multi-record SQS ACKs until the full batch finishes.</li>
           </ul>
         </div>
 
         <!-- Data Modeling & Testing Scope -->
         <div class="detail-block">
-          <h2>4. Dimensional Modeling, Quality Scope &amp; FinOps Transparency</h2>
+          <h2>4. Dimensional Modeling, MetricFlow Semantic Layer &amp; Quality Scope</h2>
           <figure class="detail-figure">
             <a href="../images/aws/dbt_lineage.png" target="_blank" rel="noopener noreferrer">
-              <img src="../images/aws/dbt_lineage.png" alt="dbt Core data lineage graph from 9 Bronze sources to 7 Silver views and 3 Gold Star Schema tables" width="1024" height="420" loading="lazy" />
+              <img src="../images/aws/dbt_lineage.png" alt="dbt Core data lineage graph from 9 Bronze sources through Silver views into Gold Star Schema tables" width="1024" height="420" loading="lazy" />
             </a>
-            <figcaption>dbt Data Lineage: 9 <code>raw_data</code> Bronze sources &rarr; 7 <code>public_staging</code> Silver views &rarr; 3 <code>public_marts</code> Gold Star Schema tables.</figcaption>
+            <figcaption>dbt Core Data Lineage (<code>V5.0</code> core graph; expanded in <code>V5.4.0</code> to 9 <code>raw_data</code> sources &rarr; 8 <code>public_staging</code> Silver views &rarr; 2 Facts + 3 Dims + <code>metricflow_time_spine</code> &amp; MetricFlow Semantic Layer).</figcaption>
           </figure>
 
           <!-- Interactive dbt Data Lineage Explorer -->
           <div class="lineage-card" id="dbtLineageExplorer" aria-label="Interactive dbt Data Lineage Explorer">
             <div class="lineage-header">
               <div>
-                <span class="sim-eyebrow">INTERACTIVE LINEAGE &bull; DBT DOCS STYLE</span>
+                <span class="sim-eyebrow">INTERACTIVE LINEAGE &bull; DBT DOCS &amp; METRICFLOW V5.4.0</span>
                 <h3 class="sim-title">Trace Upstream Sources &amp; Downstream Business KPIs</h3>
               </div>
               <span class="lineage-hint">Hover or click any node</span>
@@ -314,6 +314,7 @@
                   <button type="button" class="lineage-node" data-lineage-id="raw_payments">raw_payments</button>
                   <button type="button" class="lineage-node" data-lineage-id="raw_reviews">raw_reviews</button>
                   <button type="button" class="lineage-node" data-lineage-id="raw_customers">raw_customers</button>
+                  <button type="button" class="lineage-node" data-lineage-id="raw_sellers">raw_sellers</button>
                 </div>
                 <div class="lineage-col">
                   <div class="lineage-col-label">SILVER (<code>public_staging</code>)</div>
@@ -322,26 +323,31 @@
                   <button type="button" class="lineage-node" data-lineage-id="stg_payments">stg_payments</button>
                   <button type="button" class="lineage-node" data-lineage-id="stg_reviews">stg_reviews</button>
                   <button type="button" class="lineage-node" data-lineage-id="stg_customers">stg_customers</button>
+                  <button type="button" class="lineage-node" data-lineage-id="stg_sellers">stg_sellers</button>
                 </div>
                 <div class="lineage-col">
-                  <div class="lineage-col-label">GOLD MARTS &amp; KPIs</div>
+                  <div class="lineage-col-label">GOLD MARTS &amp; METRICFLOW</div>
                   <button type="button" class="lineage-node lineage-node--gold" data-lineage-id="fct_orders">
                     <strong>fct_orders</strong>
-                    <span>Net Revenue &amp; Delivery SLA</span>
+                    <span>GMV &amp; 3-Stage Delivery SLA</span>
+                  </button>
+                  <button type="button" class="lineage-node lineage-node--gold" data-lineage-id="fct_order_items">
+                    <strong>fct_order_items</strong>
+                    <span>Line-Item Sales &amp; Late Dispatch</span>
                   </button>
                   <button type="button" class="lineage-node lineage-node--gold" data-lineage-id="dim_customers">
                     <strong>dim_customers</strong>
-                    <span>Cohort LTV (<code>customer_unique_id</code>)</span>
+                    <span>Unique Buyer LTV (96,096)</span>
                   </button>
-                  <button type="button" class="lineage-node lineage-node--gold" data-lineage-id="mart_products">
-                    <strong>mart_product_sales</strong>
-                    <span>Category &amp; Order Item Mix</span>
+                  <button type="button" class="lineage-node lineage-node--gold" data-lineage-id="dim_sellers">
+                    <strong>dim_sellers</strong>
+                    <span>Seller SLA Diagnostics (3,095)</span>
                   </button>
                 </div>
               </div>
             </div>
             <div class="lineage-info" id="lineageInfo">
-              Select or hover a Gold mart (e.g. <code>fct_orders</code>) to trace its exact Bronze &rarr; Silver lineage.
+              Select or hover a Gold mart (e.g. <code>fct_orders</code> or <code>dim_customers</code>) to trace its exact Bronze &rarr; Silver lineage.
             </div>
           </div>
 
@@ -350,7 +356,7 @@
             <div class="compare-header">
               <div>
                 <span class="sim-eyebrow">BEFORE / AFTER &bull; DRAG SLIDER TO COMPARE</span>
-                <h3 class="sim-title">Raw Olist CSVs &amp; Cron vs. V5.0.1 Star Schema</h3>
+                <h3 class="sim-title">Raw Olist CSVs &amp; Cron vs. V5.4.0 Star Schema &amp; MetricFlow</h3>
               </div>
               <span class="compare-pct" id="comparePctLabel">50% / 50%</span>
             </div>
@@ -358,13 +364,13 @@
             <div class="compare-stage" id="compareStage" style="--split: 50%;">
               <!-- After layer (base full width) -->
               <div class="compare-pane compare-pane--after">
-                <div class="compare-badge compare-badge--after">AFTER &bull; V5.0.1 GOLD STAR SCHEMA</div>
+                <div class="compare-badge compare-badge--after">AFTER &bull; V5.4.0 STAR SCHEMA &amp; METRICFLOW</div>
                 <ul class="compare-list">
-                  <li><strong>Unified Star Schema:</strong> <code>3</code> Gold marts &amp; <code>4</code> BI CSVs (~56 MB) ready for instant BI.</li>
-                  <li><strong>True Repeat-Buyer LTV:</strong> Windowed <code>total_orders</code> &amp; <code>lifetime_spend</code> by <code>customer_unique_id</code>.</li>
-                  <li><strong>Atomic Data Safety:</strong> Two-Phase <code>TEMP TABLE</code> swap + header &amp; 0-row guards.</li>
-                  <li><strong>Event-Driven FinOps:</strong> S3 &rarr; SQS &rarr; Airflow 3 <code>AssetWatcher</code> (<strong>$0</strong> idle compute).</li>
-                  <li><strong>Fault Isolation:</strong> SQS DLQ + <code>4</code> CloudWatch Alarms + SNS + <strong>11 dbt tests</strong>.</li>
+                  <li><strong>2-Fact / 3-Dim Star Schema:</strong> <code>fct_orders</code>, <code>fct_order_items</code>, <code>dim_customers</code>, <code>dim_products</code>, <code>dim_sellers</code> + <code>4</code> BI CSVs (49.84 MB).</li>
+                  <li><strong>True Person-Level LTV:</strong> Deduplicated <code>96,096</code> <code>customer_unique_id</code> rows eliminating fan-out &amp; double-counting.</li>
+                  <li><strong>Governed Semantic Layer:</strong> <code>5</code> MetricFlow models, <code>36</code> KPIs &amp; <code>5</code> saved queries across Redshift + DuckDB (<code>$0</code>).</li>
+                  <li><strong>Event-Driven FinOps:</strong> S3 &rarr; SQS &rarr; Airflow 3 <code>AssetWatcher</code> + Two-Phase atomic swaps (<strong>$0</strong> idle compute).</li>
+                  <li><strong>3-Layer Data Contracts:</strong> SQS DLQ + <code>4</code> CW Alarms + SNS + <strong>161 dbt tests</strong> + <code>28/28</code> unit tests.</li>
                 </ul>
               </div>
               <!-- Before layer (clipped by --split) -->
@@ -373,7 +379,7 @@
                 <ul class="compare-list">
                   <li><strong>Fragmented Schema:</strong> <code>9</code> raw CSVs (~120 MB) requiring heavy manual joins per report.</li>
                   <li><strong>Broken Retention KPI:</strong> Olist resets <code>customer_id</code> per order, hiding repeat buyers.</li>
-                  <li><strong>Partial-Load Risk:</strong> Unguarded <code>TRUNCATE</code> + <code>COPY</code> wipes tables if load fails mid-batch.</li>
+                  <li><strong>Metric Drift &amp; Unsplit SLAs:</strong> Ad-hoc BI formulas disagree; seller vs. carrier delays are unmeasured.</li>
                   <li><strong>Idle Compute Waste:</strong> Fixed <code>*/5</code> cron polling burns warehouse credits on empty runs.</li>
                   <li><strong>Silent Failures:</strong> Poison 0-row feeds fail silently without DLQ or email alerts.</li>
                 </ul>
@@ -385,15 +391,15 @@
             </div>
           </div>
           <ul>
-            <li><strong>Multi-Source Incremental Modeling &amp; Customer Grain Trade-off:</strong> <code>fct_orders</code> (<code>delete+insert</code>) uses an <code>affected_order_ids</code> CTE across all 4 upstream tables (<code>stg_orders</code>, <code>stg_order_items</code>, <code>stg_payments</code>, <code>stg_reviews</code>) so late updates on older orders (&gt;3 days) are captured. In Olist, every order assigns a new surrogate <code>customer_id</code> even when the same buyer returns (<code>customer_unique_id</code>). <code>dim_customers</code> deliberately keeps <code>customer_id</code> grain (99,441 rows) so downstream BI Star Schema joins with <code>fct_orders</code> remain strictly 1:1 without fan-out, while lifetime metrics (<code>total_orders</code>, <code>lifetime_spend</code>) are window-aggregated by <code>customer_unique_id</code>.</li>
+            <li><strong>2-Fact / 3-Dim Star Schema, Unique Customer Grain &amp; Redshift Physical Design:</strong> <code>fct_orders</code> (<code>99,441</code> rows, <code>DISTKEY(customer_unique_id)</code>) and <code>fct_order_items</code> (<code>112,650</code> rows, <code>DISTKEY(order_id)</code>) run incremental <code>delete+insert</code> via a 5-source <code>affected_order_ids</code> union and compute a 3-stage non-negative SLA breakdown (<code>payment_approval_days</code>, <code>seller_handling_days</code>, <code>carrier_transit_days</code>, <code>is_seller_late_dispatch</code>). In <code>5.3.0</code>, <code>dim_customers</code> upgraded to true person-level grain (<code>unique_key='customer_unique_id'</code>, <strong><code>96,096</code> rows</strong>), eliminating LTV double-counting (verified by singular test <code>assert_dim_customers_ltv_matches_fct_orders</code>), paired with <code>dim_products</code> (<code>32,951</code> rows) and <code>dim_sellers</code> (<code>3,095</code> rows, <code>DISTSTYLE ALL</code>).</li>
+            <li><strong>dbt MetricFlow Semantic Layer &amp; Dual-Target (`Redshift` + `DuckDB $0`):</strong> Declared <code>5</code> semantic models, <strong><code>36</code> governed metrics</strong> (GMV, net delivered revenue, freight share, AOV, UPT, repeat buyer rate, LTV, seller late-dispatch rate, SLA delay impact), <code>5</code> saved queries, and a daily <code>metricflow_time_spine</code> (`2016–2020`) in <code>semantic_models.yml</code> / <code>metrics.yml</code>, queryable via <code>scripts/query_semantic_metrics.py</code> across both <strong>Amazon Redshift Serverless</strong> and <strong>local DuckDB ($0)</strong>.</li>
             <li><strong>Scope of Automated Testing &amp; CI (Separated by Execution Layer):</strong>
               <ul>
-                <li><em>21 Python Unit Tests + 3 DAG Pytests (Executed on every GitHub Actions CI run):</em> Verify SQS event parsing, Airflow 3 <code>Mapping</code> accessors, header/empty-stage guards, multi-record deferred ACKs, recovery gates, and DAG import/retry metadata alongside Ruff, <code>cfn-lint</code>, and Astro Docker build.</li>
-                <li><em>Offline <code>dbt parse</code> (Executed in GitHub Actions CI):</em> Validates SQL syntax, model compilation, and schema YAML graphs at <strong>$0</strong> AWS cost—this checks structural graph validity rather than running data assertions against a live warehouse.</li>
-                <li><em>11 dbt Schema Tests (Declared in <code>schema.yml</code> &amp; executed live in <code>5.0.0</code>):</em> Validate warehouse data contracts (<code>unique</code>, <code>not_null</code>, <code>relationships</code> between <code>fct_orders</code> and <code>dim_customers</code>, and <code>accepted_values</code> on <code>delivery_status</code>) against live Redshift Serverless during the <code>5.0.0</code> E2E verification run.</li>
+                <li><em>28 Python &amp; Semantic Unit Tests + 5 DAG Pytests (Executed on every GitHub Actions CI run):</em> Verify SQS event parsing, Airflow 3 <code>Mapping</code> accessors, S3 <code>VersionId</code> pinning, hex <code>sequencer</code> ordering, header/empty-stage guards, deferred ACKs, recovery gates, and MetricFlow compilation across all <code>36</code> metrics &amp; <code>5</code> saved queries (&times;2 dialects) alongside Ruff, <code>cfn-lint</code>, <code>SQLFluff</code> (Redshift dialect across models &amp; tests), offline <code>dbt parse</code> (<code>14</code> models, <code>161</code> tests at <strong>$0</strong> AWS cost), and Astro Docker build.</li>
+                <li><em>161 3-Layer dbt Tests (LIVE Verified in <code>5.4.0</code> on Redshift Serverless &amp; DuckDB):</em> Enforce contracts across Bronze (<code>44</code> source tests), Silver (<code>48</code> view tests), and Gold (<code>63</code> schema tests + <code>6</code> singular SQL reconciliation tests). Live Redshift Serverless runs passed targeted full-refresh (<code>PASS=74, WARN=0, ERROR=0</code> in <code>216.19s</code>) and incremental (<code>PASS=63, WARN=0, ERROR=0</code> in <code>122.74s</code>) with exact MetricFlow parity against local DuckDB <code>$0</code> full build (<code>PASS=174, WARN=1, ERROR=0</code> in <code>25.12s</code>).</li>
               </ul>
             </li>
-            <li><strong>Transparent FinOps Mechanics:</strong> Idle compute stays at <strong>$0</strong> when local Astro stops polling (<code>astro dev stop</code>), because Redshift Serverless (4 RPUs) bills RPU-seconds only during active queries and <code>AssetWatcher</code> spawns <strong>0 empty DAG runs</strong>. SQS Long Polling (~104k requests/month if kept running 24/7) fits inside the 1M/month AWS Free Tier, backed by a $5/month AWS Budget alert (persistent S3/Redshift storage billed separately per GB/month).</li>
+            <li><strong>Transparent FinOps Mechanics:</strong> Idle compute stays at <strong>$0</strong> when local Astro stops polling (<code>astro dev stop</code>), because Redshift Serverless (4 RPUs) bills RPU-seconds only during active queries and <code>AssetWatcher</code> spawns <strong>0 empty DAG runs</strong>; local Semantic Layer &amp; dbt iteration runs on DuckDB at <strong>$0</strong>. SQS Long Polling (~104k requests/month if kept running 24/7) fits inside the 1M/month AWS Free Tier, backed by a $5/month AWS Budget alert.</li>
           </ul>
 
           <!-- Interactive FinOps & Scale Cost Estimator -->
@@ -453,9 +459,9 @@
 
         <!-- Live AWS Evidence Gallery -->
         <div class="detail-block">
-          <h2>5. Live AWS Verification Evidence (<code>5.0.0</code> Run + <code>5.0.1</code> Hardening)</h2>
+          <h2>5. Live AWS Verification Evidence (<code>5.0.0</code> E2E &rarr; <code>5.4.0</code> Redshift &amp; DuckDB)</h2>
           <p>
-            All AWS screenshots below were captured live on <code>us-east-1</code> during the <code>5.0.0</code> release verification (Happy Path 17/17 + Empty-CSV Poison Isolation &rarr; DLQ &rarr; CloudWatch Alarms &rarr; SNS Gmail &rarr; DLQ Redrive recovery). Following <code>5.0.0</code>, release <code>5.0.1</code> patched 13 cross-review edge cases verified by <code>21/21</code> unit tests, <code>cfn-lint</code>, and <code>aws cloudformation validate-template</code> (pending next live stack re-run).
+            All AWS Console screenshots below were captured live on <code>us-east-1</code> during the <code>5.0.0</code> E2E release verification (Happy Path 17/17 + Empty-CSV Poison Isolation &rarr; DLQ &rarr; CloudWatch Alarms &rarr; SNS Gmail &rarr; DLQ Redrive recovery). Release <code>5.4.0</code> was subsequently <strong>LIVE verified on Amazon Redshift Serverless</strong> (full-refresh <code>PASS=74, WARN=0, ERROR=0</code> in <code>216.19s</code>; incremental <code>PASS=63, WARN=0, ERROR=0</code> in <code>122.74s</code>) with exact MetricFlow parity against local DuckDB <code>$0</code> (<code>PASS=174, WARN=1, ERROR=0</code>), alongside <code>28/28</code> unit tests, <code>5/5</code> DAG pytests, <code>SQLFluff</code>, <code>cfn-lint</code>, and <code>Ruff</code> in GitHub Actions CI.
           </p>
           <div class="evidence-grid">
             <div class="evidence-card">

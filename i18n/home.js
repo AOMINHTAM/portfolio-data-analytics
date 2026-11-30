@@ -60,7 +60,7 @@ window.__I18N_VI__.home = {
   // Technical Skills
   "LIVE ELT FLOW &bull; EVENT-DRIVEN ARCHITECTURE":
     "LUỒNG ELT TRỰC QUAN &bull; KIẾN TRÚC HƯỚNG SỰ KIỆN",
-  "Inspect V5.0.1 &rarr;": "Xem kiến trúc V5.0.1 &rarr;",
+  "Inspect V5.4.0 &rarr;": "Xem kiến trúc V5.4.0 &rarr;",
   "Data Analytics &amp; BI": "Phân tích Dữ liệu &amp; BI",
   "SQL, Python &amp; Storytelling": "SQL, Python &amp; Trực quan hóa",
   "Cloud &amp; Data Warehousing": "Cloud &amp; Data Warehousing",
@@ -71,8 +71,8 @@ window.__I18N_VI__.home = {
   "Working Knowledge": "Kiến thức nền &amp; Đã thực hành",
   "<strong>Applied in:</strong> Customer RFM 360, Conversion Funnel, Cohort Retention, Sankey Flow, Market Basket &amp; Pareto ABC":
     "<strong>Áp dụng tại:</strong> Customer RFM 360, Phễu Chuyển đổi, Cohort Retention, Sankey Flow, Giỏ hàng &amp; Pareto ABC",
-  "<strong>Applied in:</strong> AWS E-Commerce Event-Driven ELT (V5.0.1) &amp; Snowflake Cloud ELT Pipeline":
-    "<strong>Áp dụng tại:</strong> AWS E-Commerce Event-Driven ELT (V5.0.1) &amp; Snowflake Cloud ELT Pipeline",
+  "<strong>Applied in:</strong> AWS E-Commerce Event-Driven ELT (V5.4.0) &amp; Snowflake Cloud ELT Pipeline":
+    "<strong>Áp dụng tại:</strong> AWS E-Commerce Event-Driven ELT (V5.4.0) &amp; Snowflake Cloud ELT Pipeline",
   "<strong>Applied in:</strong> Two-Phase Atomic Swaps, Audit Ledger Safe ACK, dbt Marts &amp; 3-Job CI Pipelines":
     "<strong>Áp dụng tại:</strong> Atomic Swaps hai pha, Audit Ledger Safe ACK, dbt Marts &amp; CI Pipeline 3 bước",
 
@@ -84,9 +84,9 @@ window.__I18N_VI__.home = {
   "GitHub Repo": "Kho mã nguồn GitHub",
 
   // Project Badges & Titles (Front & Back)
-  "FLAGSHIP DE &bull; V5.0.1 (OCT – NOV 2026)":
-    "DỰ ÁN DE TRỌNG ĐIỂM &bull; V5.0.1 (10 – 11/2026)",
-  "FLAGSHIP DE &bull; V5.0.1": "DỰ ÁN DE TRỌNG ĐIỂM &bull; V5.0.1",
+  "FLAGSHIP DE &bull; V5.4.0 (OCT – NOV 2026)":
+    "DỰ ÁN DE TRỌNG ĐIỂM &bull; V5.4.0 (10 – 11/2026)",
+  "FLAGSHIP DE &bull; V5.4.0": "DỰ ÁN DE TRỌNG ĐIỂM &bull; V5.4.0",
   "AWS E-Commerce Modern Data Pipeline":
     "Pipeline Dữ liệu E-Commerce trên AWS",
 
@@ -138,8 +138,8 @@ window.__I18N_VI__.home = {
     "Đóng góp Doanh thu Pareto (80/20)",
 
   // Project 1-Line Overview Hooks (Front Face)
-  "Turned 9 fragmented CSVs (<strong>99,441</strong> orders) into trusted BI datasets at <strong>$0</strong> idle compute.":
-    "Biến 9 file CSV rời rạc (<strong>99.441</strong> đơn) thành dữ liệu BI tin cậy với <strong>$0</strong> chi phí nhàn rỗi.",
+  "Turned 9 raw Olist CSVs (<strong>99,441</strong> orders) into a 2-Fact/3-Dim Star Schema &amp; <strong>36</strong> MetricFlow KPIs at <strong>$0</strong> idle compute.":
+    "Biến 9 file CSV Olist (<strong>99.441</strong> đơn) thành Star Schema 2-Fact/3-Dim &amp; <strong>36</strong> KPI MetricFlow với <strong>$0</strong> chi phí nhàn rỗi.",
   "Replaced manual SQL scripts with automated Star Schema tables ready for self-serve BI.":
     "Thay thế SQL thủ công bằng bảng Star Schema tự động sẵn sàng cho self-serve BI.",
   "Stopped blanket discounting by identifying the <strong>&lt;29%</strong> VIPs driving <strong>&gt;53%</strong> of revenue ($3.45M+).":
@@ -158,12 +158,12 @@ window.__I18N_VI__.home = {
     "Chứng minh <strong>2 SKU lõi</strong> tạo <strong>80,4%</strong> doanh thu ròng—cảnh báo rủi ro đứt hàng và phụ thuộc sản phẩm.",
 
   // Project Overview Bullets (Back Face - Problem / Approach / Business Value)
-  "<strong>Problem:</strong> Raw CSVs, late reviews, and per-order ID resets distorted LTV and SLA reports, while cron polling wasted budget.":
-    "<strong>Bài toán:</strong> CSV rời rạc, đánh giá về trễ và reset ID theo từng đơn làm lệch báo cáo LTV/SLA, trong khi cron chạy rỗng gây tốn phí.",
-  "<strong>Approach:</strong> Built an event-driven CloudFormation pipeline (S3 &rarr; SQS &rarr; Airflow 3 &rarr; Redshift &rarr; dbt) with safe atomic loads.":
-    "<strong>Cách giải quyết:</strong> Dựng pipeline CloudFormation hướng sự kiện (S3 &rarr; SQS &rarr; Airflow 3 &rarr; Redshift &rarr; dbt) nạp dữ liệu an toàn, nguyên tử.",
-  "<strong>Business Value:</strong> Delivered 3 Star Schema marts &amp; 4 BI CSVs at <strong>$0</strong> idle cost, backed by CloudWatch/SNS alerts, 11 dbt tests &amp; <code>21/21</code> unit tests (Docker).":
-    "<strong>Giá trị mang lại:</strong> Xuất 3 bảng Star Schema &amp; 4 BI CSVs với <strong>$0</strong> chi phí nhàn rỗi, có cảnh báo CloudWatch/SNS, 11 dbt tests &amp; <code>21/21</code> unit tests (Docker).",
+  "<strong>Problem:</strong> Raw CSVs, late reviews, and per-order ID resets distorted LTV and SLA tracking, while cron polling wasted budget.":
+    "<strong>Bài toán:</strong> CSV rời rạc, đánh giá về trễ và reset ID theo đơn làm lệch báo cáo LTV/SLA, trong khi cron chạy rỗng gây tốn phí.",
+  "<strong>Approach:</strong> Built an event-driven CloudFormation pipeline (S3 &rarr; SQS &rarr; Airflow 3 &rarr; Redshift &amp; DuckDB) with <strong>36</strong> MetricFlow KPIs &amp; 3-stage SLAs.":
+    "<strong>Cách giải quyết:</strong> Dựng pipeline CloudFormation hướng sự kiện (S3 &rarr; SQS &rarr; Airflow 3 &rarr; Redshift &amp; DuckDB) với <strong>36</strong> KPI MetricFlow &amp; SLA 3 chặng.",
+  "<strong>Business Value:</strong> Delivered 2-Fact/3-Dim Star Schema marts (<strong>96,096</strong> buyers) &amp; 4 BI CSVs at <strong>$0</strong> idle cost, guarded by CloudWatch/SNS, <strong>161</strong> dbt tests &amp; <code>28/28</code> unit tests (Docker).":
+    "<strong>Giá trị mang lại:</strong> Xuất Star Schema 2-Fact/3-Dim (<strong>96.096</strong> khách) &amp; 4 BI CSVs với <strong>$0</strong> chi phí chờ, bảo vệ bởi CloudWatch/SNS, <strong>161</strong> dbt tests &amp; <code>28/28</code> unit tests (Docker).",
 
   "<strong>Problem:</strong> Teams writing ad-hoc SQL on raw TPC-H tables caused inconsistent revenue KPIs and broken dashboard joins.":
     "<strong>Bài toán:</strong> Tự viết SQL rời rạc trên bảng TPC-H thô dễ gây lệch KPI doanh thu giữa các team và hỏng phép join dashboard.",
