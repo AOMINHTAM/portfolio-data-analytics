@@ -953,8 +953,233 @@ body:not(.light-theme) .filter-btn.active {
   gap: 24px;
 }
 
+.projects-list.project-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
 .project-card.is-hidden {
   display: none;
+}
+
+/* 3D FLIP PROJECT CARDS */
+.project-flip-card {
+  perspective: 1200px;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  position: relative;
+}
+
+.project-flip-inner {
+  display: grid;
+  width: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-flip-card:hover .project-flip-inner {
+    transform: rotateY(180deg);
+  }
+  .project-flip-card:hover .project-flip-front {
+    pointer-events: none;
+  }
+  .project-flip-card:hover .project-flip-back {
+    pointer-events: auto;
+    z-index: 3;
+  }
+}
+
+.project-flip-card:focus-within .project-flip-inner,
+.project-flip-card.is-flipped .project-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.project-flip-card:focus-within .project-flip-front,
+.project-flip-card.is-flipped .project-flip-front {
+  pointer-events: none;
+}
+
+.project-flip-card:focus-within .project-flip-back,
+.project-flip-card.is-flipped .project-flip-back {
+  pointer-events: auto;
+  z-index: 3;
+}
+
+.project-flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  min-width: 0;
+}
+
+.project-flip-front {
+  z-index: 2;
+  pointer-events: auto;
+  background: radial-gradient(circle at top right, var(--amber-glow), transparent 60%), var(--bg-card);
+}
+
+.project-flip-card:hover .project-flip-front,
+.project-flip-card:focus-visible .project-flip-front {
+  border-color: var(--amber-main);
+}
+
+.project-flip-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-flip-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: var(--bg-alt);
+  margin: 6px 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-flip-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.project-flip-front h3 {
+  font-size: 1.24rem;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.project-hook {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0 0 14px;
+}
+
+.project-hook strong {
+  color: var(--text-main);
+}
+
+.project-flip-bottom {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.project-flip-bottom .tech-tags {
+  margin-bottom: 12px;
+  gap: 6px;
+}
+
+.project-flip-bottom .tech-tags span {
+  padding: 3px 9px;
+  font-size: 0.76rem;
+}
+
+.project-flip-hint {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--amber-main);
+  letter-spacing: 0.03em;
+  opacity: 0.9;
+}
+
+@media (hover: none) {
+  .project-flip-hint::after {
+    content: ' (Tap)';
+  }
+}
+
+.project-flip-back {
+  transform: rotateY(180deg);
+  z-index: 1;
+  pointer-events: none;
+  border-color: var(--amber-main);
+  box-shadow: 0 12px 28px -12px var(--amber-glow);
+  background: radial-gradient(circle at bottom left, var(--amber-glow), transparent 60%), var(--bg-card);
+  cursor: default;
+}
+
+.project-flip-back-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.project-flip-back-head .project-badge {
+  margin-bottom: 0;
+}
+
+.project-flip-close {
+  appearance: none;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--amber-main);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.project-flip-close:hover {
+  background: var(--amber-main);
+  color: #0f1015;
+}
+
+.project-flip-back h4 {
+  font-size: 1.16rem;
+  line-height: 1.3;
+  color: var(--text-main);
+  margin: 0 0 10px;
+}
+
+.project-flip-back .project-bullets {
+  margin-top: 0;
+  margin-bottom: 14px;
+  padding-left: 18px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.project-flip-back .project-bullets li {
+  margin-bottom: 8px;
+}
+
+.project-flip-back .project-links {
+  margin-top: auto;
+  padding-top: 8px;
+  gap: 10px;
+}
+
+@media (max-width: 860px) {
+  .projects-list.project-flip-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .project-bullets {
@@ -2420,6 +2645,9 @@ html.js-anim .reveal-item.reveal-done {
   .project-card.is-filter-enter {
     animation: none !important;
   }
+  .project-flip-inner {
+    transition: none !important;
+  }
   html.js-anim .reveal-item {
     opacity: 1 !important;
     transform: none !important;
@@ -2701,6 +2929,28 @@ body.light-theme .toast-banner {
   }
 
   body::after {
+    display: none !important;
+  }
+
+  .project-flip-inner {
+    display: block !important;
+    transform: none !important;
+  }
+
+  .project-flip-face {
+    background: #ffffff !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+    pointer-events: auto !important;
+  }
+
+  .project-flip-back {
+    transform: none !important;
+    margin-top: 10px;
+  }
+
+  .project-flip-hint,
+  .project-flip-close {
     display: none !important;
   }
 
@@ -3448,6 +3698,10 @@ body.light-theme .skill-card .tech-tags span.is-skill-selected {
   background-color: rgba(180, 83, 9, 0.12);
 }
 
+.skill-filter-banner[hidden] {
+  display: none;
+}
+
 .skill-filter-banner {
   display: flex;
   align-items: center;
@@ -3471,6 +3725,16 @@ body.light-theme .skill-filter-banner {
 .project-card.is-skill-match {
   border-color: var(--amber-main) !important;
   box-shadow: 0 0 22px rgba(245, 158, 11, 0.16);
+}
+
+.project-flip-card.is-skill-match {
+  border-color: transparent !important;
+  box-shadow: none;
+}
+
+.project-flip-card.is-skill-match .project-flip-face {
+  border-color: var(--amber-main) !important;
+  box-shadow: 0 0 22px rgba(245, 158, 11, 0.18);
 }
 
 .project-card.is-skill-dimmed {

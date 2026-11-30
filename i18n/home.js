@@ -80,116 +80,146 @@ window.__I18N_VI__.home = {
   "Featured (4)": "Tiêu biểu (4)",
   "Data Analyst (DA)": "Data Analyst (DA)",
   "Data Engineer (DE)": "Data Engineer (DE)",
-  "Read Case Study &amp; Diagrams &rarr;": "Xem Case Study &amp; Sơ đồ &rarr;",
   "Read Case Study &rarr;": "Xem Case Study &rarr;",
   "GitHub Repo": "Kho mã nguồn GitHub",
-  "V5.0.1 CloudOps Diagram": "Sơ đồ CloudOps V5.0.1",
-  "Explore &rarr;": "Khám phá &rarr;",
-  "Snowflake + Cosmos ELT": "Snowflake + Cosmos ELT",
-  "8-Tier RFM Matrix Chart": "Biểu đồ Ma trận RFM 8 nhóm",
-  "Session Funnel Chart": "Biểu đồ Phễu Phiên truy cập",
 
-  // Project Titles & Badges
-  "FLAGSHIP PIPELINE &bull; DATA ENGINEERING &bull; V5.0.1 (OCT – NOV 2026)":
-    "DỰ ÁN TRỌNG ĐIỂM &bull; DATA ENGINEERING &bull; V5.0.1 (10 – 11/2026)",
-  "AWS E-Commerce Modern Data Pipeline (Event-Driven ELT)&nbsp;↗":
-    "Pipeline Dữ liệu E-Commerce trên AWS (Event-Driven ELT)&nbsp;↗",
-  "CLOUD ELT &bull; DATA ENGINEERING &bull; JUN 2026":
-    "CLOUD ELT &bull; DATA ENGINEERING &bull; 06/2026",
-  "Automated End-to-End Cloud ELT Pipeline (Snowflake &amp; dbt)&nbsp;↗":
-    "Cloud ELT Pipeline Tự động End-to-End (Snowflake &amp; dbt)&nbsp;↗",
-  "CUSTOMER INTELLIGENCE &bull; DATA ANALYTICS &bull; SEP 2026":
-    "PHÂN TÍCH KHÁCH HÀNG &bull; DATA ANALYTICS &bull; 09/2026",
-  "Customer 360 &amp; Dynamic RFM Segmentation Analysis&nbsp;↗":
-    "Phân tích Customer 360 &amp; Phân khúc RFM Động&nbsp;↗",
-  "CONVERSION DIAGNOSTICS &bull; DATA ANALYTICS &bull; SEP 2026":
-    "CHẨN ĐOÁN CHUYỂN ĐỔI &bull; DATA ANALYTICS &bull; 09/2026",
-  "Product Performance &amp; Conversion Funnel Analysis&nbsp;↗":
-    "Phân tích Hiệu suất Sản phẩm &amp; Phễu Chuyển đổi&nbsp;↗",
-  "BEHAVIORAL ANALYTICS &bull; DATA ANALYTICS &bull; SEP 2026":
-    "PHÂN TÍCH HÀNH VI &bull; DATA ANALYTICS &bull; 09/2026",
-  "Cohort Analysis &amp; Customer Retention Dynamics&nbsp;↗":
-    "Phân tích Cohort &amp; Động lực Giữ chân Khách hàng&nbsp;↗",
-  "NETWORK VISUALIZATION &bull; DATA ANALYTICS &bull; SEP 2026":
-    "TRỰC QUAN HÓA LUỒNG &bull; DATA ANALYTICS &bull; 09/2026",
-  "User Journey &amp; Traffic Flow Sankey Analysis&nbsp;↗":
-    "Phân tích Hành trình Người dùng &amp; Luồng Truy cập (Sankey)&nbsp;↗",
-  "ALGORITHMIC MINING &bull; DATA ANALYTICS &bull; AUG – SEP 2026":
-    "KHAI PHÁ LUẬT KẾT HỢP &bull; DATA ANALYTICS &bull; 08 – 09/2026",
-  "Market Basket Analysis &amp; Product Bundling Strategy&nbsp;↗":
-    "Phân tích Giỏ hàng (Market Basket) &amp; Chiến lược Bán kèm&nbsp;↗",
-  "PROFITABILITY &amp; BUDGET AUDIT &bull; DATA ANALYTICS &bull; SEP 2026":
-    "KIỂM TOÁN LỢI NHUẬN &amp; NGÂN SÁCH &bull; DATA ANALYTICS &bull; 09/2026",
-  "Customer Profitability Segmentation via Pareto ABC Analysis&nbsp;↗":
-    "Phân khúc Lợi nhuận Khách hàng qua Phân tích Pareto ABC&nbsp;↗",
-  "REVENUE CONCENTRATION &bull; DATA ANALYTICS &bull; SEP 2026":
-    "TẬP TRUNG DOANH THU &bull; DATA ANALYTICS &bull; 09/2026",
-  "E-Commerce Revenue Contribution Analysis (Pareto 80/20)&nbsp;↗":
-    "Phân tích Đóng góp Doanh thu E-Commerce (Pareto 80/20)&nbsp;↗",
+  // Project Badges & Titles (Front & Back)
+  "FLAGSHIP DE &bull; V5.0.1 (OCT – NOV 2026)":
+    "DỰ ÁN DE TRỌNG ĐIỂM &bull; V5.0.1 (10 – 11/2026)",
+  "FLAGSHIP DE &bull; V5.0.1": "DỰ ÁN DE TRỌNG ĐIỂM &bull; V5.0.1",
+  "AWS E-Commerce Modern Data Pipeline":
+    "Pipeline Dữ liệu E-Commerce trên AWS",
 
-  // Project Bullets (9 projects x 3 bullets)
-  "<strong>Business Pain-Point:</strong> Fragmented marketplace CSVs (9 tables, <strong>99,441 orders</strong>), late review/delivery updates, and per-order <code>customer_id</code> resets distort revenue, retention LTV, and SLA tracking—while cron polling wastes compute on empty runs.":
-    "<strong>Bài toán Kinh doanh:</strong> 9 bảng CSV rời rạc (<strong>99.441 đơn hàng</strong>), cập nhật đánh giá/giao hàng đến trễ và việc cấp <code>customer_id</code> mới theo từng đơn làm sai lệch báo cáo doanh thu, LTV giữ chân và SLA—trong khi cron polling gây lãng phí compute ở các lượt chạy rỗng.",
-  "<strong>Business-Ready Output:</strong> Built an event-driven S3 &rarr; SQS &rarr; Airflow 3 &rarr; Redshift &rarr; dbt pipeline delivering <strong>3 Star Schema marts</strong> &amp; <strong>4 BI CSVs (~56 MB)</strong> for accurate revenue, <code>customer_unique_id</code> LTV, and <code>delivery_status</code> reporting.":
-    "<strong>Đầu ra Phục vụ Business:</strong> Xây dựng pipeline hướng sự kiện S3 &rarr; SQS &rarr; Airflow 3 &rarr; Redshift &rarr; dbt tạo <strong>3 bảng Star Schema marts</strong> &amp; <strong>4 file BI CSV (~56 MB)</strong> phục vụ báo cáo doanh thu chuẩn xác, LTV theo <code>customer_unique_id</code> và theo dõi <code>delivery_status</code>.",
-  "<strong>Reliability &amp; FinOps:</strong> Cut idle compute to <strong>$0</strong> (zero empty runs) and blocked duplicate/partial loads via Two-Phase atomic swaps, DLQ + SNS alerting, <strong>11 dbt tests</strong> (<code>5.0.0</code> E2E), and <code>21/21</code> unit tests.":
-    "<strong>Độ tin cậy &amp; FinOps:</strong> Đưa chi phí compute nhàn rỗi về <strong>$0</strong> (0 lần chạy rỗng) và chặn nạp trùng/thiếu dữ liệu nhờ hoán đổi nguyên tử hai pha, cảnh báo DLQ + SNS, <strong>11 dbt tests</strong> (E2E bản <code>5.0.0</code>) và <code>21/21</code> unit tests.",
+  "CLOUD ELT &bull; DE &bull; JUN 2026": "CLOUD ELT &bull; DE &bull; 06/2026",
+  "CLOUD ELT &bull; DE": "CLOUD ELT &bull; DE",
+  "Automated Cloud ELT (Snowflake &amp; dbt)":
+    "Cloud ELT Tự động (Snowflake &amp; dbt)",
 
-  "<strong>Business Pain-Point:</strong> Analysts manually running ad-hoc SQL across normalized TPC-H tables risk inconsistent order/revenue KPIs, broken BI joins, and silent schema drift.":
-    "<strong>Bài toán Kinh doanh:</strong> Chuyên viên phân tích tự viết SQL thủ công trên các bảng TPC-H chuẩn hóa dễ dẫn đến lệch KPI đơn hàng/doanh thu, hỏng phép join BI và sai lệch schema âm thầm.",
-  "<strong>Business-Ready Solution:</strong> Automated a containerized Snowflake &rarr; Airflow (Cosmos) &rarr; dbt pipeline delivering pre-joined Kimball Star Schema marts (<code>fct_orders</code>) ready for self-serve BI.":
-    "<strong>Giải pháp cho Business:</strong> Tự động hóa pipeline Snowflake &rarr; Airflow (Cosmos) &rarr; dbt trong container, tạo các bảng Kimball Star Schema nối sẵn (<code>fct_orders</code>) phục vụ tự tra cứu BI.",
-  "<strong>Data Trust &amp; Governance:</strong> Enforced automated <code>unique</code>, <code>not_null</code>, and PK/FK referential tests in isolated <code>dbt_venv</code> task groups before dashboards refresh.":
-    "<strong>Độ tin cậy &amp; Quản trị:</strong> Áp đặt kiểm thử tự động <code>unique</code>, <code>not_null</code> và toàn vẹn khóa PK/FK trong <code>dbt_venv</code> độc lập trước khi dashboard làm mới.",
+  "FLAGSHIP DA &bull; RFM &bull; SEP 2026":
+    "DỰ ÁN DA TRỌNG ĐIỂM &bull; RFM &bull; 09/2026",
+  "FLAGSHIP DA &bull; RFM": "DỰ ÁN DA TRỌNG ĐIỂM &bull; RFM",
+  "Customer 360 &amp; Dynamic RFM Segmentation":
+    "Customer 360 &amp; Phân khúc RFM Động",
 
-  "<strong>Business Pain-Point &amp; Finding:</strong> Blanket discounting erodes margin; RFM across 17,415 buyers shows top 2 tiers (<strong>&lt;29%</strong>) drive <strong>&gt;53%</strong> revenue ($3.45M+), while <strong>833</strong> <em>Can't-Lose</em> accounts hold <strong>$653k</strong>.":
-    "<strong>Bài toán &amp; Phát hiện:</strong> Giảm giá đại trà làm xói mòn biên lợi nhuận; RFM trên 17.415 khách hàng cho thấy 2 nhóm dẫn đầu (<strong>&lt;29%</strong>) tạo <strong>&gt;53%</strong> doanh thu ($3.45M+), còn <strong>833</strong> khách <em>Can't-Lose</em> nắm <strong>$653k</strong>.",
-  "<strong>Technical Method:</strong> Segmented <strong>51,290</strong> line-items (25,728 <code>OrderID</code>s, 2020–2023 simulated) into 8 RFM tiers via <code>pd.qcut</code> (<code>2024-01-01</code> snapshot) with Customer 360 profiles.":
-    "<strong>Phương pháp Kỹ thuật:</strong> Phân khúc <strong>51.290</strong> dòng đơn hàng (25.728 <code>OrderID</code>, mô phỏng 2020–2023) thành 8 nhóm RFM qua <code>pd.qcut</code> (mốc <code>2024-01-01</code>) kèm hồ sơ Customer 360.",
-  "<strong>Action &amp; Measurement:</strong> Proposed a 70/30 win-back pilot and dormant outreach suppression, tracked via 90-day repeat purchase, retention, and incremental revenue.":
-    "<strong>Đề xuất &amp; Đo lường:</strong> Đề xuất thử nghiệm ngân sách giữ chân 70/30 và dừng tiếp thị nhóm ngủ đông, đo lường qua tỷ lệ mua lại sau 90 ngày, retention và doanh thu tăng thêm.",
+  "FLAGSHIP DA &bull; FUNNEL &bull; SEP 2026":
+    "DỰ ÁN DA TRỌNG ĐIỂM &bull; PHỄU &bull; 09/2026",
+  "FLAGSHIP DA &bull; FUNNEL": "DỰ ÁN DA TRỌNG ĐIỂM &bull; PHỄU",
+  "Product &amp; Conversion Funnel Diagnostics":
+    "Hiệu suất Sản phẩm &amp; Phễu Chuyển đổi",
 
-  "<strong>Business Pain-Point &amp; Finding:</strong> High traffic masks checkout friction—<em>Love Bear</em> gets only <strong>10.0%</strong> catalog views despite <strong>55.6%</strong> PDP-to-Cart conversion (vs. <em>Mr. Fuzzy</em> 62.2% / 43.0%), with ~<strong>66%</strong> cart drop-off.":
-    "<strong>Bài toán &amp; Phát hiện:</strong> Lưu lượng lớn che lấp điểm nghẽn thanh toán—<em>Love Bear</em> chỉ nhận <strong>10,0%</strong> lượt xem danh mục dù chuyển đổi PDP-to-Cart đạt <strong>55,6%</strong> (so với <em>Mr. Fuzzy</em> 62,2% / 43,0%), kèm ~<strong>66%</strong> rơi rụng ở giỏ hàng.",
-  "<strong>Technical Method:</strong> Built sequential unique-session Plotly funnels across <strong>261,231</strong> catalog sessions (472,871 total; 32,313 orders) and computed Net Revenue After Refunds.":
-    "<strong>Phương pháp Kỹ thuật:</strong> Xây dựng phễu tuần tự theo phiên duy nhất trên Plotly qua <strong>261.231</strong> phiên xem danh mục (472.871 tổng phiên; 32.313 đơn) và tính Doanh thu ròng sau hoàn tiền.",
-  "<strong>Action &amp; Measurement:</strong> Proposed A/B tests for <em>Love Bear</em> cross-sell placement and 1h/24h cart-recovery reminders, tracked via Cart-to-Order completion and Net Revenue per Session.":
-    "<strong>Đề xuất &amp; Đo lường:</strong> Đề xuất A/B test vị trí bán chéo <em>Love Bear</em> và chuỗi nhắc giỏ hàng 1 giờ/24 giờ, đo lường bằng tỷ lệ hoàn tất đơn hàng và Doanh thu ròng mỗi phiên.",
+  "BEHAVIORAL DA &bull; COHORT &bull; SEP 2026":
+    "HÀNH VI KHÁCH HÀNG &bull; COHORT &bull; 09/2026",
+  "BEHAVIORAL DA &bull; COHORT": "HÀNH VI KHÁCH HÀNG &bull; COHORT",
+  "Cohort &amp; Customer Retention Dynamics":
+    "Phân tích Cohort &amp; Giữ chân Khách hàng",
 
-  "<strong>Business Pain-Point &amp; Finding:</strong> Steady user acquisition hides early churn—2022 cohorts drop to a <strong>1%–3% Month-1 baseline</strong>, while B2B accounts show <strong>5%–6%</strong> restock bumps at Months 5 &amp; 8 across 51,290 simulated transactions.":
-    "<strong>Bài toán &amp; Phát hiện:</strong> Lượng khách mới đều che giấu rời bỏ sớm—cohort 2022 tụt về nền <strong>1%–3% ở Tháng 1</strong>, trong khi khách B2B có nhịp nhập lại <strong>5%–6%</strong> ở Tháng 5 &amp; 8 trên 51.290 giao dịch mô phỏng.",
-  "<strong>Technical Method:</strong> Modeled B2B/B2C cohort retention heatmaps and eliminated left-truncation bias by anchoring <code>FirstPurchaseDate</code> globally before filtering 2022 cohort windows.":
-    "<strong>Phương pháp Kỹ thuật:</strong> Xây dựng heatmap giữ chân theo cohort B2B/B2C và loại bỏ sai lệch cắt trái (left-truncation bias) bằng cách neo <code>FirstPurchaseDate</code> toàn cục trước khi lọc khung cohort năm 2022.",
-  "<strong>Action &amp; Measurement:</strong> Proposed Day 20–25 nurture campaigns and Month 4/7 B2B CRM alerts, measured through cohort holdouts on Month-1 and Month-3 retention rates.":
-    "<strong>Đề xuất &amp; Đo lường:</strong> Đề xuất chiến dịch chăm sóc ngày 20–25 cho B2C và cảnh báo CRM tháng 4/7 cho B2B, đo lường qua nhóm đối chứng (holdout) trên tỷ lệ giữ chân tháng 1 và tháng 3.",
+  "CLICKSTREAM DA &bull; SANKEY &bull; SEP 2026":
+    "LUỒNG CLICKSTREAM &bull; SANKEY &bull; 09/2026",
+  "CLICKSTREAM DA &bull; SANKEY": "LUỒNG CLICKSTREAM &bull; SANKEY",
+  "User Journey &amp; Traffic Flow Sankey":
+    "Hành trình Người dùng &amp; Luồng Sankey",
 
-  "<strong>Business Pain-Point &amp; Finding:</strong> Aggregate channel KPIs hide multi-touch leaks; <strong>1.18M+ pageviews</strong> (32,313 orders) expose heavy mobile drop-off and repeat-buyer flows from <em>Mr. Fuzzy &rarr; Love Bear</em>.":
-    "<strong>Bài toán &amp; Phát hiện:</strong> KPI tổng hợp theo kênh che khuất điểm rơi đa chạm; <strong>1,18 triệu+ lượt xem trang</strong> (32.313 đơn) lộ rõ tỷ lệ rơi rụng trên mobile và luồng mua lại <em>Mr. Fuzzy &rarr; Love Bear</em>.",
-  "<strong>Technical Method:</strong> Filtered 211,640 single-page bouncers to isolate <strong>261,231 engaged sessions</strong>, resolved circular Plotly Sankey crashes with chronological <code>.rank()</code> prefixes, and trimmed join memory via <code>usecols</code>.":
-    "<strong>Phương pháp Kỹ thuật:</strong> Loại 211.640 phiên thoát ngay trang đầu để cô lập <strong>261.231 phiên tương tác</strong>, xử lý lỗi vòng lặp Plotly Sankey bằng tiền tố <code>.rank()</code> theo thời gian và tối ưu RAM khi join qua <code>usecols</code>.",
-  "<strong>Action &amp; Measurement:</strong> Recommended a mobile checkout UX audit and 14-day post-purchase cross-sell triggers, measured via mobile Cart-to-Order rate and 30-day repeat purchase lift.":
-    "<strong>Đề xuất &amp; Đo lường:</strong> Kiến nghị rà soát trải nghiệm thanh toán mobile và tự động gợi ý bán chéo sau 14 ngày mua hàng, đo lường bằng tỷ lệ Cart-to-Order trên mobile và mức tăng mua lại sau 30 ngày.",
+  "MINING DA &bull; APRIORI &bull; AUG – SEP 2026":
+    "KHAI PHÁ GIỎ HÀNG &bull; APRIORI &bull; 08 – 09/2026",
+  "MINING DA &bull; APRIORI": "KHAI PHÁ GIỎ HÀNG &bull; APRIORI",
+  "Market Basket &amp; Bundling Strategy":
+    "Phân tích Giỏ hàng &amp; Chiến lược Bán kèm",
 
-  "<strong>Business Pain-Point &amp; Finding:</strong> Unstructured cross-selling misses AOV upside; mining <strong>25,728 baskets</strong> surfaced Home Spa &amp; Wellness bundles reaching <strong>4.25 Lift</strong> and <strong>45% confidence</strong>.":
-    "<strong>Bài toán &amp; Phát hiện:</strong> Bán chéo cảm tính bỏ lỡ cơ hội tăng AOV; khai phá <strong>25.728 giỏ hàng</strong> tìm ra bộ combo Home Spa &amp; Wellness đạt tới <strong>4,25 Lift</strong> và <strong>45% confidence</strong>.",
-  "<strong>Technical Method:</strong> Tuned Apriori <code>min_support</code> to <code>0.005</code> (&ge;129 orders) to prevent combinatorial OOM failures and deduplicated basket items via <code>.unique()</code> before <code>TransactionEncoder</code>.":
-    "<strong>Phương pháp Kỹ thuật:</strong> Tinh chỉnh ngưỡng <code>min_support</code> của Apriori về <code>0.005</code> (&ge;129 đơn) để tránh tràn RAM tổ hợp và khử trùng sản phẩm trong giỏ bằng <code>.unique()</code> trước khi chạy <code>TransactionEncoder</code>.",
-  "<strong>Action &amp; Measurement:</strong> Designed a 10%-discounted 4-item bundle pilot to test via 50/50 checkout A/B testing on Incremental Gross Profit per Order and AOV Lift.":
-    "<strong>Đề xuất &amp; Đo lường:</strong> Thiết kế gói thử nghiệm combo 4 món giảm 10% để A/B test 50/50 tại bước thanh toán, đo lường bằng Lợi nhuận gộp tăng thêm mỗi đơn và mức tăng AOV.",
+  "PROFITABILITY DA &bull; ABC &bull; SEP 2026":
+    "LỢI NHUẬN KHÁCH HÀNG &bull; ABC &bull; 09/2026",
+  "PROFITABILITY DA &bull; ABC": "LỢI NHUẬN KHÁCH HÀNG &bull; ABC",
+  "Customer Profitability (Pareto ABC)":
+    "Phân khúc Lợi nhuận (Pareto ABC)",
 
-  "<strong>Business Pain-Point &amp; Finding:</strong> A 500-gift appreciation cap risks under-serving VIPs; across <strong>17,415 buyers</strong>, <strong>2,254</strong> Group A accounts (12.94%) drive <strong>80%</strong> of dataset <code>Profit</code>—leaving 1,754 VIPs unallocated.":
-    "<strong>Bài toán &amp; Phát hiện:</strong> Hạn mức 500 quà tri ân dễ bỏ sót VIP; trong <strong>17.415 khách hàng</strong>, có <strong>2.254</strong> tài khoản nhóm A (12,94%) tạo <strong>80%</strong> trường <code>Profit</code>—để hụt 1.754 VIP chưa được phủ.",
-  "<strong>Technical Method:</strong> Executed IQR outlier scanning across <strong>51,290 transactions</strong> (25,728 orders), aggregated transaction profitability, and segmented ABC tiers via cumulative sums.":
-    "<strong>Phương pháp Kỹ thuật:</strong> Quét ngoại lệ IQR trên <strong>51.290 giao dịch</strong> (25.728 đơn), tổng hợp lợi nhuận giao dịch và phân tầng ABC theo tổng tích lũy.",
-  "<strong>Action &amp; Measurement:</strong> Proposed physical gifts for Top 1–500 VIPs and digital rewards for Ranks 501–2,254, validated against holdout controls on 90-day retention and reward ROI.":
-    "<strong>Đề xuất &amp; Đo lường:</strong> Đề xuất quà vật lý cho Top 1–500 VIP và ưu đãi số cho hạng 501–2.254, kiểm chứng qua nhóm đối chứng về tỷ lệ giữ chân 90 ngày và ROI chương trình quà tặng.",
+  "REVENUE DA &bull; PARETO 80/20 &bull; SEP 2026":
+    "TẬP TRUNG DOANH THU &bull; PARETO 80/20 &bull; 09/2026",
+  "REVENUE DA &bull; PARETO": "TẬP TRUNG DOANH THU &bull; PARETO",
+  "E-Commerce Revenue Pareto (80/20)":
+    "Đóng góp Doanh thu Pareto (80/20)",
 
-  "<strong>Business Pain-Point &amp; Finding:</strong> Gross sales hide refund drag and SKU risk; across <strong>32,313 orders</strong>, <strong>2 core SKUs</strong> drive <strong>80.4%</strong> of net revenue with <strong>62.0%</strong> reliance on <em>Mr. Fuzzy</em>.":
-    "<strong>Bài toán &amp; Phát hiện:</strong> Doanh số gộp che mất lực kéo hoàn tiền và rủi ro phụ thuộc SKU; trên <strong>32.313 đơn</strong>, chỉ <strong>2 SKU lõi</strong> tạo <strong>80,4%</strong> doanh thu ròng với <strong>62,0%</strong> dồn vào <em>Mr. Fuzzy</em>.",
-  "<strong>Technical Method:</strong> Deducted item-level refunds to compute Net Revenue After Refunds and Gross Margin (<code>price_usd - cogs_usd</code>) before descending Pareto cumulative sorting.":
-    "<strong>Phương pháp Kỹ thuật:</strong> Khấu trừ hoàn tiền từng sản phẩm để tính Doanh thu ròng sau hoàn tiền và Biên lợi nhuận gộp (<code>price_usd - cogs_usd</code>) trước khi sắp xếp tích lũy Pareto giảm dần.",
-  "<strong>Action &amp; Measurement:</strong> Proposed safety-stock buffers for top 3 SKUs, tail-SKU bundling, and ROAS-monitored ad allocation tests evaluated via Inventory Turnover and Incremental ROAS.":
-    "<strong>Đề xuất &amp; Đo lường:</strong> Đề xuất tồn kho an toàn cho Top 3 SKU, gom combo nhóm SKU đuôi dài và thử nghiệm phân bổ ngân sách quảng cáo theo ROAS, đo lường bằng Vòng quay tồn kho và ROAS tăng thêm.",
+  // Project 1-Line Overview Hooks (Front Face)
+  "Turned 9 fragmented CSVs (<strong>99,441</strong> orders) into trusted BI datasets at <strong>$0</strong> idle compute.":
+    "Biến 9 file CSV rời rạc (<strong>99.441</strong> đơn) thành dữ liệu BI tin cậy với <strong>$0</strong> chi phí nhàn rỗi.",
+  "Replaced manual SQL scripts with automated Star Schema tables ready for self-serve BI.":
+    "Thay thế SQL thủ công bằng bảng Star Schema tự động sẵn sàng cho self-serve BI.",
+  "Stopped blanket discounting by identifying the <strong>&lt;29%</strong> VIPs driving <strong>&gt;53%</strong> of revenue ($3.45M+).":
+    "Chấm dứt giảm giá đại trà bằng cách khoanh vùng <strong>&lt;29%</strong> nhóm VIP tạo <strong>&gt;53%</strong> doanh thu ($3.45M+).",
+  "Exposed a <strong>66%</strong> checkout drop-off and a high-converting SKU starved at <strong>10%</strong> catalog views.":
+    "Chỉ ra điểm nghẽn <strong>66%</strong> rớt đơn khi thanh toán và 1 SKU chuyển đổi cao bị thiếu lượt xem (<strong>10%</strong>).",
+  "Separated early B2C churn (<strong>1%–3%</strong> M1) from B2B restock cycles (<strong>5%–6%</strong> at M5/M8) to time CRM.":
+    "Tách nhịp rời bỏ sớm B2C (<strong>1%–3%</strong> T1) khỏi chu kỳ nhập lại B2B (<strong>5%–6%</strong> T5/T8) để hẹn lịch CRM.",
+  "Mapped <strong>1.18M+</strong> pageviews to reveal mobile checkout leaks and cross-product repeat paths.":
+    "Dựng bản đồ <strong>1,18M+</strong> lượt xem trang để tìm điểm rớt đơn mobile và luồng mua lại chéo sản phẩm.",
+  "Mined <strong>25,728</strong> orders to uncover <strong>4.25x-lift</strong> product bundles for data-backed cross-selling.":
+    "Khai phá <strong>25.728</strong> đơn hàng để tìm các combo bán kèm đạt độ nâng tới <strong>4,25 lần</strong> giúp tăng giá trị đơn.",
+  "Fixed a 500-gift VIP cap that left <strong>1,754</strong> top-profit accounts (<strong>80%</strong> Profit) unrewarded.":
+    "Khắc phục hạn mức 500 quà khiến <strong>1.754</strong> khách hàng nhóm lợi nhuận cao (<strong>80%</strong> Profit) bị bỏ sót.",
+  "Proved <strong>2 core SKUs</strong> drive <strong>80.4%</strong> of net revenue—exposing stockout &amp; concentration risk.":
+    "Chứng minh <strong>2 SKU lõi</strong> tạo <strong>80,4%</strong> doanh thu ròng—cảnh báo rủi ro đứt hàng và phụ thuộc sản phẩm.",
+
+  // Project Overview Bullets (Back Face - Problem / Approach / Business Value)
+  "<strong>Problem:</strong> Raw CSVs, late reviews, and per-order ID resets distorted LTV and SLA reports, while cron polling wasted budget.":
+    "<strong>Bài toán:</strong> CSV rời rạc, đánh giá về trễ và reset ID theo từng đơn làm lệch báo cáo LTV/SLA, trong khi cron chạy rỗng gây tốn phí.",
+  "<strong>Approach:</strong> Built an event-driven CloudFormation pipeline (S3 &rarr; SQS &rarr; Airflow 3 &rarr; Redshift &rarr; dbt) with safe atomic loads.":
+    "<strong>Cách giải quyết:</strong> Dựng pipeline CloudFormation hướng sự kiện (S3 &rarr; SQS &rarr; Airflow 3 &rarr; Redshift &rarr; dbt) nạp dữ liệu an toàn, nguyên tử.",
+  "<strong>Business Value:</strong> Delivered 3 Star Schema marts &amp; 4 BI CSVs at <strong>$0</strong> idle cost, backed by CloudWatch/SNS alerts, 11 dbt tests &amp; <code>21/21</code> unit tests (Docker).":
+    "<strong>Giá trị mang lại:</strong> Xuất 3 bảng Star Schema &amp; 4 BI CSVs với <strong>$0</strong> chi phí nhàn rỗi, có cảnh báo CloudWatch/SNS, 11 dbt tests &amp; <code>21/21</code> unit tests (Docker).",
+
+  "<strong>Problem:</strong> Teams writing ad-hoc SQL on raw TPC-H tables caused inconsistent revenue KPIs and broken dashboard joins.":
+    "<strong>Bài toán:</strong> Tự viết SQL rời rạc trên bảng TPC-H thô dễ gây lệch KPI doanh thu giữa các team và hỏng phép join dashboard.",
+  "<strong>Approach:</strong> Automated a containerized Snowflake &rarr; Airflow (Cosmos) &rarr; dbt workflow producing unified Star Schema marts (<code>fct_orders</code>).":
+    "<strong>Cách giải quyết:</strong> Tự động hóa luồng Snowflake &rarr; Airflow (Cosmos) &rarr; dbt đóng gói trong container để tạo bảng Star Schema chuẩn (<code>fct_orders</code>).",
+  "<strong>Business Value:</strong> Enabled reliable self-serve BI with automated Python &amp; key-integrity checks blocking bad data before refresh.":
+    "<strong>Giá trị mang lại:</strong> Phục vụ self-serve BI tin cậy với kiểm thử Python &amp; toàn vẹn khóa tự động chặn dữ liệu lỗi trước khi làm mới báo cáo.",
+
+  "<strong>Problem:</strong> Mass promotions eroded profit margin without knowing which customer groups actually drove value or churn risk.":
+    "<strong>Bài toán:</strong> Khuyến mãi đại trà làm bào mòn biên lợi nhuận vì chưa phân biệt được nhóm khách tạo giá trị với nhóm sắp rời bỏ.",
+  "<strong>Approach:</strong> Grouped <strong>17,415</strong> buyers (51,290 line-items) into 8 RFM behavior tiers and built demographic/basket Customer 360 profiles.":
+    "<strong>Cách giải quyết:</strong> Phân <strong>17.415</strong> khách hàng (51.290 dòng đơn) thành 8 nhóm hành vi RFM kèm hồ sơ Customer 360 đa chiều.",
+  "<strong>Business Value:</strong> Pinpointed <strong>833</strong> <em>Can't-Lose</em> VIPs ($653k at risk) for a targeted 70/30 win-back pilot while cutting dormant ad waste.":
+    "<strong>Giá trị mang lại:</strong> Khoanh vùng <strong>833</strong> VIP <em>Can't-Lose</em> ($653k rủi ro) cho gói giữ chân 70/30 và cắt chi phí tiếp thị vào nhóm ngủ đông.",
+
+  "<strong>Problem:</strong> High store traffic hid where shoppers abandoned purchases and which products lost revenue to refunds.":
+    "<strong>Bài toán:</strong> Lượng truy cập cao che lấp điểm khách bỏ giỏ hàng và những sản phẩm bị hoàn tiền làm hụt doanh thu thực.",
+  "<strong>Approach:</strong> Tracked <strong>261,231</strong> catalog sessions step-by-step (Catalog &rarr; PDP &rarr; Cart &rarr; Order) and audited net post-refund revenue.":
+    "<strong>Cách giải quyết:</strong> Theo dõi từng bước phễu trên <strong>261.231</strong> phiên danh mục và đối soát doanh thu ròng sau khi trừ hoàn tiền.",
+  "<strong>Business Value:</strong> Proposed cross-selling <em>Love Bear</em> (<strong>55.6%</strong> cart rate) and 1h/24h cart-recovery A/B tests to lift orders without buying ads.":
+    "<strong>Giá trị mang lại:</strong> Đề xuất bán chéo <em>Love Bear</em> (<strong>55,6%</strong> vào giỏ) và A/B test nhắc giỏ hàng 1h/24h để tăng đơn mà không tăng chi phí quảng cáo.",
+
+  "<strong>Problem:</strong> Steady new-buyer acquisition masked how quickly repeat retention dropped after Month 1.":
+    "<strong>Bài toán:</strong> Lượng khách mới đều đặn che giấu tốc độ sụt giảm mạnh của tỷ lệ khách quay lại ngay sau Tháng đầu tiên.",
+  "<strong>Approach:</strong> Modeled clean B2B vs. B2C cohort retention heatmaps across <strong>17,415</strong> customers without date-window bias.":
+    "<strong>Cách giải quyết:</strong> Dựng bản đồ giữ chân B2B vs. B2C trên <strong>17.415</strong> khách hàng, xử lý triệt để sai lệch cắt mốc thời gian.",
+  "<strong>Business Value:</strong> Enabled timed Day 20–25 B2C nurture flows and Month 4/7 B2B restock reminders instead of generic blasts.":
+    "<strong>Giá trị mang lại:</strong> Giúp thiết kế lịch chăm sóc đúng điểm rơi (Ngày 20–25 cho B2C; Tháng 4 &amp; 7 cho B2B) thay vì gửi tin đại trà.",
+
+  "<strong>Problem:</strong> Channel-level metrics couldn't explain how shoppers actually navigated or dropped off between pages.":
+    "<strong>Bài toán:</strong> Chỉ số tổng hợp theo kênh không giải thích được khách hàng đã điều hướng qua các trang và rơi rụng ở bước nào.",
+  "<strong>Approach:</strong> Filtered 211k single-page bounces to map <strong>261,231</strong> engaged customer journeys across device &amp; order sequence.":
+    "<strong>Cách giải quyết:</strong> Loại bỏ 211k phiên thoát sớm để vẽ hành trình của <strong>261.231</strong> phiên tương tác thực theo thiết bị và thứ tự đơn hàng.",
+  "<strong>Business Value:</strong> Flagged mobile checkout UX as the top leak to fix and surfaced 14-day cross-sell paths from <em>Mr. Fuzzy &rarr; Love Bear</em>.":
+    "<strong>Giá trị mang lại:</strong> Chỉ ra thanh toán trên mobile là điểm rò rỉ lớn nhất và gợi ý bán chéo sau 14 ngày theo luồng <em>Mr. Fuzzy &rarr; Love Bear</em>.",
+
+  "<strong>Problem:</strong> Guesswork product recommendations missed opportunities to increase average order value (AOV).":
+    "<strong>Bài toán:</strong> Việc gợi ý sản phẩm bán kèm theo cảm tính làm bỏ lỡ cơ hội tăng giá trị trung bình mỗi đơn hàng (AOV).",
+  "<strong>Approach:</strong> Mined co-purchase rules across <strong>25,728</strong> unique baskets, isolating high-confidence Home Spa &amp; Wellness pairs.":
+    "<strong>Cách giải quyết:</strong> Khai phá quy luật mua kèm trên <strong>25.728</strong> giỏ hàng để tìm các nhóm sản phẩm Home Spa &amp; Wellness đi cùng nhau.",
+  "<strong>Business Value:</strong> Designed a 10%-off 4-item bundle pilot (up to <strong>4.25 Lift</strong>, <strong>45%</strong> confidence) ready for checkout A/B testing.":
+    "<strong>Giá trị mang lại:</strong> Thiết kế gói thử nghiệm combo 4 món giảm 10% (độ nâng tới <strong>4,25 Lift</strong>, <strong>45%</strong> tin cậy) sẵn sàng A/B test tại thanh toán.",
+
+  "<strong>Problem:</strong> A fixed 500-gift budget risked under-serving the broader base of high-profit VIP buyers.":
+    "<strong>Bài toán:</strong> Ngân sách cố định 500 phần quà dễ bỏ sót phần lớn tệp khách hàng VIP thực sự mang lại lợi nhuận cao.",
+  "<strong>Approach:</strong> Audited profit outliers across <strong>17,415</strong> buyers and ranked cumulative <code>Profit</code> into ABC tiers.":
+    "<strong>Cách giải quyết:</strong> Kiểm tra dữ liệu ngoại lệ trên <strong>17.415</strong> khách hàng và phân hạng đóng góp <code>Profit</code> tích lũy theo mô hình ABC.",
+  "<strong>Business Value:</strong> Replaced the cap with tiered rewards—physical gifts for Top 500 &amp; low-cost digital perks for <strong>1,754</strong> remaining Group A VIPs.":
+    "<strong>Giá trị mang lại:</strong> Thay hạn mức cứng bằng quà tặng phân tầng: quà vật lý cho Top 500 và ưu đãi số tiết kiệm chi phí cho <strong>1.754</strong> VIP nhóm A còn lại.",
+
+  "<strong>Problem:</strong> Gross sales masked refund drag and dangerous over-reliance on a single flagship product.":
+    "<strong>Bài toán:</strong> Doanh số gộp che khuất tỷ lệ hoàn tiền và rủi ro doanh thu phụ thuộc quá lớn vào một sản phẩm chủ lực.",
+  "<strong>Approach:</strong> Deducted refunds across <strong>32,313</strong> orders to rank true Net Revenue and Gross Margin via Pareto 80/20 curves.":
+    "<strong>Cách giải quyết:</strong> Khấu trừ hoàn tiền trên <strong>32.313</strong> đơn để xếp hạng Doanh thu ròng và Biên lợi nhuận thực theo đường cong Pareto 80/20.",
+  "<strong>Business Value:</strong> Recommended safety-stock buffers for Top-3 SKUs (<strong>62.0%</strong> on <em>Mr. Fuzzy</em>) and bundling to monetize long-tail items.":
+    "<strong>Giá trị mang lại:</strong> Đề xuất mức tồn kho an toàn cho Top 3 SKU (<em>Mr. Fuzzy</em> chiếm <strong>62,0%</strong>) và gom combo để thúc đẩy nhóm sản phẩm đuôi dài.",
 
   // Credentials & Training
   "Verified Credential": "Chứng chỉ đã xác thực",

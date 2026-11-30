@@ -353,7 +353,8 @@ function renderProjectsVisibility(animateTransition) {
   if (useFlip) {
     projectCards.forEach((card) => {
       if (!card.classList.contains("is-hidden")) {
-        firstRects.set(card, card.getBoundingClientRect().top);
+        const rect = card.getBoundingClientRect();
+        firstRects.set(card, { top: rect.top, left: rect.left });
       }
     });
   }
@@ -381,6 +382,9 @@ function renderProjectsVisibility(animateTransition) {
 
     const wasVisible = firstRects.has(card);
     card.classList.toggle("is-hidden", !shouldShow);
+    if (!shouldShow) {
+      card.classList.remove("is-flipped");
+    }
 
     if (shouldShow && useFlip) {
       card.classList.remove("reveal-item", "is-revealed", "reveal-done", "is-filter-enter");
@@ -398,15 +402,16 @@ function renderProjectsVisibility(animateTransition) {
   if (useFlip) {
     // FLIP Play for cards that remained visible and shifted position
     stayedVisible.forEach((card) => {
-      const firstTop = firstRects.get(card);
-      const lastTop = card.getBoundingClientRect().top;
-      const dy = firstTop - lastTop;
-      if (Math.abs(dy) > 1) {
+      const firstPos = firstRects.get(card);
+      const lastRect = card.getBoundingClientRect();
+      const dx = firstPos.left - lastRect.left;
+      const dy = firstPos.top - lastRect.top;
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
         card.style.transition = "none";
-        card.style.transform = `translateY(${dy}px)`;
+        card.style.transform = `translate(${dx}px, ${dy}px)`;
         void card.offsetWidth;
         card.style.transition = "transform 0.38s cubic-bezier(0.22, 1, 0.36, 1)";
-        card.style.transform = "translateY(0)";
+        card.style.transform = "translate(0, 0)";
         setTimeout(() => {
           card.style.transition = "";
           card.style.transform = "";
@@ -873,6 +878,59 @@ let updateScrollProgress = function () {};
   });
 })();
 
+// --- 10.5 PROJECT 3D FLIP CARDS (TOUCH, CLOSE BUTTON & KEYBOARD) ---
+(function initProjectFlipCards() {
+  const cards = document.querySelectorAll(".project-flip-card");
+  if (!cards.length) return;
+
+  const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  function closeCard(card) {
+    card.classList.remove("is-flipped");
+    if (document.activeElement && card.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
+  }
+
+  cards.forEach((card) => {
+    const closeBtn = card.querySelector(".project-flip-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeCard(card);
+      });
+    }
+
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      if (!hoverCapable.matches) {
+        const willFlip = !card.classList.contains("is-flipped");
+        cards.forEach((other) => {
+          if (other !== card) other.classList.remove("is-flipped");
+        });
+        card.classList.toggle("is-flipped", willFlip);
+      }
+    });
+
+    card.addEventListener("keydown", (e) => {
+      if (e.target !== card) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        card.classList.toggle("is-flipped");
+      } else if (e.key === "Escape") {
+        closeCard(card);
+      }
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (hoverCapable.matches) return;
+    if (!e.target.closest(".project-flip-card")) {
+      cards.forEach((card) => card.classList.remove("is-flipped"));
+    }
+  });
+})();
+
 // --- 11. BILINGUAL I18N (EN / VI) ENGINE ---
 (function initBilingualI18n() {
   const navActions = document.querySelector(".nav-actions");
@@ -926,6 +984,8 @@ let updateScrollProgress = function () {};
     ".skill-applied",
     ".filter-btn",
     ".project-badge",
+    ".project-hook",
+    ".project-flip-hint",
     ".project-card .project-desc",
     ".project-card .project-bullets li",
     ".project-card .project-highlights li",
