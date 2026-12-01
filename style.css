@@ -1104,6 +1104,71 @@ body:not(.light-theme) .filter-btn.active {
   color: var(--text-main);
 }
 
+/* HERO TAGLINE (personal motto) */
+.hero-tagline {
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-main);
+  margin: 0 0 18px;
+  padding-left: 12px;
+  border-left: 3px solid var(--amber-main);
+}
+
+/* "BOOK A CHAT" CTA */
+.btn-chat {
+  background-color: rgba(var(--accent-rgb), 0.12);
+  color: var(--amber-main);
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+}
+
+.btn-chat:hover {
+  background-color: var(--amber-main);
+  color: var(--accent-contrast);
+  box-shadow: 0 4px 14px var(--amber-glow);
+}
+
+.btn-chat-lg {
+  padding: 13px 28px;
+  font-size: 0.95rem;
+}
+
+.contact-cta {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 28px;
+}
+
+/* PROJECT HEADLINE METRIC CHIP (front face of flip cards) */
+.project-metric {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  max-width: 100%;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+}
+
+.project-metric-value {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--amber-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.project-metric-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
 .project-hook {
   font-size: 0.82rem;
   line-height: 1.45;

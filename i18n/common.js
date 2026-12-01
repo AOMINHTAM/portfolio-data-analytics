@@ -30,8 +30,8 @@ window.__I18N_VI__.common = {
   "&larr; Previous Case Study": "&larr; Case Study Trước",
   "Next Case Study &rarr;": "Case Study Tiếp theo &rarr;",
   "View Repository on GitHub &rarr;": "Xem Mã nguồn trên GitHub &rarr;",
-  "&copy; 2026 Ao Minh Tâm. Designed with Cyber Amber Aesthetic.":
-    "&copy; 2026 Ao Minh Tâm. Thiết kế theo phong cách Cyber Amber.",
+  "&copy; 2026 Ao Minh Tâm. Designed with Steel Cobalt Aesthetic.":
+    "&copy; 2026 Ao Minh Tâm. Thiết kế theo phong cách Steel Cobalt.",
 
   // Case study bottom prev/next titles
   "AWS Event-Driven ELT (V5)": "AWS Event-Driven ELT (V5)",

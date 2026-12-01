@@ -24,6 +24,20 @@ window.__I18N_VI__.home = {
   "<strong>Core:</strong> SQL &bull; Python &bull; Power BI &bull; AWS &bull; Airflow 3 &bull; dbt":
     "<strong>Trọng tâm:</strong> SQL &bull; Python &bull; Power BI &bull; AWS &bull; Airflow 3 &bull; dbt",
 
+  // Hero tagline, CTA & project headline metrics
+  "Just do it. Ship data, learn fast, iterate.": "Cứ làm đi. Chỉ có làm mới có cơ hội thành công.",
+  "💬 Book a chat": "💬 Đặt lịch trò chuyện",
+  "💬 Book a chat on LinkedIn": "💬 Đặt lịch trò chuyện qua LinkedIn",
+  "Olist orders modeled": "đơn hàng Olist được mô hình hóa",
+  "dbt-automated ELT": "ELT tự động hóa bằng dbt",
+  "of revenue from &lt;29% VIPs": "doanh thu đến từ &lt;29% khách VIP",
+  "checkout drop-off": "tỷ lệ rời bỏ ở bước thanh toán",
+  "M1 B2C churn": "churn B2C ở tháng đầu (M1)",
+  "pageviews mapped": "lượt xem trang được phân tích",
+  "lift product bundles": "bundle sản phẩm có độ lift cao",
+  "accounts drive 80% of profit": "tài khoản tạo ra 80% lợi nhuận",
+  "of net revenue from 2 core SKUs": "doanh thu ròng đến từ 2 SKU cốt lõi",
+
   // Section headings
   "ABOUT ME": "GIỚI THIỆU BẢN THÂN",
   "EDUCATION &amp; ACTIVITIES": "HỌC VẤN &amp; HOẠT ĐỘNG",
