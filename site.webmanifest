@@ -4,8 +4,8 @@
   "description": "Portfolio of Ao Minh Tâm — Data Analytics (SQL, Python, Power BI) and Cloud Data Engineering (AWS, Snowflake, Airflow 3, dbt).",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f1015",
-  "theme_color": "#0f1015",
+  "background_color": "#0a0c10",
+  "theme_color": "#0a0c10",
   "icons": [
     {
       "src": "/images/icon-192.png",

@@ -95,7 +95,7 @@ function syncThemeButtonLabel() {
 function syncThemeColorMeta(isLight) {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", isLight ? "#f8fafc" : "#0f1015");
+    meta.setAttribute("content", isLight ? "#eef1f6" : "#0a0c10");
   }
 }
 
@@ -2501,9 +2501,9 @@ let updateScrollProgress = function () {};
 
     try {
       console.log(
-        "%c AO MINH TAM // CYBER AMBER DATA PORTFOLIO %c  Tip: type hireTam() or press Shift + X for Schema Overlay",
-        "background:#f59e0b;color:#140c00;font-weight:800;padding:4px 8px;border-radius:4px;",
-        "color:#fbbf24;font-weight:600;font-family:monospace;"
+        "%c AO MINH TAM // STEEL COBALT DATA PORTFOLIO %c  Tip: type hireTam() or press Shift + X for Schema Overlay",
+        "background:#60a5fa;color:#0a0c10;font-weight:800;padding:4px 8px;border-radius:4px;",
+        "color:#93c5fd;font-weight:600;font-family:monospace;"
       );
       console.log("%cProfile Telemetry:", "color:#9ca3af;font-weight:700;", profile);
     } catch (_) {
