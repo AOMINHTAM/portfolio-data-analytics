@@ -646,6 +646,20 @@ body:not(.light-theme) .btn-amber {
   transform: scale(1.05);
 }
 
+.avatar-circle--photo {
+  overflow: hidden;
+  padding: 0;
+  background-color: #0d1017;
+}
+
+.avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+}
+
 .avatar-text {
   font-size: 2.8rem;
   font-weight: 800;
@@ -674,6 +688,11 @@ body:not(.light-theme) .btn-amber {
   width: 86px;
   height: 86px;
   margin-bottom: 10px;
+}
+
+.snapshot-frame .avatar-circle--photo {
+  width: 108px;
+  height: 108px;
 }
 
 .snapshot-frame .avatar-text {
