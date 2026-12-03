@@ -3046,16 +3046,16 @@ let updateScrollProgress = function () {};
       issuer: "ASEAN Foundation",
       date: "Nov 2026",
       url: "images/certs/asean_ai_career_readiness.jpg",
-      logoType: "text",
-      logoText: "ASEAN"
+      logoType: "image",
+      logoSrc: "images/certs/logo-asean.png"
     },
     {
       title: "dbt Fundamentals — Verified Credential",
       issuer: "dbt Labs",
       date: "Verified",
       url: "https://credentials.getdbt.com/daf3523f-38ca-48fe-9b95-548d6ca7da8d",
-      logoType: "text",
-      logoText: "dbt"
+      logoType: "image",
+      logoSrc: "images/certs/logo-dbt.svg"
     }
   ];
 
@@ -3085,6 +3085,9 @@ let updateScrollProgress = function () {};
   function renderLogo(cert) {
     if (cert.logoType === "google" && LOGO_SVGS.google) {
       return LOGO_SVGS.google;
+    }
+    if (cert.logoType === "image" && cert.logoSrc) {
+      return `<img src="${cert.logoSrc}" alt="${cert.issuer} logo" loading="lazy">`;
     }
     return `<span class="cert-logo-text">${cert.logoText || cert.issuer}</span>`;
   }
