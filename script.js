@@ -3023,3 +3023,120 @@ let updateScrollProgress = function () {};
     });
   })();
 })();
+
+// --- DYNAMIC CERTIFICATIONS RENDERER & FILTER ---
+(function initCertifications() {
+  const CERTIFICATIONS_DATA = [
+    {
+      title: "Foundations of Data Science",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/certificate/SHYRYBGRTMYA",
+      logoType: "google"
+    },
+    {
+      title: "Foundations: Data, Data, Everywhere",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/certificate/QAMWAVE13Y6I",
+      logoType: "google"
+    },
+    {
+      title: "AI Career Readiness Training",
+      issuer: "ASEAN Foundation",
+      date: "Nov 2026",
+      url: "images/certs/asean_ai_career_readiness.jpg",
+      logoType: "text",
+      logoText: "ASEAN"
+    },
+    {
+      title: "dbt Fundamentals — Verified Credential",
+      issuer: "dbt Labs",
+      date: "Verified",
+      url: "https://credentials.getdbt.com/daf3523f-38ca-48fe-9b95-548d6ca7da8d",
+      logoType: "text",
+      logoText: "dbt"
+    }
+  ];
+
+  const LOGO_SVGS = {
+    google: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.09.73-2.48 1.16-4.22 1.16-3.24 0-5.99-2.19-6.97-5.14H1.03v3.14C3.04 21.14 7.21 24 12 24Z"/><path fill="#FBBC05" d="M5.03 14.01c-.25-.73-.39-1.52-.39-2.34 0-.82.14-1.61.39-2.34V6.19H1.03A11.97 11.97 0 0 0 0 11.67c0 1.94.46 3.77 1.03 5.48l4-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.04 2.86 1.03 6.86l4 3.14c.98-2.95 3.73-5.25 6.97-5.25Z"/></svg>`
+  };
+
+  const filterBar = document.getElementById("cert-filter-bar");
+  const grid = document.getElementById("cert-grid");
+  const badge = document.getElementById("cert-verified-badge");
+  if (!filterBar || !grid) return;
+
+  if (badge) {
+    badge.textContent = `${CERTIFICATIONS_DATA.length} VERIFIED`;
+  }
+
+  let activeIssuer = "All";
+
+  function getIssuerCounts() {
+    const counts = { All: CERTIFICATIONS_DATA.length };
+    CERTIFICATIONS_DATA.forEach((c) => {
+      counts[c.issuer] = (counts[c.issuer] || 0) + 1;
+    });
+    return counts;
+  }
+
+  function renderLogo(cert) {
+    if (cert.logoType === "google" && LOGO_SVGS.google) {
+      return LOGO_SVGS.google;
+    }
+    return `<span class="cert-logo-text">${cert.logoText || cert.issuer}</span>`;
+  }
+
+  function renderFilters() {
+    const counts = getIssuerCounts();
+    const issuers = Object.keys(counts);
+    filterBar.innerHTML = issuers
+      .map((issuer) => {
+        const isActive = issuer === activeIssuer;
+        return `<button type="button" class="cert-filter-pill${isActive ? " active" : ""}" data-issuer="${issuer}" role="tab" aria-selected="${isActive}">
+          <span>${issuer}</span>
+          <span class="cert-filter-count">${counts[issuer]}</span>
+        </button>`;
+      })
+      .join("");
+  }
+
+  function renderCards() {
+    const list =
+      activeIssuer === "All"
+        ? CERTIFICATIONS_DATA
+        : CERTIFICATIONS_DATA.filter((c) => c.issuer === activeIssuer);
+
+    grid.innerHTML = list
+      .map(
+        (cert) => `
+      <article class="card cert-card">
+        <div class="cert-card-top">
+          <div class="cert-logo-box">${renderLogo(cert)}</div>
+          <div class="cert-meta">
+            <h3 class="cert-title" title="${cert.title}">${cert.title}</h3>
+            <span class="cert-issuer-line">${cert.issuer}</span>
+          </div>
+        </div>
+        <div class="cert-card-footer">
+          <span class="cert-date">&#128197; ${cert.date}</span>
+          <a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Verify &#8599;</a>
+        </div>
+      </article>`
+      )
+      .join("");
+  }
+
+  filterBar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".cert-filter-pill");
+    if (!btn) return;
+    activeIssuer = btn.dataset.issuer || "All";
+    renderFilters();
+    renderCards();
+  });
+
+  renderFilters();
+  renderCards();
+})();
