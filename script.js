@@ -3028,6 +3028,41 @@ let updateScrollProgress = function () {};
 (function initCertifications() {
   const CERTIFICATIONS_DATA = [
     {
+      title: "Google Data Analytics",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/specialization/S9TSGXMAOI4B",
+      logoType: "google"
+    },
+    {
+      title: "Google Business Intelligence Professional Certificate(v.2)",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.credly.com/go/zwGdQCRW",
+      logoType: "google"
+    },
+    {
+      title: "Analyze Data to Answer Questions",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/8984Z491G2AL",
+      logoType: "google"
+    },
+    {
+      title: "Go Beyond the Numbers: Translate Data into Insights",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/AYPBJLF0JD76",
+      logoType: "google"
+    },
+    {
+      title: "Process Data from Dirty to Clean",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/YIM8R8YHM9MC",
+      logoType: "google"
+    },
+    {
       title: "Prepare Data for Exploration",
       issuer: "Google",
       date: "Dec 2026",
