@@ -3142,6 +3142,7 @@ let updateScrollProgress = function () {};
 
   const filterBar = document.getElementById("cert-filter-bar");
   const grid = document.getElementById("cert-grid");
+  const pagination = document.getElementById("cert-pagination");
   const badge = document.getElementById("cert-verified-badge");
   if (!filterBar || !grid) return;
 
@@ -3149,7 +3150,9 @@ let updateScrollProgress = function () {};
     badge.textContent = `${CERTIFICATIONS_DATA.length} VERIFIED`;
   }
 
+  const ITEMS_PER_PAGE = 6;
   let activeIssuer = "All";
+  let currentPage = 1;
 
   function getIssuerCounts() {
     const counts = { All: CERTIFICATIONS_DATA.length };
@@ -3183,11 +3186,38 @@ let updateScrollProgress = function () {};
       .join("");
   }
 
+  function renderPagination(totalItems) {
+    if (!pagination) return;
+    const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+    if (totalPages <= 1) {
+      pagination.innerHTML = "";
+      return;
+    }
+
+    const pagesHtml = Array.from({ length: totalPages }, (_, idx) => {
+      const page = idx + 1;
+      const isActive = page === currentPage;
+      return `<button type="button" class="cert-page-btn${isActive ? " active" : ""}" data-page="${page}" aria-current="${isActive ? "page" : "false"}">${page}</button>`;
+    }).join("");
+
+    pagination.innerHTML = `
+      <button type="button" class="cert-page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>&#8592; Prev</button>
+      ${pagesHtml}
+      <button type="button" class="cert-page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>Next &#8594;</button>
+    `;
+  }
+
   function renderCards() {
-    const list =
+    const filtered =
       activeIssuer === "All"
         ? CERTIFICATIONS_DATA
         : CERTIFICATIONS_DATA.filter((c) => c.issuer === activeIssuer);
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+    if (currentPage > totalPages) currentPage = 1;
+
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    const list = filtered.slice(start, start + ITEMS_PER_PAGE);
 
     grid.innerHTML = list
       .map(
@@ -3207,15 +3237,29 @@ let updateScrollProgress = function () {};
       </article>`
       )
       .join("");
+
+    renderPagination(filtered.length);
   }
 
   filterBar.addEventListener("click", (e) => {
     const btn = e.target.closest(".cert-filter-pill");
     if (!btn) return;
     activeIssuer = btn.dataset.issuer || "All";
+    currentPage = 1;
     renderFilters();
     renderCards();
   });
+
+  if (pagination) {
+    pagination.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cert-page-btn");
+      if (!btn || btn.disabled) return;
+      const nextPage = Number(btn.dataset.page);
+      if (!Number.isFinite(nextPage) || nextPage < 1) return;
+      currentPage = nextPage;
+      renderCards();
+    });
+  }
 
   renderFilters();
   renderCards();

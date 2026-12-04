@@ -1568,6 +1568,49 @@ body.light-theme .arch-flow {
   text-decoration: underline;
 }
 
+.cert-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.cert-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cert-page-btn:hover:not(:disabled) {
+  color: var(--text-main);
+  border-color: rgba(var(--accent-rgb), 0.45);
+}
+
+.cert-page-btn.active {
+  color: #0b1116;
+  background: var(--amber-main);
+  border-color: var(--amber-main);
+  font-weight: 700;
+}
+
+.cert-page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 /* CAREER ROADMAP — 3D FLIP CARDS */
 .roadmap-vision {
   color: var(--text-muted);
