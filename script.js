@@ -3028,6 +3028,83 @@ let updateScrollProgress = function () {};
 (function initCertifications() {
   const CERTIFICATIONS_DATA = [
     {
+      title: "Prepare Data for Exploration",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/VECTIOS68E5Y",
+      logoType: "google"
+    },
+    {
+      title: "Ask Questions to Make Data-Driven Decisions",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/HHQHBOWB0BM0",
+      logoType: "google"
+    },
+    {
+      title: "Accelerate Your Job Search with AI",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/OIH4IJB0SKO7",
+      logoType: "google"
+    },
+    {
+      title: "Decisions, Decisions: Dashboards and Reports",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/AWUOAK2AV2AH",
+      logoType: "google"
+    },
+    {
+      title: "The Path to Insights: Data Models and Pipelines",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/UF97F9MVNBZY",
+      logoType: "google"
+    },
+    {
+      title: "Crash Course on Python",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/X4DJM6582U3V",
+      logoType: "google"
+    },
+    {
+      title: "Hello, Python!",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/RPT5YM8C5OUB",
+      logoType: "google"
+    },
+    {
+      title: "Introducing Data Analytics and Analytical Thinking",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/FAPM23DP4VVR",
+      logoType: "google"
+    },
+    {
+      title: "Foundations of Project Management",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/SZZK8YHB8NAF",
+      logoType: "google"
+    },
+    {
+      title: "Foundations of Business Intelligence",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/RJM167UP6L8Y",
+      logoType: "google"
+    },
+    {
+      title: "Foundations of Digital Marketing and E-commerce",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/HUGJ9TW9OEBB",
+      logoType: "google"
+    },
+    {
       title: "Foundations of Data Science",
       issuer: "Google",
       date: "Dec 2026",
