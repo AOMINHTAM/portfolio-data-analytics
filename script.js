@@ -3028,6 +3028,27 @@ let updateScrollProgress = function () {};
 (function initCertifications() {
   const CERTIFICATIONS_DATA = [
     {
+      title: "Google Advanced Data Analytics Professional Certificate(v.2)",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.credly.com/badges/a9af9c8d-f25a-4c7a-8ad6-629b83f2ea93/public_url",
+      logoType: "google"
+    },
+    {
+      title: "Google Data Analytics Professional Certificate(v.3)",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.credly.com/badges/68e1f325-f29c-4998-be7f-bd7fdf9a663a/public_url",
+      logoType: "google"
+    },
+    {
+      title: "The Power of Statistics",
+      issuer: "Google",
+      date: "Dec 2026",
+      url: "https://www.coursera.org/account/accomplishments/verify/071O7F04NYJX",
+      logoType: "google"
+    },
+    {
       title: "Google Data Analytics",
       issuer: "Google",
       date: "Dec 2026",
