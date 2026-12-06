@@ -338,7 +338,6 @@ const filterBtns = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 const heroFilterTriggers = document.querySelectorAll("[data-hero-filter]");
 const projectPagination = document.getElementById("project-pagination");
-const projectsIntro = document.getElementById("projectsIntro");
 
 const PROJECTS_PER_PAGE = 4;
 let currentFilter = "all";
@@ -453,28 +452,6 @@ function renderProjectsVisibility(animateTransition) {
   }
 
   renderProjectPagination(matchingCards.length);
-
-  if (projectsIntro) {
-    if (currentLang === "vi") {
-      if (currentFilter === "all") {
-        projectsIntro.innerHTML = `Đang hiển thị trang <strong>${currentProjectPage}/${totalPages}</strong> (tổng <strong>${matchingCards.length} dự án</strong> — 2 DE + 7 DA).`;
-      } else if (currentFilter === "da") {
-        projectsIntro.innerHTML = `Đang hiển thị các phân tích <strong>Data Analytics</strong> (trang <strong>${currentProjectPage}/${totalPages}</strong>, tổng ${matchingCards.length} dự án).`;
-      } else if (currentFilter === "de") {
-        projectsIntro.innerHTML =
-          "Đang hiển thị <strong>2 dự án Data Engineering</strong> (AWS Event-Driven ELT V5.4.0 &amp; Snowflake Cloud ELT).";
-      }
-    } else {
-      if (currentFilter === "all") {
-        projectsIntro.innerHTML = `Showing page <strong>${currentProjectPage}/${totalPages}</strong> (<strong>${matchingCards.length} total case studies</strong> — 2 DE + 7 DA).`;
-      } else if (currentFilter === "da") {
-        projectsIntro.innerHTML = `Showing <strong>Data Analytics</strong> studies (page <strong>${currentProjectPage}/${totalPages}</strong>, ${matchingCards.length} total).`;
-      } else if (currentFilter === "de") {
-        projectsIntro.innerHTML =
-          "Showing <strong>both Data Engineering projects</strong> (AWS Event-Driven ELT V5.4.0 &amp; Snowflake Cloud ELT).";
-      }
-    }
-  }
 }
 
 function applyProjectFilter(selectedFilter) {
