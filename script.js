@@ -333,16 +333,37 @@ if (navLogo && navLogo.getAttribute("href") === "#") {
   });
 }
 
-// --- 4. PROJECT CATEGORY FILTER TABS, FEATURED COLLAPSE & HERO SHORTCUTS ---
+// --- 4. PROJECT CATEGORY FILTER TABS, PAGINATION & HERO SHORTCUTS ---
 const filterBtns = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 const heroFilterTriggers = document.querySelectorAll("[data-hero-filter]");
-const toggleProjectsWrap = document.getElementById("toggleProjectsWrap");
-const toggleProjectsBtn = document.getElementById("toggleProjectsBtn");
+const projectPagination = document.getElementById("project-pagination");
 const projectsIntro = document.getElementById("projectsIntro");
 
+const PROJECTS_PER_PAGE = 4;
 let currentFilter = "all";
-let showAllProjects = false;
+let currentProjectPage = 1;
+
+function renderProjectPagination(totalItems) {
+  if (!projectPagination) return;
+  const totalPages = Math.ceil(totalItems / PROJECTS_PER_PAGE);
+  if (totalPages <= 1) {
+    projectPagination.innerHTML = "";
+    return;
+  }
+
+  const pagesHtml = Array.from({ length: totalPages }, (_, idx) => {
+    const page = idx + 1;
+    const isActive = page === currentProjectPage;
+    return `<button type="button" class="cert-page-btn${isActive ? " active" : ""}" data-page="${page}" aria-current="${isActive ? "page" : "false"}">${page}</button>`;
+  }).join("");
+
+  projectPagination.innerHTML = `
+    <button type="button" class="cert-page-btn" data-page="${currentProjectPage - 1}" ${currentProjectPage === 1 ? "disabled" : ""}>&#8592; Prev</button>
+    ${pagesHtml}
+    <button type="button" class="cert-page-btn" data-page="${currentProjectPage + 1}" ${currentProjectPage === totalPages ? "disabled" : ""}>Next &#8594;</button>
+  `;
+}
 
 function renderProjectsVisibility(animateTransition) {
   if (!filterBtns.length || !projectCards.length) return;
@@ -365,20 +386,24 @@ function renderProjectsVisibility(animateTransition) {
     btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
   });
 
+  const matchingCards = Array.from(projectCards).filter((card) => {
+    if (currentFilter === "all") return true;
+    const categories = (card.getAttribute("data-categories") || "").split(/\s+/);
+    return categories.includes(currentFilter);
+  });
+
+  const totalPages = Math.max(1, Math.ceil(matchingCards.length / PROJECTS_PER_PAGE));
+  if (currentProjectPage > totalPages) currentProjectPage = 1;
+
+  const start = (currentProjectPage - 1) * PROJECTS_PER_PAGE;
+  const pageCards = new Set(matchingCards.slice(start, start + PROJECTS_PER_PAGE));
+
   let visibleIndex = 0;
   const newlyShown = [];
   const stayedVisible = [];
 
   projectCards.forEach((card) => {
-    const categories = (card.getAttribute("data-categories") || "").split(/\s+/);
-    const isFeatured = card.getAttribute("data-featured") === "true";
-
-    let shouldShow = false;
-    if (currentFilter === "all") {
-      shouldShow = showAllProjects || isFeatured;
-    } else {
-      shouldShow = categories.includes(currentFilter);
-    }
+    const shouldShow = pageCards.has(card);
 
     const wasVisible = firstRects.has(card);
     card.classList.toggle("is-hidden", !shouldShow);
@@ -427,49 +452,23 @@ function renderProjectsVisibility(animateTransition) {
     });
   }
 
-  if (toggleProjectsWrap && toggleProjectsBtn) {
-    if (currentFilter === "all") {
-      toggleProjectsWrap.classList.remove("is-hidden");
-      toggleProjectsBtn.setAttribute("aria-expanded", showAllProjects ? "true" : "false");
-      if (currentLang === "vi") {
-        toggleProjectsBtn.innerHTML = showAllProjects
-          ? "Thu gọn còn 4 Dự án Trọng tâm &uarr;"
-          : "Xem thêm Các Phân tích Bổ sung &darr;";
-      } else {
-        toggleProjectsBtn.innerHTML = showAllProjects
-          ? "Show Flagships Only (4) &uarr;"
-          : "View Additional Analytics Modules &darr;";
-      }
-    } else {
-      toggleProjectsWrap.classList.add("is-hidden");
-    }
-  }
+  renderProjectPagination(matchingCards.length);
 
   if (projectsIntro) {
     if (currentLang === "vi") {
-      if (currentFilter === "all" && !showAllProjects) {
-        projectsIntro.innerHTML =
-          "Đang hiển thị <strong>4 dự án trọng tâm</strong> (2 DE + 2 DA). Lọc theo vị trí hoặc xem thêm các phân tích bổ sung bên dưới.";
-      } else if (currentFilter === "all" && showAllProjects) {
-        projectsIntro.innerHTML =
-          "Đang hiển thị <strong>4 dự án trọng tâm</strong> cùng <strong>5 phân tích bổ sung</strong> về Vòng đời Khách hàng &amp; Phễu Chuyển đổi.";
+      if (currentFilter === "all") {
+        projectsIntro.innerHTML = `Đang hiển thị trang <strong>${currentProjectPage}/${totalPages}</strong> (tổng <strong>${matchingCards.length} dự án</strong> — 2 DE + 7 DA).`;
       } else if (currentFilter === "da") {
-        projectsIntro.innerHTML =
-          "Đang hiển thị các phân tích <strong>Data Analytics</strong> về Vòng đời Khách hàng, Phễu Chuyển đổi &amp; Giỏ hàng.";
+        projectsIntro.innerHTML = `Đang hiển thị các phân tích <strong>Data Analytics</strong> (trang <strong>${currentProjectPage}/${totalPages}</strong>, tổng ${matchingCards.length} dự án).`;
       } else if (currentFilter === "de") {
         projectsIntro.innerHTML =
           "Đang hiển thị <strong>2 dự án Data Engineering</strong> (AWS Event-Driven ELT V5.4.0 &amp; Snowflake Cloud ELT).";
       }
     } else {
-      if (currentFilter === "all" && !showAllProjects) {
-        projectsIntro.innerHTML =
-          "Showing <strong>4 flagship case studies</strong> (2 DE + 2 DA). Filter by role or view supporting analytics modules below.";
-      } else if (currentFilter === "all" && showAllProjects) {
-        projectsIntro.innerHTML =
-          "Showing <strong>4 flagship projects</strong> plus <strong>5 supporting analytics modules</strong> across Customer Lifecycle &amp; Funnel Diagnostics.";
+      if (currentFilter === "all") {
+        projectsIntro.innerHTML = `Showing page <strong>${currentProjectPage}/${totalPages}</strong> (<strong>${matchingCards.length} total case studies</strong> — 2 DE + 7 DA).`;
       } else if (currentFilter === "da") {
-        projectsIntro.innerHTML =
-          "Showing <strong>Data Analytics</strong> studies across Customer Lifecycle &amp; E-Commerce Funnel Diagnostics.";
+        projectsIntro.innerHTML = `Showing <strong>Data Analytics</strong> studies (page <strong>${currentProjectPage}/${totalPages}</strong>, ${matchingCards.length} total).`;
       } else if (currentFilter === "de") {
         projectsIntro.innerHTML =
           "Showing <strong>both Data Engineering projects</strong> (AWS Event-Driven ELT V5.4.0 &amp; Snowflake Cloud ELT).";
@@ -483,6 +482,7 @@ function applyProjectFilter(selectedFilter) {
     window.__clearSkillCrossFilter();
   }
   currentFilter = selectedFilter || "all";
+  currentProjectPage = 1;
   renderProjectsVisibility(true);
   if (typeof updateScrollProgress === "function") updateScrollProgress();
 }
@@ -504,16 +504,21 @@ if (filterBtns.length && projectCards.length) {
     });
   });
 
-  if (toggleProjectsBtn) {
-    toggleProjectsBtn.addEventListener("click", () => {
+  if (projectPagination) {
+    projectPagination.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cert-page-btn");
+      if (!btn || btn.disabled) return;
+      const nextPage = Number(btn.dataset.page);
+      if (!Number.isFinite(nextPage) || nextPage < 1) return;
       if (typeof window.__clearSkillCrossFilter === "function") {
         window.__clearSkillCrossFilter();
       }
-      showAllProjects = !showAllProjects;
+      currentProjectPage = nextPage;
       renderProjectsVisibility(true);
       if (typeof updateScrollProgress === "function") updateScrollProgress();
-      trackEvent("toggle_all_projects", {
-        state: showAllProjects ? "expanded" : "collapsed",
+      trackEvent("paginate_projects", {
+        filter: currentFilter,
+        page: currentProjectPage,
       });
     });
   }
@@ -2738,10 +2743,11 @@ let updateScrollProgress = function () {};
       lastMatchCount = matched.length;
       skillTags.forEach((s) => s.classList.toggle("is-skill-selected", s === tagEl));
 
-      const needsAllShown = matched.some((c) => c.getAttribute("data-featured") !== "true");
-      if (currentFilter !== "all" || (needsAllShown && !showAllProjects)) {
+      const firstMatchIdx = Array.from(projectCards).indexOf(matched[0]);
+      const targetPage = firstMatchIdx >= 0 ? Math.floor(firstMatchIdx / PROJECTS_PER_PAGE) + 1 : 1;
+      if (currentFilter !== "all" || currentProjectPage !== targetPage) {
         currentFilter = "all";
-        if (needsAllShown) showAllProjects = true;
+        currentProjectPage = targetPage;
         renderProjectsVisibility(false);
       }
 
