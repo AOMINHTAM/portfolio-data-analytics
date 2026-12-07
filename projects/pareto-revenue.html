@@ -69,6 +69,17 @@
   </script>
 </head>
 <body>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.body.classList.add("light-theme");
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.setAttribute("content", "#eef1f6");
+        }
+      } catch (_) {}
+    })();
+  </script>
 
   <!-- NAVBAR -->
   <nav class="navbar">

@@ -2089,7 +2089,7 @@ code {
 .back-to-top {
   position: fixed;
   right: 24px;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
   z-index: 900;
   background:
     linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
@@ -2633,6 +2633,7 @@ body.light-theme .project-thumb:hover {
   .cta-row .btn,
   .social-row .btn {
     width: 100%;
+    min-height: 44px;
     justify-content: center;
   }
   .cta-row .btn-amber,
