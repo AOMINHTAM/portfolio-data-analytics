@@ -17,12 +17,6 @@ window.__I18N_VI__.home = {
   "📍 Ho Chi Minh City, Vietnam &bull; 2026":
     "📍 TP. Hồ Chí Minh, Việt Nam &bull; 2026",
   "DATA ANALYTICS &bull; ASPIRING AE": "DATA ANALYTICS &bull; ĐỊNH HƯỚNG AE",
-  "Cloud ELT Pipelines": "Pipeline ELT trên Cloud",
-  "Flagship Case Studies": "Dự án Trọng tâm",
-  "Olist Orders Ingested": "Đơn hàng Olist đã nạp",
-  "HCMUNRE Undergrad": "Sinh viên ĐH TN&amp;MT TP.HCM",
-  "<strong>Core:</strong> SQL &bull; Python &bull; Power BI &bull; AWS &bull; Airflow 3 &bull; dbt":
-    "<strong>Trọng tâm:</strong> SQL &bull; Python &bull; Power BI &bull; AWS &bull; Airflow 3 &bull; dbt",
 
   // Hero tagline, CTA & project headline metrics
   "Just do it. Ship data, learn fast, iterate.": "Cứ làm đi. Chỉ có làm mới có cơ hội thành công.",

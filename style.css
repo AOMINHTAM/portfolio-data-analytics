@@ -616,6 +616,7 @@ body:not(.light-theme) .btn-amber {
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
   transition: var(--transition);
   position: relative;
+  overflow: hidden;
 }
 
 .avatar-frame:hover {
@@ -674,78 +675,6 @@ body:not(.light-theme) .btn-amber {
   letter-spacing: 0.15em;
 }
 
-/* HERO AT-A-GLANCE SNAPSHOT CARD */
-.avatar-frame.snapshot-frame {
-  overflow: hidden;
-  aspect-ratio: auto;
-  max-width: 380px;
-  padding: 28px 24px;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.snapshot-frame .avatar-circle {
-  width: 86px;
-  height: 86px;
-  margin-bottom: 10px;
-}
-
-.snapshot-frame .avatar-circle--photo {
-  width: 108px;
-  height: 108px;
-}
-
-.snapshot-frame .avatar-text {
-  font-size: 1.95rem;
-}
-
-.snapshot-metrics {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 6px;
-}
-
-.snapshot-stat {
-  background-color: rgba(var(--accent-rgb), 0.06);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-  text-align: center;
-}
-
-.snapshot-stat strong {
-  display: block;
-  font-size: 1.05rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--amber-main);
-  line-height: 1.25;
-}
-
-.snapshot-stat span {
-  display: block;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
-.snapshot-stack {
-  width: 100%;
-  text-align: center;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  letter-spacing: 0.02em;
-}
-
-.snapshot-stack strong {
-  color: var(--text-main);
-}
-
 /* --- 4. SECTIONS & CARDS --- */
 .section {
   padding: 80px 0;
@@ -792,7 +721,7 @@ body:not(.light-theme) .btn-amber {
 /* MOUSE-TRACKING SPOTLIGHT GLOW */
 .card::before,
 .contact-card::before,
-.snapshot-frame::before,
+.avatar-frame::before,
 .pipeline-pulse-card::before,
 .scope-box::before,
 .detail-figure::before,
@@ -815,7 +744,7 @@ body:not(.light-theme) .btn-amber {
 
 body.light-theme .card::before,
 body.light-theme .contact-card::before,
-body.light-theme .snapshot-frame::before,
+body.light-theme .avatar-frame::before,
 body.light-theme .pipeline-pulse-card::before,
 body.light-theme .scope-box::before,
 body.light-theme .detail-figure::before,
@@ -830,7 +759,7 @@ body.light-theme .case-nav-link::before {
 
 .card > *,
 .contact-card > *,
-.snapshot-frame > *,
+.avatar-frame > *,
 .pipeline-pulse-card > *,
 .scope-box > *,
 .detail-figure > *,
@@ -843,7 +772,7 @@ body.light-theme .case-nav-link::before {
 @media (hover: hover) and (pointer: fine) {
   .card:hover::before,
   .contact-card:hover::before,
-  .snapshot-frame:hover::before,
+  .avatar-frame:hover::before,
   .pipeline-pulse-card:hover::before,
   .scope-box:hover::before,
   .detail-figure:hover::before,
@@ -3913,49 +3842,6 @@ body::after {
 
 body.light-theme::after {
   display: none;
-}
-
-/* --- HERO STAT MINI SPARKLINES --- */
-.stat-sparkline {
-  display: block;
-  width: 100%;
-  height: 22px;
-  margin-top: 6px;
-  overflow: visible;
-}
-
-.stat-spark-line {
-  fill: none;
-  stroke: var(--amber-main);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  opacity: 0.72;
-  transition: opacity 0.2s ease, stroke-width 0.2s ease;
-}
-
-.stat-spark-area {
-  fill: rgba(var(--accent-rgb), 0.12);
-}
-
-.stat-spark-dot {
-  fill: var(--amber-light);
-  opacity: 0.5;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.snapshot-stat:hover .stat-spark-line,
-.snapshot-stat:focus-within .stat-spark-line {
-  opacity: 1;
-  stroke-width: 2;
-}
-
-.snapshot-stat:hover .stat-spark-dot,
-.snapshot-stat:focus-within .stat-spark-dot {
-  opacity: 1;
-  transform: scale(1.25);
 }
 
 /* --- SKILL -> PROJECT CROSS-FILTER --- */

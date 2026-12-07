@@ -952,8 +952,6 @@ let updateScrollProgress = function () {};
     ".resume-link-text",
     ".location-tag",
     ".avatar-caption",
-    ".snapshot-stat span",
-    ".snapshot-stack",
     "h1", "h2", "h3", "h3 a", "h4",
     ".section-title",
     ".card-body p",
@@ -1206,12 +1204,11 @@ let updateScrollProgress = function () {};
     currentLang === "vi" ? applyLanguage("vi", false) : Promise.resolve();
 })();
 
-// --- 12. TYPEWRITER TEXT REVEAL & SNAPSHOT COUNT-UP (HOMEPAGE & CASE STUDIES) ---
+// --- 12. TYPEWRITER TEXT REVEAL (HOMEPAGE & CASE STUDIES) ---
 (function initTextAnimations() {
   const heroDesc = document.querySelector(".hero-desc");
   const subHeadline = document.querySelector(".sub-headline");
   const sectionTitles = document.querySelectorAll(".section-title");
-  const snapshotBox = document.querySelector(".snapshot-metrics");
   const detailBadge = document.querySelector(".detail-header .project-badge");
   const detailTitle = document.querySelector(".detail-header h1");
   const detailHeadings = document.querySelectorAll(".detail-block h2");
@@ -1219,7 +1216,6 @@ let updateScrollProgress = function () {};
     !heroDesc &&
     !subHeadline &&
     !sectionTitles.length &&
-    !snapshotBox &&
     !detailBadge &&
     !detailTitle &&
     !detailHeadings.length
@@ -1420,57 +1416,8 @@ let updateScrollProgress = function () {};
     runCaseHeaderTypewriter();
   }
 
-  function animateSnapshotStats() {
-    if (!snapshotBox || reducedMotion || snapshotBox.dataset.twDone === "1") return;
-    snapshotBox.dataset.twDone = "1";
-
-    snapshotBox.querySelectorAll(".snapshot-stat strong").forEach((el) => {
-      const raw = el.textContent.trim();
-      const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
-      if (!match) {
-        typeElement(el, { charDelay: 55, chunkSize: 1, keepCursorMs: 400 });
-        return;
-      }
-
-      const target = parseFloat(match[1]);
-      const decimals = (match[1].split(".")[1] || "").length;
-      const suffix = match[2] || "";
-      const duration = 850;
-      const start = performance.now();
-
-      function frame(now) {
-        const progress = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = target * eased;
-        el.textContent = progress >= 1 ? raw : `${current.toFixed(decimals)}${suffix}`;
-        if (progress < 1) {
-          const rafId = requestAnimationFrame(frame);
-          activeMetrics.add(rafId);
-        }
-      }
-
-      const rafId = requestAnimationFrame(frame);
-      activeMetrics.add(rafId);
-    });
-  }
-
   function observeViewportAnimations() {
     if (reducedMotion || typeof IntersectionObserver !== "function") return;
-
-    if (snapshotBox) {
-      const snapObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              snapObserver.unobserve(snapshotBox);
-              animateSnapshotStats();
-            }
-          });
-        },
-        { threshold: 0.25 }
-      );
-      snapObserver.observe(snapshotBox);
-    }
 
     if (sectionTitles.length) {
       const titleObserver = new IntersectionObserver(
@@ -1538,7 +1485,7 @@ let updateScrollProgress = function () {};
   // Mouse-tracking radial amber spotlight on cards
   if (hoverFine && !reducedMotion) {
     const spotlightTargets = document.querySelectorAll(
-      ".card, .contact-card, .snapshot-frame, .pipeline-pulse-card, .scope-box, .detail-figure, .evidence-card, .case-nav-link"
+      ".card, .contact-card, .avatar-frame, .pipeline-pulse-card, .scope-box, .detail-figure, .evidence-card, .case-nav-link"
     );
     spotlightTargets.forEach((card) => {
       card.addEventListener(
@@ -2582,42 +2529,9 @@ let updateScrollProgress = function () {};
   };
 })();
 
-// --- 19. HERO SPARKLINES, SKILL CROSS-FILTER, DA FUNNEL WHAT-IF & VIM NAVIGATION ---
+// --- 19. SKILL CROSS-FILTER, DA FUNNEL WHAT-IF & VIM NAVIGATION ---
 (function initCraftAndDaInteractive() {
   const isVi = () => document.documentElement.lang === "vi";
-
-  // 19a. Mini Grafana-style SVG Sparklines on Hero Snapshot Cards
-  (function initHeroSparklines() {
-    const cards = document.querySelectorAll(".snapshot-stat");
-    if (!cards.length) return;
-
-    const SERIES = [
-      [18, 16, 14, 11, 8, 5],
-      [17, 15, 13, 10, 7, 4],
-      [19, 15, 13, 14, 9, 3],
-      [18, 15, 12, 9, 6, 4],
-    ];
-
-    cards.forEach((card, idx) => {
-      if (card.querySelector(".stat-sparkline")) return;
-      const pts = SERIES[idx % SERIES.length];
-      const w = 88;
-      const step = w / (pts.length - 1);
-      const coords = pts.map((y, i) => [Number((i * step).toFixed(1)), y]);
-      const polyStr = coords.map(([x, y]) => `${x},${y}`).join(" ");
-      const areaStr = `0,22 ${polyStr} ${w},22`;
-      const dots = coords
-        .map(([x, y]) => `<circle class="stat-spark-dot" cx="${x}" cy="${y}" r="1.9" />`)
-        .join("");
-
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      svg.setAttribute("class", "stat-sparkline");
-      svg.setAttribute("viewBox", "0 0 88 22");
-      svg.setAttribute("aria-hidden", "true");
-      svg.innerHTML = `<polygon class="stat-spark-area" points="${areaStr}" /><polyline class="stat-spark-line" points="${polyStr}" />${dots}`;
-      card.appendChild(svg);
-    });
-  })();
 
   // 19b. Skill -> Project Cross-Filter on Homepage
   (function initSkillProjectCrossFilter() {
