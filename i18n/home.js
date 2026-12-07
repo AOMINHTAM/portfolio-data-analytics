@@ -4,24 +4,20 @@ window.__I18N_VI__.home = {
   // Hero
   "Open to Data Intern Roles &bull; Aspiring Analytics Engineer":
     "Tìm cơ hội Thực tập Data &bull; Định hướng Analytics Engineer",
-  "DATA ANALYTICS &amp; ENGINEERING &bull; ASPIRING AE":
-    "DATA ANALYTICS &amp; ENGINEERING &bull; ĐỊNH HƯỚNG AE",
+  "AO MINH TÂM &bull; HCMUNRE": "AO MINH TÂM &bull; HCMUNRE",
   'Hi there, I’m <br /> <span class="accent-text">Ao Minh Tâm</span>':
     'Xin chào, mình là <br /> <span class="accent-text">Ao Minh Tâm</span>',
   "IT undergraduate open to Data roles with a strong passion for <strong>Analytics Engineering</strong>. I bridge cloud ELT pipelines and business analytics using SQL, Python, Power BI, AWS, dbt, and Airflow to deliver reliable, decision-ready datasets.":
     "Sinh viên CNTT tìm kiếm cơ hội trong lĩnh vực Data với niềm đam mê dành cho <strong>Analytics Engineering</strong>. Mình kết nối cloud ELT pipeline và phân tích kinh doanh bằng SQL, Python, Power BI, AWS, dbt và Airflow để tạo ra các bộ dữ liệu tin cậy phục vụ ra quyết định.",
-  "Explore DA Projects &rarr;": "Xem Dự án DA &rarr;",
-  "Explore DE Projects &rarr;": "Xem Dự án DE &rarr;",
+  "Explore Projects &rarr;": "Xem Dự án &rarr;",
   "📋 Copy Email": "📋 Sao chép Email",
   "Resume (PDF)": "Xem CV (PDF)",
   "📍 Ho Chi Minh City, Vietnam &bull; 2026":
     "📍 TP. Hồ Chí Minh, Việt Nam &bull; 2026",
-  "DATA ANALYTICS &bull; ASPIRING AE": "DATA ANALYTICS &bull; ĐỊNH HƯỚNG AE",
 
   // Hero tagline, CTA & project headline metrics
   "Just do it. Ship data, learn fast, iterate.": "Cứ làm đi. Chỉ có làm mới có cơ hội thành công.",
   "💬 Book a chat": "💬 Đặt lịch trò chuyện",
-  "💬 Book a chat on LinkedIn": "💬 Đặt lịch trò chuyện qua LinkedIn",
   "Olist orders modeled": "đơn hàng Olist được mô hình hóa",
   "dbt-automated ELT": "ELT tự động hóa bằng dbt",
   "of revenue from &lt;29% VIPs": "doanh thu đến từ &lt;29% khách VIP",
@@ -42,14 +38,10 @@ window.__I18N_VI__.home = {
   "GET IN TOUCH": "LIÊN HỆ",
 
   // About Me
-  "I am a <strong>Third-Year Information Technology undergraduate</strong> at Ho Chi Minh City University of Natural Resources and Environment (HCMUNRE), with a strong interest in <strong>Data Analytics</strong> and <strong>Data Engineering</strong>.":
-    "Mình là <strong>sinh viên năm 3 ngành Công nghệ Thông tin</strong> tại Trường Đại học Tài nguyên và Môi trường TP.HCM (HCMUNRE), với định hướng tập trung vào <strong>Data Analytics</strong> và <strong>Data Engineering</strong>.",
-  "I enjoy exploring data, identifying meaningful patterns, and building reliable data workflows that support business decision-making. Through hands-on personal projects, I have worked with <strong>SQL, Python, Power BI, AWS, Snowflake, Apache Airflow, and dbt</strong>, developing practical experience in data analysis, dimensional modeling, and cloud-based ELT pipelines.":
-    "Mình thích khám phá dữ liệu, tìm ra các quy luật có giá trị và xây dựng luồng dữ liệu tin cậy phục vụ việc ra quyết định kinh doanh. Qua các dự án thực hành, mình đã làm việc với <strong>SQL, Python, Power BI, AWS, Snowflake, Apache Airflow và dbt</strong> để rèn luyện kỹ năng phân tích, mô hình hóa dữ liệu (dimensional modeling) và xây dựng cloud ELT pipeline.",
-  "I am currently seeking an opportunity as a <strong>Data Analyst, Data Engineer, or Analytics Engineer Intern</strong>—eager to contribute to data workflows today while growing long-term toward <strong>Analytics Engineering</strong>.":
-    "Hiện tại, mình đang tìm kiếm cơ hội thực tập ở vị trí <strong>Data Analyst, Data Engineer hoặc Analytics Engineer Intern</strong>—sẵn sàng đóng góp vào luồng dữ liệu thực tế ngay hôm nay và phát triển dài hạn theo hướng <strong>Analytics Engineering</strong>.",
-  "<strong>Languages:</strong> Native Vietnamese | Intermediate English.":
-    "<strong>Ngôn ngữ:</strong> Tiếng Việt (Bản ngữ) | Tiếng Anh (Trung cấp - Đọc hiểu tài liệu kỹ thuật tốt).",
+  "Third-Year IT undergraduate at <strong>HCMUNRE</strong> targeting <strong>Data Analyst, Data Engineer, and Analytics Engineer Intern</strong> roles.":
+    "Sinh viên năm 3 ngành CNTT tại <strong>HCMUNRE</strong>, hướng tới vị trí thực tập <strong>Data Analyst, Data Engineer hoặc Analytics Engineer</strong>.",
+  "I build reliable data workflows from raw cloud ingestion to decision-ready marts and business insights. <strong>Languages:</strong> Native Vietnamese | Intermediate English.":
+    "Mình xây dựng luồng dữ liệu tin cậy từ khâu thu thập trên cloud đến data mart và insight phục vụ kinh doanh. <strong>Ngôn ngữ:</strong> Tiếng Việt (Bản ngữ) | Tiếng Anh (Trung cấp).",
 
   // Education & Activities
   "2024 – Expected 2028": "2024 – Dự kiến 2028",
@@ -276,8 +268,8 @@ window.__I18N_VI__.home = {
   "Open to Data Intern roles (DA / DE / Analytics Engineering), as well as discussions on dbt modeling, cloud ELT, and business analytics.":
     "Sẵn sàng cho các vị trí Thực tập sinh Data (DA / DE / Analytics Engineering), cũng như trao đổi về dbt modeling, cloud ELT và phân tích kinh doanh.",
   "Send Email": "Gửi Email",
-  "Copy Email": "Sao chép Email",
-  "Copy address to clipboard": "Sao chép địa chỉ vào bộ nhớ tạm",
+  "Book a chat": "Đặt lịch trò chuyện",
+  "Schedule a quick chat": "Trao đổi nhanh qua tin nhắn",
   "Professional Network": "Mạng lưới Nghề nghiệp",
   "Code &amp; Case Studies": "Mã nguồn &amp; Case Studies",
 };

@@ -534,7 +534,15 @@ body.light-theme .hero::after {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 641px) {
+  .cta-row .btn,
+  .social-row .btn {
+    min-width: 158px;
+    justify-content: center;
+  }
 }
 
 .justify-center {
@@ -1887,7 +1895,7 @@ code {
   border-left: 3px solid var(--amber-main);
   border-radius: 10px;
   padding: 18px 22px;
-  margin-bottom: 24px;
+  margin-top: 24px;
   transition: var(--transition);
 }
 
@@ -2614,7 +2622,7 @@ body.light-theme .project-thumb:hover {
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 18px 22px;
-  margin-bottom: 24px;
+  margin-top: 24px;
   transition: var(--transition);
 }
 
