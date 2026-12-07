@@ -40,8 +40,10 @@ window.__I18N_VI__.home = {
   // About Me
   "Third-Year IT undergraduate at <strong>HCMUNRE</strong> targeting <strong>Data Analyst, Data Engineer, and Analytics Engineer Intern</strong> roles.":
     "Sinh viên năm 3 ngành CNTT tại <strong>HCMUNRE</strong>, hướng tới vị trí thực tập <strong>Data Analyst, Data Engineer hoặc Analytics Engineer</strong>.",
-  "I build reliable data workflows from raw cloud ingestion to decision-ready marts and business insights. <strong>Languages:</strong> Native Vietnamese | Intermediate English.":
-    "Mình xây dựng luồng dữ liệu tin cậy từ khâu thu thập trên cloud đến data mart và insight phục vụ kinh doanh. <strong>Ngôn ngữ:</strong> Tiếng Việt (Bản ngữ) | Tiếng Anh (Trung cấp).",
+  "I build reliable data workflows from raw cloud ingestion to decision-ready marts and business insights.":
+    "Mình xây dựng luồng dữ liệu tin cậy từ khâu thu thập trên cloud đến data mart và insight phục vụ kinh doanh.",
+  "<strong>Languages:</strong> Native Vietnamese | Intermediate English.":
+    "<strong>Ngôn ngữ:</strong> Tiếng Việt (Bản ngữ) | Tiếng Anh (Trung cấp).",
 
   // Education & Activities
   "2024 – Expected 2028": "2024 – Dự kiến 2028",
