@@ -959,24 +959,21 @@ body:not(.light-theme) .filter-btn.active {
   position: relative;
 }
 
+.project-flip-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: auto;
+}
+
 .project-flip-inner {
   display: grid;
   width: 100%;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-flip-card:hover .project-flip-inner {
-    transform: rotateY(180deg);
-  }
-  .project-flip-card:hover .project-flip-front {
-    pointer-events: none;
-  }
-  .project-flip-card:hover .project-flip-back {
-    pointer-events: auto;
-    z-index: 3;
-  }
+  position: relative;
+  z-index: 1;
 }
 
 .project-flip-card:focus-within .project-flip-inner,
@@ -1578,6 +1575,15 @@ body.light-theme .arch-flow {
   cursor: pointer;
   outline: none;
   display: flex;
+  position: relative;
+}
+
+.flip-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: auto;
 }
 
 .flip-card-inner {
@@ -1585,12 +1591,8 @@ body.light-theme .arch-flow {
   width: 100%;
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .flip-card:hover .flip-card-inner {
-    transform: rotateY(180deg);
-  }
+  position: relative;
+  z-index: 1;
 }
 
 .flip-card:focus-visible .flip-card-inner,

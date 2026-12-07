@@ -845,6 +845,30 @@ let updateScrollProgress = function () {};
   }
 
   cards.forEach((card) => {
+    const EDGE_MARGIN = 22;
+
+    card.addEventListener("pointermove", (e) => {
+      if (!hoverCapable.matches || card.classList.contains("is-flipped")) return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (
+        x >= EDGE_MARGIN &&
+        x <= rect.width - EDGE_MARGIN &&
+        y >= EDGE_MARGIN &&
+        y <= rect.height - EDGE_MARGIN
+      ) {
+        card.classList.add("is-flipped");
+        card.setAttribute("aria-pressed", "true");
+      }
+    });
+
+    card.addEventListener("pointerleave", () => {
+      if (!hoverCapable.matches) return;
+      card.classList.remove("is-flipped");
+      card.setAttribute("aria-pressed", "false");
+    });
+
     card.addEventListener("click", () => {
       if (!hoverCapable.matches) {
         toggleCard(card);
@@ -875,13 +899,41 @@ let updateScrollProgress = function () {};
   }
 
   cards.forEach((card) => {
+    const EDGE_MARGIN = 22;
+    let closedManually = false;
+
     const closeBtn = card.querySelector(".project-flip-close");
     if (closeBtn) {
       closeBtn.addEventListener("click", (e) => {
         e.stopPropagation();
+        closedManually = true;
         closeCard(card);
       });
     }
+
+    card.addEventListener("pointermove", (e) => {
+      if (!hoverCapable.matches || closedManually || card.classList.contains("is-flipped")) return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (
+        x >= EDGE_MARGIN &&
+        x <= rect.width - EDGE_MARGIN &&
+        y >= EDGE_MARGIN &&
+        y <= rect.height - EDGE_MARGIN
+      ) {
+        cards.forEach((other) => {
+          if (other !== card) other.classList.remove("is-flipped");
+        });
+        card.classList.add("is-flipped");
+      }
+    });
+
+    card.addEventListener("pointerleave", () => {
+      closedManually = false;
+      if (!hoverCapable.matches) return;
+      closeCard(card);
+    });
 
     card.addEventListener("click", (e) => {
       if (e.target.closest("a, button")) return;
