@@ -294,6 +294,11 @@ html.is-theme-transitioning .funnel-sim-card {
   transition: none !important;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   background-color: var(--bg-deep);
   color: var(--text-main);
@@ -315,6 +320,7 @@ body {
   top: 0;
   z-index: 1000;
   background-color: var(--navbar-bg);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
   padding: 18px 0;
@@ -422,6 +428,13 @@ body {
   position: relative;
   overflow: hidden;
   padding: 95px 0 85px 0;
+}
+
+/* Desktop-only Hero vertical tuning for 13"-14" laptops (D1) */
+@media (min-width: 901px) {
+  .hero {
+    padding: 72px 0 68px 0;
+  }
 }
 
 .hero::before {
@@ -2271,6 +2284,7 @@ body.light-theme .contact-card--linkedin .contact-card-icon {
   inset: 0;
   z-index: 2000;
   background-color: rgba(8, 9, 14, 0.9);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -2577,7 +2591,23 @@ body.light-theme .project-thumb:hover {
     font-size: 2.6rem;
   }
   .avatar-frame {
-    max-width: 340px;
+    aspect-ratio: auto;
+    max-width: 100%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    justify-content: flex-start;
+  }
+  .avatar-inner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+  .avatar-circle {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    flex-shrink: 0;
   }
   .detail-card {
     padding: 24px;
@@ -2590,6 +2620,24 @@ body.light-theme .project-thumb:hover {
   }
   .evidence-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cta-row,
+  .social-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .cta-row .btn,
+  .social-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .cta-row .btn-amber,
+  .social-row .resume-link {
+    grid-column: 1 / -1;
   }
 }
 
@@ -4072,6 +4120,7 @@ body.light-theme .skill-filter-banner {
   inset: 0;
   z-index: 2100;
   background-color: rgba(8, 9, 14, 0.8);
+  -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
