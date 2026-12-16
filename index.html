@@ -7,7 +7,7 @@
   <meta name="description" content="Ao Minh Tâm — IT undergraduate open to Data Intern roles, specializing in Analytics Engineering, Cloud ELT, SQL, Python, AWS, Airflow 3, and dbt." />
   <meta name="author" content="Ao Minh Tâm" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="theme-color" content="#0a0c10" />
+  <meta name="theme-color" content="#0b0d14" />
   <link rel="canonical" href="https://aominhtam-portfolio.vercel.app/" />
 
   <!-- Open Graph / Social Sharing Meta Tags -->
@@ -34,10 +34,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css" />
@@ -161,49 +161,13 @@
   </script>
 </head>
 <body>
-  <!-- 0. ENTRY PRELOADER -->
-  <div id="pagePreloader" class="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
-    <div class="preloader-inner">
-      <div class="preloader-badge">
-        <span class="preloader-logo">AT<span>.</span></span>
-      </div>
-      <div class="preloader-brand">AO MINH TÂM &bull; PORTFOLIO</div>
-      <div class="preloader-text">
-        <span class="preloader-label">Loading</span><span class="preloader-dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span>
-      </div>
-      <div class="preloader-bar" aria-hidden="true">
-        <div class="preloader-bar-fill"></div>
-      </div>
-    </div>
-  </div>
-  <noscript><style>#pagePreloader{display:none!important;}</style></noscript>
   <script>
     (function () {
       try {
         if (localStorage.getItem("theme") === "light") {
           document.body.classList.add("light-theme");
           var themeMeta = document.querySelector('meta[name="theme-color"]');
-          if (themeMeta) themeMeta.setAttribute("content", "#eef1f6");
-        }
-        if (localStorage.getItem("lang") === "vi") {
-          var lbl = document.querySelector("#pagePreloader .preloader-label");
-          if (lbl) lbl.textContent = "Đang tải";
-        }
-        var navEntries = window.performance && performance.getEntriesByType
-          ? performance.getEntriesByType("navigation")
-          : [];
-        var isReload = navEntries.length && navEntries[0].type === "reload";
-        var seenInSession = sessionStorage.getItem("portfolio_preloader_seen") === "1";
-        var cameFromSubpage = Boolean(
-          document.referrer &&
-          document.referrer.indexOf(window.location.origin + "/projects/") === 0
-        );
-        if ((seenInSession || cameFromSubpage) && !isReload) {
-          var pre = document.getElementById("pagePreloader");
-          if (pre) pre.style.display = "none";
-          window.__skipPreloader = true;
-        } else {
-          sessionStorage.setItem("portfolio_preloader_seen", "1");
+          if (themeMeta) themeMeta.setAttribute("content", "#f5f7fa");
         }
       } catch (_) {}
     })();
@@ -214,16 +178,16 @@
     <div class="container nav-container">
       <a href="#" class="logo">AT<span>.</span></a>
       <ul class="nav-links">
-        <li><a href="#about" class="active">ABOUT ME</a></li>
-        <li><a href="#projects">PROJECTS</a></li>
-        <li><a href="#architecture">TECH STACK</a></li>
-        <li><a href="#experience">BACKGROUND</a></li>
-        <li><a href="#certifications">CREDENTIALS</a></li>
-        <li><a href="#roadmap">ROADMAP</a></li>
-        <li><a href="#contact">CONTACT</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#architecture">Tech stack</a></li>
+        <li><a href="#experience">Background</a></li>
+        <li><a href="#certifications">Credentials</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <button class="theme-toggle" id="themeBtn">☀ LIGHT</button>
+        <button class="theme-toggle" id="themeBtn" type="button"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Light</span></button>
       </div>
     </div>
   </nav>
@@ -231,17 +195,15 @@
   <!-- 2. HERO SECTION -->
   <header class="hero">
     <div class="container hero-grid">
-      <!-- Left Column: Bio & Actions -->
+      <!-- Left Column: Identity & Actions -->
       <div class="hero-left">
         <div class="status-badge">
-          <span class="pulse-dot"></span>
-          <span>Open to Data Intern Roles &bull; Aspiring Analytics Engineer</span>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Open to Data Intern roles &middot; Aspiring Analytics Engineer</span>
         </div>
 
-        <h1 class="hero-title">
-          Hi there, I’m <br />
-          <span class="accent-text">Ao Minh Tâm</span>
-        </h1>
+        <h1 class="hero-title">Ao Minh Tâm</h1>
+        <p class="hero-role">Data &amp; Analytics Engineering</p>
 
         <p class="hero-tagline">Just do it. Ship data, learn fast, iterate.</p>
 
@@ -249,42 +211,58 @@
           IT undergraduate open to Data roles with a strong passion for <strong>Analytics Engineering</strong>. I bridge cloud ELT pipelines and business analytics using SQL, Python, Power BI, AWS, dbt, and Airflow to deliver reliable, decision-ready datasets.
         </p>
 
-        <!-- Primary CTA Row -->
+        <!-- Primary & Secondary CTA Row -->
         <div class="cta-row">
-          <a href="#projects" class="btn btn-amber">Explore Projects &rarr;</a>
-          <a href="https://www.linkedin.com/in/ao-minh-tam/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">💬 Book a chat</a>
-          <button class="btn btn-outline" onclick="copyEmail(this)">📋 Copy Email</button>
-        </div>
-
-        <!-- Secondary Links Row -->
-        <div class="social-row">
-          <a href="https://github.com/AOMINHTAM" target="_blank" rel="noopener noreferrer" class="btn btn-subtle">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
+          <a href="#projects" class="btn btn-amber">
+            <span class="i18n-text">Explore projects</span>
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </a>
-          <a href="https://www.linkedin.com/in/ao-minh-tam/" target="_blank" rel="noopener noreferrer" class="btn btn-subtle">
-            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></svg>
-            LinkedIn
-          </a>
-          <a href="assets/Ao-Minh-Tam-Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-subtle resume-link">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <a href="assets/Ao-Minh-Tam-Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline resume-link">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             <span class="resume-link-text">Resume (PDF)</span>
           </a>
         </div>
 
+        <!-- Quiet Utility Links Row -->
+        <div class="social-row">
+          <a href="https://www.linkedin.com/in/ao-minh-tam/" target="_blank" rel="noopener noreferrer" class="hero-link">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span class="i18n-text">Book a chat</span>
+          </a>
+          <button type="button" class="hero-link" onclick="copyEmail(this)">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            <span class="i18n-text">Copy email</span>
+          </button>
+          <a href="https://github.com/AOMINHTAM" target="_blank" rel="noopener noreferrer" class="hero-link">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="https://www.linkedin.com/in/ao-minh-tam/" target="_blank" rel="noopener noreferrer" class="hero-link">
+            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+
         <div class="location-tag">
-          📍 Ho Chi Minh City, Vietnam &bull; 2026
+          <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="i18n-text">Ho Chi Minh City, Vietnam &middot; 2026</span>
         </div>
       </div>
 
-      <!-- Right Column: Avatar Card -->
+      <!-- Right Column: Profile Dossier Card -->
       <div class="hero-right">
         <div class="avatar-frame">
           <div class="avatar-inner">
             <div class="avatar-circle avatar-circle--photo">
               <img src="images/brand/avatar-3d.jpg" alt="Ao Minh Tâm — Stylized 3D Avatar" class="avatar-photo" width="512" height="512" fetchpriority="high" />
             </div>
-            <div class="avatar-caption">AO MINH TÂM &bull; HCMUNRE</div>
+            <div class="avatar-meta">
+              <div class="avatar-caption">Ao Minh Tâm &middot; HCMUNRE</div>
+              <div class="avatar-stats">
+                <span><strong>9</strong> <span class="i18n-text">projects</span></span>
+                <span><strong>23</strong> <span class="i18n-text">verified certs</span></span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -295,7 +273,7 @@
   <!-- 3. ABOUT ME -->
   <section id="about" class="section">
     <div class="container">
-      <h2 class="section-title">ABOUT ME</h2>
+      <h2 class="section-title">About me</h2>
       <div class="card card-body">
         <p>
           Third-Year IT undergraduate at <strong>HCMUNRE</strong> targeting <strong>Data Analyst, Data Engineer, and Analytics Engineer Intern</strong> roles.
@@ -313,7 +291,7 @@
   <!-- 6. FEATURED PROJECTS -->
   <section id="projects" class="section section-alt">
     <div class="container">
-      <h2 class="section-title">FEATURED PROJECTS</h2>
+      <h2 class="section-title">Featured projects</h2>
 
       <!-- Filter Tabs -->
       <div class="project-filters" role="group" aria-label="Filter projects by role">
@@ -330,7 +308,7 @@
           <div class="project-flip-inner">
             <div class="project-flip-face project-flip-front">
               <div class="project-flip-top">
-                <div class="project-badge">FLAGSHIP DE &bull; V5.4.0 (OCT – NOV 2026)</div>
+                <div class="project-badge">Flagship DE &middot; v5.4.0 &middot; Oct – Nov 2026</div>
                 <div class="project-flip-main">
                   <div class="project-flip-media">
                     <img src="images/aws/architecture_v5_1.png" alt="AWS E-Commerce Data Pipeline V5.4.0 System Architecture Diagram" width="2480" height="1240" loading="lazy" />
@@ -355,7 +333,7 @@
 
             <div class="project-flip-face project-flip-back">
               <div class="project-flip-back-head">
-                <div class="project-badge">FLAGSHIP DE &bull; V5.4.0</div>
+                <div class="project-badge">Flagship DE &middot; v5.4.0</div>
                 <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
               </div>
               <h4>AWS E-Commerce Modern Data Pipeline</h4>
@@ -377,7 +355,7 @@
           <div class="project-flip-inner">
             <div class="project-flip-face project-flip-front">
               <div class="project-flip-top">
-                <div class="project-badge">CLOUD ELT &bull; DE &bull; JUN 2026</div>
+                <div class="project-badge">Cloud ELT &middot; DE &middot; Jun 2026</div>
                 <div class="project-flip-main">
                   <div class="project-flip-media">
                   <img src="images/snowflake/architecture.png" alt="Snowflake, dbt Core, and Airflow Cosmos ELT Architecture" width="1385" height="711" loading="lazy" />
@@ -402,7 +380,7 @@
 
             <div class="project-flip-face project-flip-back">
               <div class="project-flip-back-head">
-                <div class="project-badge">CLOUD ELT &bull; DE</div>
+                <div class="project-badge">Cloud ELT &middot; DE</div>
                 <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
               </div>
               <h4>Automated Cloud ELT (Snowflake &amp; dbt)</h4>
@@ -424,7 +402,7 @@
           <div class="project-flip-inner">
             <div class="project-flip-face project-flip-front">
               <div class="project-flip-top">
-                <div class="project-badge">FLAGSHIP DA &bull; RFM &bull; SEP 2026</div>
+                <div class="project-badge">Flagship DA &middot; RFM &middot; Sep 2026</div>
                 <div class="project-flip-main">
                   <div class="project-flip-media">
                   <img src="images/da/rfm_segments.png" alt="Customer 360 RFM Segmentation Revenue and Customer Share Chart" width="1754" height="839" loading="lazy" />
@@ -449,14 +427,14 @@
 
             <div class="project-flip-face project-flip-back">
               <div class="project-flip-back-head">
-                <div class="project-badge">FLAGSHIP DA &bull; RFM</div>
+                <div class="project-badge">Flagship DA &middot; RFM</div>
                 <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
               </div>
               <h4>Customer 360 &amp; Dynamic RFM Segmentation</h4>
               <ul class="project-bullets">
                 <li><strong>Problem:</strong> Mass promotions eroded profit margin without knowing which customer groups actually drove value or churn risk.</li>
                 <li><strong>Approach:</strong> Grouped <strong>17,415</strong> buyers (51,290 line-items) into 8 RFM behavior tiers and built demographic/basket Customer 360 profiles.</li>
-                <li><strong>Business Value:</strong> Pinpointed <strong>833</strong> <em>Can't-Lose</em> VIPs ($653k at risk) for a targeted 70/30 win-back pilot while cutting dormant ad waste.</li>
+                <li><strong>Business Value:</strong> Pinpointed <strong>833</strong> Can't-Lose VIPs ($653k at risk) for a targeted 70/30 win-back pilot while cutting dormant ad waste.</li>
               </ul>
               <div class="project-links">
                 <a href="projects/rfm-segmentation.html" class="btn btn-amber btn-sm" data-case-slug="rfm-segmentation">Read Case Study &rarr;</a>
@@ -471,7 +449,7 @@
           <div class="project-flip-inner">
             <div class="project-flip-face project-flip-front">
               <div class="project-flip-top">
-                <div class="project-badge">FLAGSHIP DA &bull; FUNNEL &bull; SEP 2026</div>
+                <div class="project-badge">Flagship DA &middot; Funnel &middot; Sep 2026</div>
                 <div class="project-flip-main">
                   <div class="project-flip-media">
                   <img src="images/da/product_funnel.png" alt="Sequential Session Conversion Funnel comparing Mr. Fuzzy and Love Bear" width="1736" height="809" loading="lazy" />
@@ -496,14 +474,14 @@
 
             <div class="project-flip-face project-flip-back">
               <div class="project-flip-back-head">
-                <div class="project-badge">FLAGSHIP DA &bull; FUNNEL</div>
+                <div class="project-badge">Flagship DA &middot; Funnel</div>
                 <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
               </div>
               <h4>Product &amp; Conversion Funnel Diagnostics</h4>
               <ul class="project-bullets">
                 <li><strong>Problem:</strong> High store traffic hid where shoppers abandoned purchases and which products lost revenue to refunds.</li>
                 <li><strong>Approach:</strong> Tracked <strong>261,231</strong> catalog sessions step-by-step (Catalog &rarr; PDP &rarr; Cart &rarr; Order) and audited net post-refund revenue.</li>
-                <li><strong>Business Value:</strong> Proposed cross-selling <em>Love Bear</em> (<strong>55.6%</strong> cart rate) and 1h/24h cart-recovery A/B tests to lift orders without buying ads.</li>
+                <li><strong>Business Value:</strong> Proposed cross-selling Love Bear (<strong>55.6%</strong> cart rate) and 1h/24h cart-recovery A/B tests to lift orders without buying ads.</li>
               </ul>
               <div class="project-links">
                 <a href="projects/product-funnel.html" class="btn btn-amber btn-sm" data-case-slug="product-funnel">Read Case Study &rarr;</a>
@@ -518,7 +496,7 @@
           <div class="project-flip-inner">
             <div class="project-flip-face project-flip-front">
               <div class="project-flip-top">
-                <div class="project-badge">BEHAVIORAL DA &bull; COHORT &bull; SEP 2026</div>
+                <div class="project-badge">Behavioral DA &middot; Cohort &middot; Sep 2026</div>
                 <div class="project-flip-main">
                   <div class="project-flip-media">
                   <img src="images/da/cohort_retention.png" alt="B2B and B2C Cohort Retention Heatmap Analysis" width="1664" height="840" loading="lazy" />
@@ -543,7 +521,7 @@
 
             <div class="project-flip-face project-flip-back">
               <div class="project-flip-back-head">
-                <div class="project-badge">BEHAVIORAL DA &bull; COHORT</div>
+                <div class="project-badge">Behavioral DA &middot; Cohort</div>
                 <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
               </div>
               <h4>Cohort &amp; Customer Retention Dynamics</h4>
@@ -565,7 +543,7 @@
           <div class="project-flip-inner">
             <div class="project-flip-face project-flip-front">
               <div class="project-flip-top">
-                <div class="project-badge">CLICKSTREAM DA &bull; SANKEY &bull; SEP 2026</div>
+                <div class="project-badge">Clickstream DA &middot; Sankey &middot; Sep 2026</div>
                 <div class="project-flip-main">
                   <div class="project-flip-media">
                   <img src="images/da/user_journey_sankey.png" alt="User Journey and Traffic Flow Plotly Sankey Diagram" width="1753" height="794" loading="lazy" />
@@ -590,14 +568,14 @@
 
             <div class="project-flip-face project-flip-back">
               <div class="project-flip-back-head">
-                <div class="project-badge">CLICKSTREAM DA &bull; SANKEY</div>
+                <div class="project-badge">Clickstream DA &middot; Sankey</div>
                 <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
               </div>
               <h4>User Journey &amp; Traffic Flow Sankey</h4>
               <ul class="project-bullets">
                 <li><strong>Problem:</strong> Channel-level metrics couldn't explain how shoppers actually navigated or dropped off between pages.</li>
                 <li><strong>Approach:</strong> Filtered 211k single-page bounces to map <strong>261,231</strong> engaged customer journeys across device &amp; order sequence.</li>
-                <li><strong>Business Value:</strong> Flagged mobile checkout UX as the top leak to fix and surfaced 14-day cross-sell paths from <em>Mr. Fuzzy &rarr; Love Bear</em>.</li>
+                <li><strong>Business Value:</strong> Flagged mobile checkout UX as the top leak to fix and surfaced 14-day cross-sell paths from Mr. Fuzzy &rarr; Love Bear.</li>
               </ul>
               <div class="project-links">
                 <a href="projects/user-journey-sankey.html" class="btn btn-amber btn-sm" data-case-slug="user-journey-sankey">Read Case Study &rarr;</a>
@@ -612,7 +590,7 @@
           <div class="project-flip-inner">
             <div class="project-flip-face project-flip-front">
               <div class="project-flip-top">
-                <div class="project-badge">MINING DA &bull; APRIORI &bull; AUG – SEP 2026</div>
+                <div class="project-badge">Mining DA &middot; Apriori &middot; Aug – Sep 2026</div>
                 <div class="project-flip-main">
                   <div class="project-flip-media">
                   <img src="images/da/market_basket.png" alt="Market Basket Apriori Association Rules Lift and Confidence Chart" width="1817" height="809" loading="lazy" />
@@ -637,7 +615,7 @@
 
             <div class="project-flip-face project-flip-back">
               <div class="project-flip-back-head">
-                <div class="project-badge">MINING DA &bull; APRIORI</div>
+                <div class="project-badge">Mining DA &middot; Apriori</div>
                 <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
               </div>
               <h4>Market Basket &amp; Bundling Strategy</h4>
@@ -659,7 +637,7 @@
           <div class="project-flip-inner">
             <div class="project-flip-face project-flip-front">
               <div class="project-flip-top">
-                <div class="project-badge">PROFITABILITY DA &bull; ABC &bull; SEP 2026</div>
+                <div class="project-badge">Profitability DA &middot; ABC &middot; Sep 2026</div>
                 <div class="project-flip-main">
                   <div class="project-flip-media">
                   <img src="images/da/abc_profitability.png" alt="Pareto ABC Customer Profitability Tier Distribution Chart" width="1677" height="809" loading="lazy" />
@@ -684,7 +662,7 @@
 
             <div class="project-flip-face project-flip-back">
               <div class="project-flip-back-head">
-                <div class="project-badge">PROFITABILITY DA &bull; ABC</div>
+                <div class="project-badge">Profitability DA &middot; ABC</div>
                 <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
               </div>
               <h4>Customer Profitability (Pareto ABC)</h4>
@@ -706,7 +684,7 @@
           <div class="project-flip-inner">
             <div class="project-flip-face project-flip-front">
               <div class="project-flip-top">
-                <div class="project-badge">REVENUE DA &bull; PARETO 80/20 &bull; SEP 2026</div>
+                <div class="project-badge">Revenue DA &middot; Pareto 80/20 &middot; Sep 2026</div>
                 <div class="project-flip-main">
                   <div class="project-flip-media">
                   <img src="images/da/pareto_revenue.png" alt="Dual-Axis Pareto 80/20 E-Commerce Net Revenue Contribution Chart" width="1600" height="779" loading="lazy" />
@@ -731,14 +709,14 @@
 
             <div class="project-flip-face project-flip-back">
               <div class="project-flip-back-head">
-                <div class="project-badge">REVENUE DA &bull; PARETO</div>
+                <div class="project-badge">Revenue DA &middot; Pareto</div>
                 <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
               </div>
               <h4>E-Commerce Revenue Pareto (80/20)</h4>
               <ul class="project-bullets">
                 <li><strong>Problem:</strong> Gross sales masked refund drag and dangerous over-reliance on a single flagship product.</li>
                 <li><strong>Approach:</strong> Deducted refunds across <strong>32,313</strong> orders to rank true Net Revenue and Gross Margin via Pareto 80/20 curves.</li>
-                <li><strong>Business Value:</strong> Recommended safety-stock buffers for Top-3 SKUs (<strong>62.0%</strong> on <em>Mr. Fuzzy</em>) and bundling to monetize long-tail items.</li>
+                <li><strong>Business Value:</strong> Recommended safety-stock buffers for Top-3 SKUs (<strong>62.0%</strong> on Mr. Fuzzy) and bundling to monetize long-tail items.</li>
               </ul>
               <div class="project-links">
                 <a href="projects/pareto-revenue.html" class="btn btn-amber btn-sm" data-case-slug="pareto-revenue">Read Case Study &rarr;</a>
@@ -757,7 +735,7 @@
   <!-- 5. TECHNICAL SKILLS -->
   <section id="architecture" class="section">
     <div class="container">
-      <h2 class="section-title">TECHNICAL SKILLS</h2>
+      <h2 class="section-title">Technical skills</h2>
       <div class="grid-3">
         <div class="card skill-card">
           <h3>Data Analytics &amp; BI</h3>
@@ -772,7 +750,7 @@
               </div>
             </div>
             <div class="skill-tier-row">
-              <span class="skill-tier-label working">Working Knowledge</span>
+              <span class="skill-tier-label working">Working knowledge</span>
               <div class="tech-tags">
                 <span>Power BI (DAX, Star Schema)</span>
                 <span>Microsoft Excel (Pivot, Power Query)</span>
@@ -797,7 +775,7 @@
               </div>
             </div>
             <div class="skill-tier-row">
-              <span class="skill-tier-label working">Working Knowledge</span>
+              <span class="skill-tier-label working">Working knowledge</span>
               <div class="tech-tags">
                 <span>AWS CloudFormation (IaC)</span>
                 <span>CloudWatch Alarms, SNS &amp; IAM</span>
@@ -822,7 +800,7 @@
               </div>
             </div>
             <div class="skill-tier-row">
-              <span class="skill-tier-label working">Working Knowledge</span>
+              <span class="skill-tier-label working">Working knowledge</span>
               <div class="tech-tags">
                 <span>Docker &amp; Ubuntu WSL2</span>
                 <span>GitHub Actions CI (Ruff, cfn-lint, SQLFluff)</span>
@@ -838,39 +816,39 @@
       <div class="pipeline-pulse-card" aria-label="Event-Driven ELT Pipeline Flow">
         <div class="pipeline-pulse-head">
           <span class="pipeline-pulse-status">
-            <span class="pulse-dot"></span>
-            <span class="pipeline-pulse-title">LIVE ELT FLOW &bull; EVENT-DRIVEN ARCHITECTURE</span>
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="pipeline-pulse-title">Event-driven ELT flow &middot; v5.4.0</span>
           </span>
-          <a href="projects/aws-data-pipeline.html" class="pipeline-pulse-link">Inspect V5.4.0 &rarr;</a>
+          <a href="projects/aws-data-pipeline.html" class="pipeline-pulse-link">Inspect v5.4.0 &rarr;</a>
         </div>
         <div class="pipeline-track" aria-label="Pipeline stages">
           <button type="button" class="pipeline-node is-active" data-pipeline-node="s3" aria-pressed="true">
-            <span class="pipeline-node-tag">INGEST</span>
+            <span class="pipeline-node-tag">01 Ingest</span>
             <strong>Amazon S3</strong>
           </button>
-          <div class="pipeline-connector" aria-hidden="true"><span class="pipeline-packet"></span></div>
+          <div class="pipeline-connector" aria-hidden="true"></div>
           <button type="button" class="pipeline-node" data-pipeline-node="sqs" aria-pressed="false">
-            <span class="pipeline-node-tag">QUEUE</span>
+            <span class="pipeline-node-tag">02 Queue</span>
             <strong>SQS + DLQ</strong>
           </button>
-          <div class="pipeline-connector" aria-hidden="true"><span class="pipeline-packet"></span></div>
+          <div class="pipeline-connector" aria-hidden="true"></div>
           <button type="button" class="pipeline-node" data-pipeline-node="airflow" aria-pressed="false">
-            <span class="pipeline-node-tag">TRIGGER</span>
+            <span class="pipeline-node-tag">03 Trigger</span>
             <strong>Airflow 3</strong>
           </button>
-          <div class="pipeline-connector" aria-hidden="true"><span class="pipeline-packet"></span></div>
+          <div class="pipeline-connector" aria-hidden="true"></div>
           <button type="button" class="pipeline-node" data-pipeline-node="redshift" aria-pressed="false">
-            <span class="pipeline-node-tag">LOAD</span>
+            <span class="pipeline-node-tag">04 Load</span>
             <strong>Redshift</strong>
           </button>
-          <div class="pipeline-connector" aria-hidden="true"><span class="pipeline-packet"></span></div>
+          <div class="pipeline-connector" aria-hidden="true"></div>
           <button type="button" class="pipeline-node" data-pipeline-node="dbt" aria-pressed="false">
-            <span class="pipeline-node-tag">MODEL</span>
+            <span class="pipeline-node-tag">05 Model</span>
             <strong>dbt Marts</strong>
           </button>
         </div>
         <div class="pipeline-detail-bar" id="pipelineDetailBar" aria-live="polite">
-          <span class="pipeline-detail-stage">INGEST</span>
+          <span class="pipeline-detail-stage">01 Ingest</span>
           <span class="pipeline-detail-text">Amazon S3: Versioned <code>raw/</code> landing zone fires <code>s3:ObjectCreated:*</code> events with zero polling.</span>
         </div>
       </div>
@@ -880,7 +858,7 @@
   <!-- 4. EDUCATION & ACTIVITIES -->
   <section id="experience" class="section section-alt">
     <div class="container">
-      <h2 class="section-title">EDUCATION &amp; ACTIVITIES</h2>
+      <h2 class="section-title">Education &amp; activities</h2>
       <div class="timeline">
         <div class="timeline-item">
           <span class="timeline-date">2024 – Expected 2028</span>
@@ -902,8 +880,8 @@
   <section id="certifications" class="section">
     <div class="container">
       <div class="cert-section-header">
-        <h2 class="section-title">CREDENTIALS &amp; TRAINING</h2>
-        <span class="cert-verified-badge" id="cert-verified-badge">4 VERIFIED</span>
+        <h2 class="section-title">Credentials &amp; training</h2>
+        <span class="cert-verified-badge" id="cert-verified-badge">23 verified</span>
       </div>
       <div class="cert-filter-bar" id="cert-filter-bar" role="tablist" aria-label="Filter certifications by issuer"></div>
       <div class="cert-grid" id="cert-grid"></div>
@@ -914,7 +892,7 @@
   <!-- 8. CAREER ROADMAP -->
   <section id="roadmap" class="section section-alt">
     <div class="container">
-      <h2 class="section-title">CAREER ROADMAP</h2>
+      <h2 class="section-title">Career roadmap</h2>
       <p class="roadmap-vision">
         Long-term vision: Grow from technical execution to business-minded problem solving, then pass practical knowledge back to the data community.
       </p>
@@ -923,18 +901,18 @@
           <div class="flip-card-inner">
             <div class="flip-card-face flip-card-front">
               <div class="roadmap-header">
-                <span class="roadmap-horizon">NEAR-TERM</span>
+                <span class="roadmap-horizon">Near-term</span>
               </div>
               <div class="flip-front-body">
-                <div class="flip-year-display">3 YEARS</div>
+                <div class="flip-year-display">3 years</div>
                 <h3>Analytics Engineering</h3>
-                <p class="flip-front-tag">E-commerce &bull; Insights &rarr; Optimization</p>
+                <p class="flip-front-tag">E-commerce &middot; Insights &rarr; Optimization</p>
               </div>
               <div class="flip-hint">Hover to reveal details &#8635;</div>
             </div>
             <div class="flip-card-face flip-card-back">
               <div class="roadmap-header">
-                <span class="roadmap-horizon">3 YEARS</span>
+                <span class="roadmap-horizon">3 years</span>
                 <span class="roadmap-years">Analytics Engineering</span>
               </div>
               <ul class="roadmap-list">
@@ -949,18 +927,18 @@
           <div class="flip-card-inner">
             <div class="flip-card-face flip-card-front">
               <div class="roadmap-header">
-                <span class="roadmap-horizon">MID-TERM</span>
+                <span class="roadmap-horizon">Mid-term</span>
               </div>
               <div class="flip-front-body">
-                <div class="flip-year-display">5 YEARS</div>
+                <div class="flip-year-display">5 years</div>
                 <h3>Product Thinking &amp; Business</h3>
-                <p class="flip-front-tag">Product &bull; Data &bull; Business Acumen</p>
+                <p class="flip-front-tag">Product &middot; Data &middot; Business Acumen</p>
               </div>
               <div class="flip-hint">Hover to reveal details &#8635;</div>
             </div>
             <div class="flip-card-face flip-card-back">
               <div class="roadmap-header">
-                <span class="roadmap-horizon">5 YEARS</span>
+                <span class="roadmap-horizon">5 years</span>
                 <span class="roadmap-years">Product &amp; Business</span>
               </div>
               <ul class="roadmap-list">
@@ -975,18 +953,18 @@
           <div class="flip-card-inner">
             <div class="flip-card-face flip-card-front">
               <div class="roadmap-header">
-                <span class="roadmap-horizon">LONG-TERM</span>
+                <span class="roadmap-horizon">Long-term</span>
               </div>
               <div class="flip-front-body">
-                <div class="flip-year-display">10 YEARS</div>
+                <div class="flip-year-display">10 years</div>
                 <h3>Community &amp; Mentorship</h3>
-                <p class="flip-front-tag">Share &bull; Mentor &bull; Give Back</p>
+                <p class="flip-front-tag">Share &middot; Mentor &middot; Give Back</p>
               </div>
               <div class="flip-hint">Hover to reveal details &#8635;</div>
             </div>
             <div class="flip-card-face flip-card-back">
               <div class="roadmap-header">
-                <span class="roadmap-horizon">10 YEARS</span>
+                <span class="roadmap-horizon">10 years</span>
                 <span class="roadmap-years">Community &amp; Sharing</span>
               </div>
               <ul class="roadmap-list">
@@ -1002,15 +980,15 @@
 
   <!-- 9. CONTACT -->
   <section id="contact" class="section">
-    <div class="container text-center">
-      <h2 class="section-title">GET IN TOUCH</h2>
+    <div class="container">
+      <h2 class="section-title">Get in touch</h2>
       <p class="contact-sub">
         Open to Data Intern roles (DA / DE / Analytics Engineering), as well as discussions on dbt modeling, cloud ELT, and business analytics.
       </p>
       <div class="contact-grid">
         <a href="mailto:aominhtam@gmail.com" class="contact-card contact-card--mail">
           <span class="contact-card-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
           </span>
           <span class="contact-card-title">Send Email</span>
           <span class="contact-card-sub">aominhtam@gmail.com</span>
@@ -1018,7 +996,7 @@
 
         <a href="https://www.linkedin.com/in/ao-minh-tam/" target="_blank" rel="noopener noreferrer" class="contact-card contact-card--copy">
           <span class="contact-card-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </span>
           <span class="contact-card-title">Book a chat</span>
           <span class="contact-card-sub">Schedule a quick chat</span>
@@ -1026,7 +1004,7 @@
 
         <a href="https://www.linkedin.com/in/ao-minh-tam/" target="_blank" rel="noopener noreferrer" class="contact-card contact-card--linkedin">
           <span class="contact-card-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
           </span>
           <span class="contact-card-title">LinkedIn</span>
           <span class="contact-card-sub">Professional Network</span>
@@ -1034,7 +1012,7 @@
 
         <a href="https://github.com/AOMINHTAM" target="_blank" rel="noopener noreferrer" class="contact-card contact-card--github">
           <span class="contact-card-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
           </span>
           <span class="contact-card-title">GitHub</span>
           <span class="contact-card-sub">Code &amp; Case Studies</span>

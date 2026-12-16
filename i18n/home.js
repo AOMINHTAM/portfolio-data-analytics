@@ -2,22 +2,23 @@ window.__I18N_VI__ = window.__I18N_VI__ || {};
 
 window.__I18N_VI__.home = {
   // Hero
-  "Open to Data Intern Roles &bull; Aspiring Analytics Engineer":
-    "Tìm cơ hội Thực tập Data &bull; Định hướng Analytics Engineer",
-  "AO MINH TÂM &bull; HCMUNRE": "AO MINH TÂM &bull; HCMUNRE",
-  'Hi there, I’m <br /> <span class="accent-text">Ao Minh Tâm</span>':
-    'Xin chào, mình là <br /> <span class="accent-text">Ao Minh Tâm</span>',
+  "Open to Data Intern roles &middot; Aspiring Analytics Engineer":
+    "Tìm cơ hội Thực tập Data &middot; Định hướng Analytics Engineer",
+  "Data &amp; Analytics Engineering": "Kỹ thuật Dữ liệu &amp; Phân tích",
+  "Ao Minh Tâm &middot; HCMUNRE": "Ao Minh Tâm &middot; HCMUNRE",
+  "projects": "dự án",
+  "verified certs": "chứng chỉ",
   "IT undergraduate open to Data roles with a strong passion for <strong>Analytics Engineering</strong>. I bridge cloud ELT pipelines and business analytics using SQL, Python, Power BI, AWS, dbt, and Airflow to deliver reliable, decision-ready datasets.":
     "Sinh viên CNTT tìm kiếm cơ hội trong lĩnh vực Data với niềm đam mê dành cho <strong>Analytics Engineering</strong>. Mình kết nối cloud ELT pipeline và phân tích kinh doanh bằng SQL, Python, Power BI, AWS, dbt và Airflow để tạo ra các bộ dữ liệu tin cậy phục vụ ra quyết định.",
-  "Explore Projects &rarr;": "Xem Dự án &rarr;",
-  "📋 Copy Email": "📋 Sao chép Email",
+  "Explore projects": "Xem dự án",
+  "Copy email": "Sao chép email",
   "Resume (PDF)": "Xem CV (PDF)",
-  "📍 Ho Chi Minh City, Vietnam &bull; 2026":
-    "📍 TP. Hồ Chí Minh, Việt Nam &bull; 2026",
+  "Ho Chi Minh City, Vietnam &middot; 2026":
+    "TP. Hồ Chí Minh, Việt Nam &middot; 2026",
 
   // Hero tagline, CTA & project headline metrics
   "Just do it. Ship data, learn fast, iterate.": "Cứ làm đi. Chỉ có làm mới có cơ hội thành công.",
-  "💬 Book a chat": "💬 Đặt lịch trò chuyện",
+  "Book a chat": "Đặt lịch trò chuyện",
   "Olist orders modeled": "đơn hàng Olist được mô hình hóa",
   "dbt-automated ELT": "ELT tự động hóa bằng dbt",
   "of revenue from &lt;29% VIPs": "doanh thu đến từ &lt;29% khách VIP",
@@ -29,13 +30,13 @@ window.__I18N_VI__.home = {
   "of net revenue from 2 core SKUs": "doanh thu ròng đến từ 2 SKU cốt lõi",
 
   // Section headings
-  "ABOUT ME": "GIỚI THIỆU BẢN THÂN",
-  "EDUCATION &amp; ACTIVITIES": "HỌC VẤN &amp; HOẠT ĐỘNG",
-  "TECHNICAL SKILLS": "KỸ NĂNG CHUYÊN MÔN",
-  "FEATURED PROJECTS": "DỰ ÁN TIÊU BIỂU",
-  "CREDENTIALS &amp; TRAINING": "CHỨNG CHỈ &amp; ĐÀO TẠO",
-  "CAREER ROADMAP": "LỘ TRÌNH NGHỀ NGHIỆP",
-  "GET IN TOUCH": "LIÊN HỆ",
+  "About me": "Giới thiệu bản thân",
+  "Education &amp; activities": "Học vấn &amp; hoạt động",
+  "Technical skills": "Kỹ năng chuyên môn",
+  "Featured projects": "Dự án tiêu biểu",
+  "Credentials &amp; training": "Chứng chỉ &amp; đào tạo",
+  "Career roadmap": "Lộ trình nghề nghiệp",
+  "Get in touch": "Liên hệ",
 
   // About Me
   "Third-Year IT undergraduate at <strong>HCMUNRE</strong> targeting <strong>Data Analyst, Data Engineer, and Analytics Engineer Intern</strong> roles.":
@@ -60,9 +61,9 @@ window.__I18N_VI__.home = {
     "Thực hành các mẫu kiến trúc AWS cốt lõi (S3, SQS, IAM, CloudFormation, Redshift) và áp dụng tiêu chuẩn kỹ thuật của FCJ để xây dựng ELT pipeline hướng sự kiện, đảm bảo idempotency cho 99.441 đơn hàng Olist.",
 
   // Technical Skills
-  "LIVE ELT FLOW &bull; EVENT-DRIVEN ARCHITECTURE":
-    "LUỒNG ELT TRỰC QUAN &bull; KIẾN TRÚC HƯỚNG SỰ KIỆN",
-  "Inspect V5.4.0 &rarr;": "Xem kiến trúc V5.4.0 &rarr;",
+  "Event-driven ELT flow &middot; v5.4.0":
+    "Luồng ELT hướng sự kiện &middot; v5.4.0",
+  "Inspect v5.4.0 &rarr;": "Xem kiến trúc v5.4.0 &rarr;",
   "Data Analytics &amp; BI": "Phân tích Dữ liệu &amp; BI",
   "SQL, Python &amp; Storytelling": "SQL, Python &amp; Trực quan hóa",
   "Cloud &amp; Data Warehousing": "Cloud &amp; Data Warehousing",
@@ -70,7 +71,7 @@ window.__I18N_VI__.home = {
   "Orchestration, Modeling &amp; CI": "Điều phối, Modeling &amp; CI",
   "Pipelines, Testing &amp; DevOps": "Pipelines, Kiểm thử &amp; DevOps",
   "Hands-on": "Thực chiến (Hands-on)",
-  "Working Knowledge": "Kiến thức nền &amp; Đã thực hành",
+  "Working knowledge": "Kiến thức nền &amp; Đã thực hành",
   "<strong>Applied in:</strong> Customer RFM 360, Conversion Funnel, Cohort Retention, Sankey Flow, Market Basket &amp; Pareto ABC":
     "<strong>Áp dụng tại:</strong> Customer RFM 360, Phễu Chuyển đổi, Cohort Retention, Sankey Flow, Giỏ hàng &amp; Pareto ABC",
   "<strong>Applied in:</strong> AWS E-Commerce Event-Driven ELT (V5.4.0) &amp; Snowflake Cloud ELT Pipeline":
@@ -86,56 +87,56 @@ window.__I18N_VI__.home = {
   "GitHub Repo": "Kho mã nguồn GitHub",
 
   // Project Badges & Titles (Front & Back)
-  "FLAGSHIP DE &bull; V5.4.0 (OCT – NOV 2026)":
-    "DỰ ÁN DE TRỌNG ĐIỂM &bull; V5.4.0 (10 – 11/2026)",
-  "FLAGSHIP DE &bull; V5.4.0": "DỰ ÁN DE TRỌNG ĐIỂM &bull; V5.4.0",
+  "Flagship DE &middot; v5.4.0 &middot; Oct – Nov 2026":
+    "Dự án DE trọng điểm &middot; v5.4.0 &middot; 10 – 11/2026",
+  "Flagship DE &middot; v5.4.0": "Dự án DE trọng điểm &middot; v5.4.0",
   "AWS E-Commerce Modern Data Pipeline":
     "Pipeline Dữ liệu E-Commerce trên AWS",
 
-  "CLOUD ELT &bull; DE &bull; JUN 2026": "CLOUD ELT &bull; DE &bull; 06/2026",
-  "CLOUD ELT &bull; DE": "CLOUD ELT &bull; DE",
+  "Cloud ELT &middot; DE &middot; Jun 2026": "Cloud ELT &middot; DE &middot; 06/2026",
+  "Cloud ELT &middot; DE": "Cloud ELT &middot; DE",
   "Automated Cloud ELT (Snowflake &amp; dbt)":
     "Cloud ELT Tự động (Snowflake &amp; dbt)",
 
-  "FLAGSHIP DA &bull; RFM &bull; SEP 2026":
-    "DỰ ÁN DA TRỌNG ĐIỂM &bull; RFM &bull; 09/2026",
-  "FLAGSHIP DA &bull; RFM": "DỰ ÁN DA TRỌNG ĐIỂM &bull; RFM",
+  "Flagship DA &middot; RFM &middot; Sep 2026":
+    "Dự án DA trọng điểm &middot; RFM &middot; 09/2026",
+  "Flagship DA &middot; RFM": "Dự án DA trọng điểm &middot; RFM",
   "Customer 360 &amp; Dynamic RFM Segmentation":
     "Customer 360 &amp; Phân khúc RFM Động",
 
-  "FLAGSHIP DA &bull; FUNNEL &bull; SEP 2026":
-    "DỰ ÁN DA TRỌNG ĐIỂM &bull; PHỄU &bull; 09/2026",
-  "FLAGSHIP DA &bull; FUNNEL": "DỰ ÁN DA TRỌNG ĐIỂM &bull; PHỄU",
+  "Flagship DA &middot; Funnel &middot; Sep 2026":
+    "Dự án DA trọng điểm &middot; Phễu &middot; 09/2026",
+  "Flagship DA &middot; Funnel": "Dự án DA trọng điểm &middot; Phễu",
   "Product &amp; Conversion Funnel Diagnostics":
     "Hiệu suất Sản phẩm &amp; Phễu Chuyển đổi",
 
-  "BEHAVIORAL DA &bull; COHORT &bull; SEP 2026":
-    "HÀNH VI KHÁCH HÀNG &bull; COHORT &bull; 09/2026",
-  "BEHAVIORAL DA &bull; COHORT": "HÀNH VI KHÁCH HÀNG &bull; COHORT",
+  "Behavioral DA &middot; Cohort &middot; Sep 2026":
+    "Hành vi khách hàng &middot; Cohort &middot; 09/2026",
+  "Behavioral DA &middot; Cohort": "Hành vi khách hàng &middot; Cohort",
   "Cohort &amp; Customer Retention Dynamics":
     "Phân tích Cohort &amp; Giữ chân Khách hàng",
 
-  "CLICKSTREAM DA &bull; SANKEY &bull; SEP 2026":
-    "LUỒNG CLICKSTREAM &bull; SANKEY &bull; 09/2026",
-  "CLICKSTREAM DA &bull; SANKEY": "LUỒNG CLICKSTREAM &bull; SANKEY",
+  "Clickstream DA &middot; Sankey &middot; Sep 2026":
+    "Luồng Clickstream &middot; Sankey &middot; 09/2026",
+  "Clickstream DA &middot; Sankey": "Luồng Clickstream &middot; Sankey",
   "User Journey &amp; Traffic Flow Sankey":
     "Hành trình Người dùng &amp; Luồng Sankey",
 
-  "MINING DA &bull; APRIORI &bull; AUG – SEP 2026":
-    "KHAI PHÁ GIỎ HÀNG &bull; APRIORI &bull; 08 – 09/2026",
-  "MINING DA &bull; APRIORI": "KHAI PHÁ GIỎ HÀNG &bull; APRIORI",
+  "Mining DA &middot; Apriori &middot; Aug – Sep 2026":
+    "Khai phá giỏ hàng &middot; Apriori &middot; 08 – 09/2026",
+  "Mining DA &middot; Apriori": "Khai phá giỏ hàng &middot; Apriori",
   "Market Basket &amp; Bundling Strategy":
     "Phân tích Giỏ hàng &amp; Chiến lược Bán kèm",
 
-  "PROFITABILITY DA &bull; ABC &bull; SEP 2026":
-    "LỢI NHUẬN KHÁCH HÀNG &bull; ABC &bull; 09/2026",
-  "PROFITABILITY DA &bull; ABC": "LỢI NHUẬN KHÁCH HÀNG &bull; ABC",
+  "Profitability DA &middot; ABC &middot; Sep 2026":
+    "Lợi nhuận khách hàng &middot; ABC &middot; 09/2026",
+  "Profitability DA &middot; ABC": "Lợi nhuận khách hàng &middot; ABC",
   "Customer Profitability (Pareto ABC)":
     "Phân khúc Lợi nhuận (Pareto ABC)",
 
-  "REVENUE DA &bull; PARETO 80/20 &bull; SEP 2026":
-    "TẬP TRUNG DOANH THU &bull; PARETO 80/20 &bull; 09/2026",
-  "REVENUE DA &bull; PARETO": "TẬP TRUNG DOANH THU &bull; PARETO",
+  "Revenue DA &middot; Pareto 80/20 &middot; Sep 2026":
+    "Tập trung doanh thu &middot; Pareto 80/20 &middot; 09/2026",
+  "Revenue DA &middot; Pareto": "Tập trung doanh thu &middot; Pareto",
   "E-Commerce Revenue Pareto (80/20)":
     "Đóng góp Doanh thu Pareto (80/20)",
 
@@ -178,15 +179,15 @@ window.__I18N_VI__.home = {
     "<strong>Bài toán:</strong> Khuyến mãi đại trà làm bào mòn biên lợi nhuận vì chưa phân biệt được nhóm khách tạo giá trị với nhóm sắp rời bỏ.",
   "<strong>Approach:</strong> Grouped <strong>17,415</strong> buyers (51,290 line-items) into 8 RFM behavior tiers and built demographic/basket Customer 360 profiles.":
     "<strong>Cách giải quyết:</strong> Phân <strong>17.415</strong> khách hàng (51.290 dòng đơn) thành 8 nhóm hành vi RFM kèm hồ sơ Customer 360 đa chiều.",
-  "<strong>Business Value:</strong> Pinpointed <strong>833</strong> <em>Can't-Lose</em> VIPs ($653k at risk) for a targeted 70/30 win-back pilot while cutting dormant ad waste.":
-    "<strong>Giá trị mang lại:</strong> Khoanh vùng <strong>833</strong> VIP <em>Can't-Lose</em> ($653k rủi ro) cho gói giữ chân 70/30 và cắt chi phí tiếp thị vào nhóm ngủ đông.",
+  "<strong>Business Value:</strong> Pinpointed <strong>833</strong> Can't-Lose VIPs ($653k at risk) for a targeted 70/30 win-back pilot while cutting dormant ad waste.":
+    "<strong>Giá trị mang lại:</strong> Khoanh vùng <strong>833</strong> VIP Can't-Lose ($653k rủi ro) cho gói giữ chân 70/30 và cắt chi phí tiếp thị vào nhóm ngủ đông.",
 
   "<strong>Problem:</strong> High store traffic hid where shoppers abandoned purchases and which products lost revenue to refunds.":
     "<strong>Bài toán:</strong> Lượng truy cập cao che lấp điểm khách bỏ giỏ hàng và những sản phẩm bị hoàn tiền làm hụt doanh thu thực.",
   "<strong>Approach:</strong> Tracked <strong>261,231</strong> catalog sessions step-by-step (Catalog &rarr; PDP &rarr; Cart &rarr; Order) and audited net post-refund revenue.":
     "<strong>Cách giải quyết:</strong> Theo dõi từng bước phễu trên <strong>261.231</strong> phiên danh mục và đối soát doanh thu ròng sau khi trừ hoàn tiền.",
-  "<strong>Business Value:</strong> Proposed cross-selling <em>Love Bear</em> (<strong>55.6%</strong> cart rate) and 1h/24h cart-recovery A/B tests to lift orders without buying ads.":
-    "<strong>Giá trị mang lại:</strong> Đề xuất bán chéo <em>Love Bear</em> (<strong>55,6%</strong> vào giỏ) và A/B test nhắc giỏ hàng 1h/24h để tăng đơn mà không tăng chi phí quảng cáo.",
+  "<strong>Business Value:</strong> Proposed cross-selling Love Bear (<strong>55.6%</strong> cart rate) and 1h/24h cart-recovery A/B tests to lift orders without buying ads.":
+    "<strong>Giá trị mang lại:</strong> Đề xuất bán chéo Love Bear (<strong>55,6%</strong> vào giỏ) và A/B test nhắc giỏ hàng 1h/24h để tăng đơn mà không tăng chi phí quảng cáo.",
 
   "<strong>Problem:</strong> Steady new-buyer acquisition masked how quickly repeat retention dropped after Month 1.":
     "<strong>Bài toán:</strong> Lượng khách mới đều đặn che giấu tốc độ sụt giảm mạnh của tỷ lệ khách quay lại ngay sau Tháng đầu tiên.",
@@ -199,8 +200,8 @@ window.__I18N_VI__.home = {
     "<strong>Bài toán:</strong> Chỉ số tổng hợp theo kênh không giải thích được khách hàng đã điều hướng qua các trang và rơi rụng ở bước nào.",
   "<strong>Approach:</strong> Filtered 211k single-page bounces to map <strong>261,231</strong> engaged customer journeys across device &amp; order sequence.":
     "<strong>Cách giải quyết:</strong> Loại bỏ 211k phiên thoát sớm để vẽ hành trình của <strong>261.231</strong> phiên tương tác thực theo thiết bị và thứ tự đơn hàng.",
-  "<strong>Business Value:</strong> Flagged mobile checkout UX as the top leak to fix and surfaced 14-day cross-sell paths from <em>Mr. Fuzzy &rarr; Love Bear</em>.":
-    "<strong>Giá trị mang lại:</strong> Chỉ ra thanh toán trên mobile là điểm rò rỉ lớn nhất và gợi ý bán chéo sau 14 ngày theo luồng <em>Mr. Fuzzy &rarr; Love Bear</em>.",
+  "<strong>Business Value:</strong> Flagged mobile checkout UX as the top leak to fix and surfaced 14-day cross-sell paths from Mr. Fuzzy &rarr; Love Bear.":
+    "<strong>Giá trị mang lại:</strong> Chỉ ra thanh toán trên mobile là điểm rò rỉ lớn nhất và gợi ý bán chéo sau 14 ngày theo luồng Mr. Fuzzy &rarr; Love Bear.",
 
   "<strong>Problem:</strong> Guesswork product recommendations missed opportunities to increase average order value (AOV).":
     "<strong>Bài toán:</strong> Việc gợi ý sản phẩm bán kèm theo cảm tính làm bỏ lỡ cơ hội tăng giá trị trung bình mỗi đơn hàng (AOV).",
@@ -220,8 +221,8 @@ window.__I18N_VI__.home = {
     "<strong>Bài toán:</strong> Doanh số gộp che khuất tỷ lệ hoàn tiền và rủi ro doanh thu phụ thuộc quá lớn vào một sản phẩm chủ lực.",
   "<strong>Approach:</strong> Deducted refunds across <strong>32,313</strong> orders to rank true Net Revenue and Gross Margin via Pareto 80/20 curves.":
     "<strong>Cách giải quyết:</strong> Khấu trừ hoàn tiền trên <strong>32.313</strong> đơn để xếp hạng Doanh thu ròng và Biên lợi nhuận thực theo đường cong Pareto 80/20.",
-  "<strong>Business Value:</strong> Recommended safety-stock buffers for Top-3 SKUs (<strong>62.0%</strong> on <em>Mr. Fuzzy</em>) and bundling to monetize long-tail items.":
-    "<strong>Giá trị mang lại:</strong> Đề xuất mức tồn kho an toàn cho Top 3 SKU (<em>Mr. Fuzzy</em> chiếm <strong>62,0%</strong>) và gom combo để thúc đẩy nhóm sản phẩm đuôi dài.",
+  "<strong>Business Value:</strong> Recommended safety-stock buffers for Top-3 SKUs (<strong>62.0%</strong> on Mr. Fuzzy) and bundling to monetize long-tail items.":
+    "<strong>Giá trị mang lại:</strong> Đề xuất mức tồn kho an toàn cho Top 3 SKU (Mr. Fuzzy chiếm <strong>62,0%</strong>) và gom combo để thúc đẩy nhóm sản phẩm đuôi dài.",
 
   // Credentials & Training
   "Verified Credential": "Chứng chỉ đã xác thực",
@@ -238,20 +239,20 @@ window.__I18N_VI__.home = {
   // Career Roadmap (3D Flip Cards)
   "Long-term vision: Grow from technical execution to business-minded problem solving, then pass practical knowledge back to the data community.":
     "Tầm nhìn dài hạn: Phát triển từ nền tảng kỹ thuật vững chắc đến tư duy giải quyết bài toán kinh doanh, rồi lan tỏa kiến thức thực tế trở lại cộng đồng dữ liệu.",
-  "NEAR-TERM": "NGẮN HẠN",
-  "MID-TERM": "TRUNG HẠN",
-  "LONG-TERM": "DÀI HẠN",
-  "3 YEARS": "3 NĂM",
-  "5 YEARS": "5 NĂM",
-  "10 YEARS": "10 NĂM",
+  "Near-term": "Ngắn hạn",
+  "Mid-term": "Trung hạn",
+  "Long-term": "Dài hạn",
+  "3 years": "3 năm",
+  "5 years": "5 năm",
+  "10 years": "10 năm",
   "Analytics Engineering": "Analytics Engineering",
   "Product Thinking &amp; Business": "Tư duy Sản phẩm &amp; Kinh doanh",
   "Product &amp; Business": "Sản phẩm &amp; Kinh doanh",
   "Community &amp; Mentorship": "Cộng đồng &amp; Dẫn dắt",
   "Community &amp; Sharing": "Cộng đồng &amp; Chia sẻ",
-  "E-commerce &bull; Insights &rarr; Optimization": "E-commerce &bull; Insight &rarr; Tối ưu",
-  "Product &bull; Data &bull; Business Acumen": "Sản phẩm &bull; Dữ liệu &bull; Bối cảnh Kinh doanh",
-  "Share &bull; Mentor &bull; Give Back": "Chia sẻ &bull; Dẫn dắt &bull; Cống hiến",
+  "E-commerce &middot; Insights &rarr; Optimization": "E-commerce &middot; Insight &rarr; Tối ưu",
+  "Product &middot; Data &middot; Business Acumen": "Sản phẩm &middot; Dữ liệu &middot; Bối cảnh kinh doanh",
+  "Share &middot; Mentor &middot; Give Back": "Chia sẻ &middot; Dẫn dắt &middot; Cống hiến",
   "Hover to reveal details &#8635;": "Di chuột để xem chi tiết &#8635;",
   "Build a solid foundation as an <strong>Analytics Engineer</strong> in <strong>E-commerce</strong>, sharpening analytical thinking and problem-solving through real production cases.":
     "Xây nền tảng vững chắc ở vai trò <strong>Analytics Engineer</strong> trong mảng <strong>E-commerce</strong>, rèn tư duy phân tích và giải quyết vấn đề qua các bài toán thực tế.",

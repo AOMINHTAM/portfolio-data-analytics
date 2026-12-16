@@ -1,44 +1,5 @@
-// --- 0. ENTRY PRELOADER (HOMEPAGE) ---
-(function initPreloader() {
-  const preloader = document.getElementById("pagePreloader");
-  if (!preloader || window.__skipPreloader) {
-    if (preloader && preloader.parentNode) preloader.remove();
-    window.__preloaderDone = true;
-    return;
-  }
-
-  window.__preloaderDone = false;
-  const minDisplayMs = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? 0
-    : 1200;
-  const startTime = Date.now();
-  let dismissed = false;
-
-  function dismissPreloader() {
-    if (dismissed) return;
-    dismissed = true;
-    const elapsed = Date.now() - startTime;
-    const waitMs = Math.max(0, minDisplayMs - elapsed);
-
-    setTimeout(() => {
-      preloader.classList.add("is-done");
-      preloader.setAttribute("aria-hidden", "true");
-      window.__preloaderDone = true;
-      window.dispatchEvent(new CustomEvent("portfolio:preloader-done"));
-      setTimeout(() => {
-        if (preloader.parentNode) preloader.remove();
-      }, 420);
-    }, waitMs);
-  }
-
-  if (document.readyState === "complete") {
-    dismissPreloader();
-  } else {
-    window.addEventListener("load", dismissPreloader, { once: true });
-    // Safety fallback so slow third-party resources never trap visitors
-    setTimeout(dismissPreloader, 2400);
-  }
-})();
+// --- 0. IMMEDIATE READY STATE (PRELOADER REMOVED) ---
+window.__preloaderDone = true;
 
 // --- 0.5 GA4 CUSTOM EVENT HELPER (SAFE NO-OP IF BLOCKED) ---
 function trackEvent(eventName, params) {
@@ -82,20 +43,26 @@ function showToast(message) {
 let currentLang = localStorage.getItem("lang") === "vi" ? "vi" : "en";
 const themeBtn = document.getElementById('themeBtn');
 
+const SUN_ICON_SVG =
+  '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>';
+const MOON_ICON_SVG =
+  '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
 function syncThemeButtonLabel() {
   if (!themeBtn) return;
   const isLight = document.body.classList.contains('light-theme');
-  if (currentLang === "vi") {
-    themeBtn.textContent = isLight ? '🌙 TỐI' : '☀ SÁNG';
-  } else {
-    themeBtn.textContent = isLight ? '🌙 DARK' : '☀ LIGHT';
-  }
+  const icon = isLight ? MOON_ICON_SVG : SUN_ICON_SVG;
+  const label =
+    currentLang === "vi"
+      ? (isLight ? 'Tối' : 'Sáng')
+      : (isLight ? 'Dark' : 'Light');
+  themeBtn.innerHTML = `${icon}<span>${label}</span>`;
 }
 
 function syncThemeColorMeta(isLight) {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", isLight ? "#eef1f6" : "#0a0c10");
+    meta.setAttribute("content", isLight ? "#f5f7fa" : "#0b0d14");
   }
 }
 
@@ -184,7 +151,7 @@ function copyEmail(triggerEl) {
       const sub = triggerEl.querySelector(".contact-card-sub");
       if (sub) {
         const original = sub.innerHTML;
-        sub.textContent = currentLang === "vi" ? "Đã sao chép! ✓" : "Copied! ✓";
+        sub.textContent = currentLang === "vi" ? "Đã sao chép" : "Copied";
         triggerEl.classList.add("is-copied");
         clearTimeout(triggerEl._copyTimer);
         triggerEl._copyTimer = setTimeout(() => {
@@ -196,8 +163,20 @@ function copyEmail(triggerEl) {
     }
 
     if (triggerEl && triggerEl.tagName === "BUTTON") {
+      const labelEl = triggerEl.querySelector(".i18n-text");
+      if (labelEl) {
+        const original = labelEl.textContent;
+        labelEl.textContent = currentLang === "vi" ? "Đã chép email" : "Email copied";
+        triggerEl.classList.add("is-copied");
+        clearTimeout(triggerEl._copyTimer);
+        triggerEl._copyTimer = setTimeout(() => {
+          labelEl.textContent = original;
+          triggerEl.classList.remove("is-copied");
+        }, 2200);
+        return;
+      }
       const original = triggerEl.innerHTML;
-      triggerEl.textContent = currentLang === "vi" ? "✓ Đã chép Email" : "✓ Email Copied";
+      triggerEl.textContent = currentLang === "vi" ? "Đã chép email" : "Email copied";
       clearTimeout(triggerEl._copyTimer);
       triggerEl._copyTimer = setTimeout(() => {
         triggerEl.innerHTML = original;
@@ -298,7 +277,7 @@ function updateScrollSpy(options) {
     window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
 
   if (scrollY < firstSectionTop) {
-    setActiveNav("about", { syncUrl, hashId: "" });
+    setActiveNav("", { syncUrl, hashId: "" });
     return;
   }
 
@@ -323,12 +302,12 @@ window.addEventListener("scroll", () => updateScrollSpy({ syncUrl: true }), { pa
 window.addEventListener("load", () => updateScrollSpy({ syncUrl: true }));
 updateScrollSpy({ syncUrl: false });
 
-// Also reset nav to ABOUT ME and clear URL hash when clicking navbar logo at top
+// Reset active nav and clear URL hash when clicking navbar logo at top
 const navLogo = document.querySelector(".navbar .logo");
 if (navLogo && navLogo.getAttribute("href") === "#") {
   navLogo.addEventListener("click", (e) => {
     e.preventDefault();
-    setActiveNav("about", { syncUrl: true, hashId: "" });
+    setActiveNav("", { syncUrl: true, hashId: "" });
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 }
@@ -357,10 +336,13 @@ function renderProjectPagination(totalItems) {
     return `<button type="button" class="cert-page-btn${isActive ? " active" : ""}" data-page="${page}" aria-current="${isActive ? "page" : "false"}">${page}</button>`;
   }).join("");
 
+  const prevLabel = currentLang === "vi" ? "&#8592; Trước" : "&#8592; Prev";
+  const nextLabel = currentLang === "vi" ? "Tiếp &#8594;" : "Next &#8594;";
+
   projectPagination.innerHTML = `
-    <button type="button" class="cert-page-btn" data-page="${currentProjectPage - 1}" ${currentProjectPage === 1 ? "disabled" : ""}>&#8592; Prev</button>
+    <button type="button" class="cert-page-btn" data-page="${currentProjectPage - 1}" ${currentProjectPage === 1 ? "disabled" : ""}>${prevLabel}</button>
     ${pagesHtml}
-    <button type="button" class="cert-page-btn" data-page="${currentProjectPage + 1}" ${currentProjectPage === totalPages ? "disabled" : ""}>Next &#8594;</button>
+    <button type="button" class="cert-page-btn" data-page="${currentProjectPage + 1}" ${currentProjectPage === totalPages ? "disabled" : ""}>${nextLabel}</button>
   `;
 }
 
@@ -559,7 +541,7 @@ let updateScrollProgress = function () {};
   updateVisibility();
 
   btn.addEventListener("click", () => {
-    setActiveNav("about", { syncUrl: true, hashId: "" });
+    setActiveNav("", { syncUrl: true, hashId: "" });
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 })();
@@ -571,25 +553,31 @@ let updateScrollProgress = function () {};
   const navMenu = document.querySelector(".nav-links");
   if (!navbar || !navActions || !navMenu || document.getElementById("mobileMenuBtn")) return;
 
+  const MENU_ICON_SVG =
+    '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>';
+  const CLOSE_ICON_SVG =
+    '<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+
   const menuBtn = document.createElement("button");
   menuBtn.id = "mobileMenuBtn";
   menuBtn.className = "nav-menu-btn";
   menuBtn.type = "button";
   menuBtn.setAttribute("aria-label", "Toggle navigation menu");
   menuBtn.setAttribute("aria-expanded", "false");
-  menuBtn.textContent = "☰";
+  menuBtn.innerHTML = MENU_ICON_SVG;
   navActions.appendChild(menuBtn);
 
   function closeMenu() {
     navbar.classList.remove("is-mobile-open");
     menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.textContent = "☰";
+    menuBtn.innerHTML = MENU_ICON_SVG;
   }
 
-  menuBtn.addEventListener("click", () => {
+  menuBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
     const isOpen = navbar.classList.toggle("is-mobile-open");
     menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    menuBtn.textContent = isOpen ? "✕" : "☰";
+    menuBtn.innerHTML = isOpen ? CLOSE_ICON_SVG : MENU_ICON_SVG;
   });
 
   navMenu.querySelectorAll("a").forEach((link) => {
@@ -997,8 +985,10 @@ let updateScrollProgress = function () {};
     ".status-badge span:last-child",
     ".sub-headline",
     ".hero-title",
+    ".hero-role",
     ".hero-tagline",
     ".hero-desc",
+    ".i18n-text",
     ".cta-row a",
     ".cta-row button",
     ".resume-link-text",
@@ -1111,6 +1101,7 @@ let updateScrollProgress = function () {};
     SELECTORS.forEach((sel) => {
       document.querySelectorAll(sel).forEach((el) => {
         if (el.closest("svg")) return;
+        if (el.querySelector(".i18n-text, .resume-link-text")) return;
         if (el.tagName === "H3" && el.children.length === 1 && el.children[0].tagName === "A") {
           return;
         }
@@ -1143,6 +1134,9 @@ let updateScrollProgress = function () {};
     const lbRaw = document.querySelector(".lightbox-open-raw");
     if (lbRaw) {
       lbRaw.textContent = lang === "vi" ? "Mở ảnh gốc ↗" : "Open Full Size ↗";
+    }
+    if (typeof window.__refreshCertBadge === "function") {
+      window.__refreshCertBadge();
     }
   }
 
@@ -1231,9 +1225,6 @@ let updateScrollProgress = function () {};
     }
     if (typeof updateScrollProgress === "function") updateScrollProgress();
     if (isUserAction) {
-      if (typeof window.__replayHeroTypewriter === "function") {
-        window.__replayHeroTypewriter();
-      }
       showToast(currentLang === "vi" ? "Đã chuyển sang Tiếng Việt" : "Switched to English");
       trackEvent("switch_language", { language: currentLang, page: pageId });
     }
@@ -1256,277 +1247,8 @@ let updateScrollProgress = function () {};
     currentLang === "vi" ? applyLanguage("vi", false) : Promise.resolve();
 })();
 
-// --- 12. TYPEWRITER TEXT REVEAL (HOMEPAGE & CASE STUDIES) ---
-(function initTextAnimations() {
-  const heroDesc = document.querySelector(".hero-desc");
-  const subHeadline = document.querySelector(".sub-headline");
-  const sectionTitles = document.querySelectorAll(".section-title");
-  const detailBadge = document.querySelector(".detail-header .project-badge");
-  const detailTitle = document.querySelector(".detail-header h1");
-  const detailHeadings = document.querySelectorAll(".detail-block h2");
-  if (
-    !heroDesc &&
-    !subHeadline &&
-    !sectionTitles.length &&
-    !detailBadge &&
-    !detailTitle &&
-    !detailHeadings.length
-  ) {
-    return;
-  }
-
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const activeTypewriters = new Map();
-  const activeMetrics = new Set();
-
-  function cancelTypewriter(el) {
-    const job = activeTypewriters.get(el);
-    if (!job) return;
-    clearTimeout(job.timerId);
-    clearTimeout(job.fadeTimerId);
-    if (job.cursor && job.cursor.parentNode) {
-      job.cursor.remove();
-    }
-    if (typeof job.sourceHtml === "string") {
-      el.innerHTML = job.sourceHtml;
-    }
-    el.style.minHeight = "";
-    el.style.visibility = "";
-    activeTypewriters.delete(el);
-  }
-
-  function cancelAllAnimations() {
-    Array.from(activeTypewriters.keys()).forEach(cancelTypewriter);
-    document
-      .querySelectorAll(
-        ".hero-title .accent-text, .hero-desc, .sub-headline, .detail-header .project-badge, .detail-header h1"
-      )
-      .forEach((el) => {
-        el.style.visibility = "";
-      });
-    activeMetrics.forEach((rafId) => cancelAnimationFrame(rafId));
-    activeMetrics.clear();
-  }
-
-  function typeElement(el, opts) {
-    const options = opts || {};
-    const charDelay = options.charDelay || 28;
-    const chunkSize = options.chunkSize || 1;
-    const keepCursorMs = typeof options.keepCursorMs === "number" ? options.keepCursorMs : 600;
-    const onDone = options.onDone;
-
-    if (!el || reducedMotion) {
-      if (onDone) onDone();
-      return;
-    }
-
-    cancelTypewriter(el);
-
-    const sourceHtml = el.innerHTML;
-    const rectHeight = el.getBoundingClientRect().height;
-    if (rectHeight > 0) {
-      el.style.minHeight = `${Math.ceil(rectHeight)}px`;
-    }
-
-    const tpl = document.createElement("template");
-    tpl.innerHTML = sourceHtml;
-
-    const walker = document.createTreeWalker(tpl.content, NodeFilter.SHOW_TEXT);
-    const segments = [];
-    let currentNode = walker.nextNode();
-    while (currentNode) {
-      if (currentNode.nodeValue && /\S/.test(currentNode.nodeValue)) {
-        segments.push({ node: currentNode, text: currentNode.nodeValue });
-        currentNode.nodeValue = "";
-      }
-      currentNode = walker.nextNode();
-    }
-
-    if (!segments.length) {
-      el.style.minHeight = "";
-      if (onDone) onDone();
-      return;
-    }
-
-    el.innerHTML = "";
-    el.appendChild(tpl.content);
-    el.style.visibility = "";
-
-    const cursor = document.createElement("span");
-    cursor.className = "tw-cursor";
-    cursor.setAttribute("aria-hidden", "true");
-    segments[0].node.parentNode.insertBefore(cursor, segments[0].node.nextSibling);
-
-    const job = { timerId: null, fadeTimerId: null, cursor, sourceHtml };
-    activeTypewriters.set(el, job);
-
-    let segIdx = 0;
-    let charIdx = 0;
-
-    function tick() {
-      if (!activeTypewriters.has(el)) return;
-      const seg = segments[segIdx];
-      charIdx = Math.min(seg.text.length, charIdx + chunkSize);
-      seg.node.nodeValue = seg.text.slice(0, charIdx);
-
-      if (cursor.parentNode !== seg.node.parentNode || cursor.previousSibling !== seg.node) {
-        seg.node.parentNode.insertBefore(cursor, seg.node.nextSibling);
-      }
-
-      if (charIdx >= seg.text.length) {
-        segIdx += 1;
-        charIdx = 0;
-        if (segIdx >= segments.length) {
-          el.style.minHeight = "";
-          if (keepCursorMs <= 0) {
-            cursor.remove();
-            activeTypewriters.delete(el);
-          } else {
-            job.fadeTimerId = setTimeout(() => {
-              cursor.classList.add("is-fading");
-              job.fadeTimerId = setTimeout(() => {
-                if (cursor.parentNode) cursor.remove();
-                activeTypewriters.delete(el);
-              }, 360);
-            }, keepCursorMs);
-          }
-          if (onDone) onDone();
-          return;
-        }
-      }
-
-      job.timerId = setTimeout(tick, charDelay);
-    }
-
-    job.timerId = setTimeout(tick, charDelay);
-  }
-
-  function runHeroTypewriter() {
-    if (reducedMotion) return;
-    const accentName = document.querySelector(".hero-title .accent-text");
-    const steps = [];
-
-    if (subHeadline) {
-      steps.push({ el: subHeadline, charDelay: 16, chunkSize: 2, keepCursorMs: 0 });
-    }
-    if (accentName) {
-      steps.push({ el: accentName, charDelay: 38, chunkSize: 1, keepCursorMs: 0 });
-    }
-    if (heroDesc) {
-      steps.push({ el: heroDesc, charDelay: 14, chunkSize: 2, keepCursorMs: 750 });
-    }
-
-    steps.forEach((step, idx) => {
-      if (idx > 0) step.el.style.visibility = "hidden";
-    });
-
-    function runStep(index) {
-      if (index >= steps.length) return;
-      const step = steps[index];
-      typeElement(step.el, {
-        charDelay: step.charDelay,
-        chunkSize: step.chunkSize,
-        keepCursorMs: step.keepCursorMs,
-        onDone: () => runStep(index + 1),
-      });
-    }
-
-    runStep(0);
-  }
-
-  function runCaseHeaderTypewriter() {
-    if (reducedMotion || (!detailBadge && !detailTitle)) return;
-    const steps = [];
-
-    if (detailBadge) {
-      steps.push({ el: detailBadge, charDelay: 14, chunkSize: 2, keepCursorMs: 0 });
-    }
-    if (detailTitle) {
-      steps.push({ el: detailTitle, charDelay: 22, chunkSize: 1, keepCursorMs: 700 });
-    }
-
-    steps.forEach((step, idx) => {
-      if (idx > 0) step.el.style.visibility = "hidden";
-    });
-
-    function runStep(index) {
-      if (index >= steps.length) return;
-      const step = steps[index];
-      typeElement(step.el, {
-        charDelay: step.charDelay,
-        chunkSize: step.chunkSize,
-        keepCursorMs: step.keepCursorMs,
-        onDone: () => runStep(index + 1),
-      });
-    }
-
-    runStep(0);
-  }
-
-  function runPageHeaderTypewriter() {
-    runHeroTypewriter();
-    runCaseHeaderTypewriter();
-  }
-
-  function observeViewportAnimations() {
-    if (reducedMotion || typeof IntersectionObserver !== "function") return;
-
-    if (sectionTitles.length) {
-      const titleObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const titleEl = entry.target;
-            if (titleEl.dataset.twDone === "1") return;
-            titleEl.dataset.twDone = "1";
-            titleObserver.unobserve(titleEl);
-            typeElement(titleEl, { charDelay: 32, chunkSize: 1, keepCursorMs: 650 });
-          });
-        },
-        { threshold: 0.35, rootMargin: "0px 0px -30px 0px" }
-      );
-      sectionTitles.forEach((titleEl) => titleObserver.observe(titleEl));
-    }
-
-    if (detailHeadings.length) {
-      const detailHeadingObserver = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            const h2El = entry.target;
-            if (h2El.dataset.twDone === "1") return;
-            h2El.dataset.twDone = "1";
-            detailHeadingObserver.unobserve(h2El);
-            typeElement(h2El, { charDelay: 22, chunkSize: 1, keepCursorMs: 550 });
-          });
-        },
-        { threshold: 0.25, rootMargin: "0px 0px -24px 0px" }
-      );
-      detailHeadings.forEach((h2El) => detailHeadingObserver.observe(h2El));
-    }
-  }
-
-  function startEntryAnimations() {
-    const ready = window.__i18nReadyPromise || Promise.resolve();
-    ready.finally(() => {
-      runPageHeaderTypewriter();
-      observeViewportAnimations();
-    });
-  }
-
-  window.__cancelTextAnimations = cancelAllAnimations;
-  window.__replayHeroTypewriter = runPageHeaderTypewriter;
-
-  if (window.__preloaderDone) {
-    startEntryAnimations();
-  } else {
-    window.addEventListener("portfolio:preloader-done", startEntryAnimations, { once: true });
-  }
-})();
-
-// --- 13. MOUSE SPOTLIGHT GLOW & SCROLL REVEAL STAGGER ---
+// --- 13. SUBTLE SCROLL REVEAL STAGGER ---
 (function initAmbientMotion() {
-  const hoverFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isCaseStudy = Boolean(document.querySelector(".detail-header"));
 
@@ -1534,25 +1256,7 @@ let updateScrollProgress = function () {};
     document.body.classList.add("is-case-study");
   }
 
-  // Mouse-tracking radial amber spotlight on cards
-  if (hoverFine && !reducedMotion) {
-    const spotlightTargets = document.querySelectorAll(
-      ".card, .contact-card, .avatar-frame, .pipeline-pulse-card, .scope-box, .detail-figure, .evidence-card, .case-nav-link"
-    );
-    spotlightTargets.forEach((card) => {
-      card.addEventListener(
-        "pointermove",
-        (e) => {
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
-          card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
-        },
-        { passive: true }
-      );
-    });
-  }
-
-  // Staggered scroll reveal for homepage & case study blocks
+  // Subtle staggered scroll reveal for homepage & case study blocks
   const hasHomeSections = document.querySelectorAll("section[id]").length > 0;
   if ((!hasHomeSections && !isCaseStudy) || reducedMotion || typeof IntersectionObserver !== "function") {
     return;
@@ -1563,26 +1267,26 @@ let updateScrollProgress = function () {};
   const revealGroups = hasHomeSections
     ? [
         { selector: "#about .card-body", step: 0 },
-        { selector: "#experience .timeline-item", step: 90 },
+        { selector: "#experience .timeline-item", step: 50 },
         { selector: "#architecture .pipeline-pulse-card", step: 0 },
-        { selector: "#architecture .skill-card", step: 75 },
-        { selector: "#projects .project-card:not(.is-hidden)", step: 75 },
-        { selector: "#certifications .cert-card", step: 85 },
-        { selector: "#roadmap .flip-card", step: 80 },
-        { selector: "#contact .contact-card", step: 65 },
+        { selector: "#architecture .skill-card", step: 45 },
+        { selector: "#projects .project-card:not(.is-hidden)", step: 45 },
+        { selector: "#certifications .cert-card", step: 45 },
+        { selector: "#roadmap .flip-card", step: 45 },
+        { selector: "#contact .contact-card", step: 45 },
       ]
     : [
-        { selector: ".detail-header .detail-meta span", step: 55 },
+        { selector: ".detail-header .detail-meta span", step: 40 },
         { selector: ".detail-card .detail-block", step: 0 },
-        { selector: ".scope-box .scope-item", step: 65 },
-        { selector: ".evidence-grid .evidence-card", step: 80 },
-        { selector: ".case-nav .case-nav-link", step: 80 },
+        { selector: ".scope-box .scope-item", step: 45 },
+        { selector: ".evidence-grid .evidence-card", step: 50 },
+        { selector: ".case-nav .case-nav-link", step: 50 },
       ];
 
   const targets = [];
   revealGroups.forEach((group) => {
     document.querySelectorAll(group.selector).forEach((el, idx) => {
-      const delay = Math.min(idx * group.step, 260);
+      const delay = Math.min(idx * group.step, 180);
       el.classList.add("reveal-item");
       el.style.setProperty("--reveal-delay", `${delay}ms`);
       el.dataset.revealDelay = String(delay);
@@ -1592,31 +1296,23 @@ let updateScrollProgress = function () {};
 
   if (!targets.length) return;
 
-  function beginObserving() {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          revealObserver.unobserve(el);
-          el.classList.add("is-revealed");
-          const delay = Number(el.dataset.revealDelay || "0");
-          setTimeout(() => {
-            el.classList.add("reveal-done");
-          }, delay + 540);
-        });
-      },
-      { threshold: isCaseStudy ? 0.01 : 0.1, rootMargin: "0px 0px -24px 0px" }
-    );
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        revealObserver.unobserve(el);
+        el.classList.add("is-revealed");
+        const delay = Number(el.dataset.revealDelay || "0");
+        setTimeout(() => {
+          el.classList.add("reveal-done");
+        }, delay + 400);
+      });
+    },
+    { threshold: isCaseStudy ? 0.01 : 0.08, rootMargin: "0px 0px -16px 0px" }
+  );
 
-    targets.forEach((el) => revealObserver.observe(el));
-  }
-
-  if (window.__preloaderDone) {
-    beginObserving();
-  } else {
-    window.addEventListener("portfolio:preloader-done", beginObserving, { once: true });
-  }
+  targets.forEach((el) => revealObserver.observe(el));
 })();
 
 // --- 14. INTERACTIVE ELT PIPELINE NODES (HOMEPAGE) ---
@@ -1627,27 +1323,27 @@ let updateScrollProgress = function () {};
 
   const SPECS = {
     s3: {
-      stage: "INGEST",
+      stage: "01 Ingest",
       en: "Amazon S3: Versioned <code>raw/</code> landing zone fires <code>s3:ObjectCreated:*</code> events with zero polling.",
       vi: "Amazon S3: Vùng lưu trữ <code>raw/</code> có Versioning tự phát sự kiện <code>s3:ObjectCreated:*</code> không cần cron quét.",
     },
     sqs: {
-      stage: "QUEUE",
+      stage: "02 Queue",
       en: "SQS + DLQ: <code>20s</code> Long Polling, <code>VisibilityTimeout=900s</code>, <code>maxReceiveCount=3</code> + CloudWatch/SNS alarm.",
       vi: "SQS + DLQ: Long Polling <code>20s</code>, <code>VisibilityTimeout=900s</code>, <code>maxReceiveCount=3</code> kèm cảnh báo CloudWatch/SNS.",
     },
     airflow: {
-      stage: "TRIGGER",
+      stage: "03 Trigger",
       en: "Airflow 3 (AssetWatcher): Event-driven DAG trigger yields <strong>0 empty runs</strong> and <strong>$0</strong> idle compute.",
       vi: "Airflow 3 (AssetWatcher): Kích hoạt DAG theo sự kiện đạt <strong>0 lần chạy rỗng</strong> và <strong>$0</strong> chi phí chờ.",
     },
     redshift: {
-      stage: "LOAD",
+      stage: "04 Load",
       en: "Redshift Serverless: Two-phase <code>TEMP TABLE</code> swap + CSV header guard + <code>ops.pipeline_ingestion_audit</code> Safe ACK.",
       vi: "Redshift Serverless: Swap <code>TEMP TABLE</code> hai pha + kiểm tra header CSV + Safe ACK ghi nhận tại <code>ops.pipeline_ingestion_audit</code>.",
     },
     dbt: {
-      stage: "MODEL",
+      stage: "05 Model",
       en: "dbt Core + MetricFlow: Builds a 2-Fact/3-Dim Star Schema, <strong>36 governed metrics</strong> &amp; runs <strong>161 tests</strong>.",
       vi: "dbt Core + MetricFlow: Dựng Star Schema 2-Fact/3-Dim, <strong>36 chỉ số chuẩn hóa</strong> &amp; chạy <strong>161 kiểm thử tự động</strong>.",
     },
@@ -2503,8 +2199,8 @@ let updateScrollProgress = function () {};
       if (typeof showToast === "function") {
         showToast(
           isVi()
-            ? "Đã mở CV PDF & sao chép aominhtam@gmail.com!"
-            : "Opened CV PDF & copied aominhtam@gmail.com!"
+            ? "Đã mở CV PDF và sao chép aominhtam@gmail.com"
+            : "Opened CV PDF and copied aominhtam@gmail.com"
         );
       }
       return {
@@ -2977,14 +2673,14 @@ let updateScrollProgress = function () {};
 (function initCertifications() {
   const CERTIFICATIONS_DATA = [
     {
-      title: "Google Advanced Data Analytics Professional Certificate(v.2)",
+      title: "Google Advanced Data Analytics Professional Certificate (v.2)",
       issuer: "Google",
       date: "Dec 2026",
       url: "https://www.credly.com/badges/a9af9c8d-f25a-4c7a-8ad6-629b83f2ea93/public_url",
       logoType: "google"
     },
     {
-      title: "Google Data Analytics Professional Certificate(v.3)",
+      title: "Google Data Analytics Professional Certificate (v.3)",
       issuer: "Google",
       date: "Dec 2026",
       url: "https://www.credly.com/badges/68e1f325-f29c-4998-be7f-bd7fdf9a663a/public_url",
@@ -3005,7 +2701,7 @@ let updateScrollProgress = function () {};
       logoType: "google"
     },
     {
-      title: "Google Business Intelligence Professional Certificate(v.2)",
+      title: "Google Business Intelligence Professional Certificate (v.2)",
       issuer: "Google",
       date: "Dec 2026",
       url: "https://www.credly.com/go/zwGdQCRW",
@@ -3151,9 +2847,14 @@ let updateScrollProgress = function () {};
   const badge = document.getElementById("cert-verified-badge");
   if (!filterBar || !grid) return;
 
-  if (badge) {
-    badge.textContent = `${CERTIFICATIONS_DATA.length} VERIFIED`;
+  function syncCertBadge() {
+    if (!badge) return;
+    badge.textContent =
+      currentLang === "vi"
+        ? `${CERTIFICATIONS_DATA.length} chứng chỉ`
+        : `${CERTIFICATIONS_DATA.length} verified`;
   }
+  syncCertBadge();
 
   const ITEMS_PER_PAGE = 6;
   let activeIssuer = "All";
@@ -3183,8 +2884,9 @@ let updateScrollProgress = function () {};
     filterBar.innerHTML = issuers
       .map((issuer) => {
         const isActive = issuer === activeIssuer;
+        const label = issuer === "All" && currentLang === "vi" ? "Tất cả" : issuer;
         return `<button type="button" class="cert-filter-pill${isActive ? " active" : ""}" data-issuer="${issuer}" role="tab" aria-selected="${isActive}">
-          <span>${issuer}</span>
+          <span>${label}</span>
           <span class="cert-filter-count">${counts[issuer]}</span>
         </button>`;
       })
@@ -3205,10 +2907,13 @@ let updateScrollProgress = function () {};
       return `<button type="button" class="cert-page-btn${isActive ? " active" : ""}" data-page="${page}" aria-current="${isActive ? "page" : "false"}">${page}</button>`;
     }).join("");
 
+    const prevLabel = currentLang === "vi" ? "&#8592; Trước" : "&#8592; Prev";
+    const nextLabel = currentLang === "vi" ? "Tiếp &#8594;" : "Next &#8594;";
+
     pagination.innerHTML = `
-      <button type="button" class="cert-page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>&#8592; Prev</button>
+      <button type="button" class="cert-page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>${prevLabel}</button>
       ${pagesHtml}
-      <button type="button" class="cert-page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>Next &#8594;</button>
+      <button type="button" class="cert-page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>${nextLabel}</button>
     `;
   }
 
@@ -3223,6 +2928,7 @@ let updateScrollProgress = function () {};
 
     const start = (currentPage - 1) * ITEMS_PER_PAGE;
     const list = filtered.slice(start, start + ITEMS_PER_PAGE);
+    const verifyLabel = currentLang === "vi" ? "Xác thực &#8599;" : "Verify &#8599;";
 
     grid.innerHTML = list
       .map(
@@ -3236,8 +2942,8 @@ let updateScrollProgress = function () {};
           </div>
         </div>
         <div class="cert-card-footer">
-          <span class="cert-date">&#128197; ${cert.date}</span>
-          <a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="cert-verify-link">Verify &#8599;</a>
+          <span class="cert-date">${cert.date}</span>
+          <a href="${cert.url}" target="_blank" rel="noopener noreferrer" class="cert-verify-link">${verifyLabel}</a>
         </div>
       </article>`
       )
@@ -3245,6 +2951,12 @@ let updateScrollProgress = function () {};
 
     renderPagination(filtered.length);
   }
+
+  window.__refreshCertBadge = function () {
+    syncCertBadge();
+    renderFilters();
+    renderCards();
+  };
 
   filterBar.addEventListener("click", (e) => {
     const btn = e.target.closest(".cert-filter-pill");

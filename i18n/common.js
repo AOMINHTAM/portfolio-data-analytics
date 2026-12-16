@@ -16,14 +16,14 @@ window.__I18N_VI__.titles = {
 
 window.__I18N_VI__.common = {
   // Navbar (Home + Case Study pages)
-  "ABOUT ME": "GIỚI THIỆU",
-  "BACKGROUND": "HỌC VẤN",
-  "TECH STACK": "KỸ NĂNG",
-  "PROJECTS": "DỰ ÁN",
-  "CREDENTIALS": "CHỨNG CHỈ",
-  "ROADMAP": "LỘ TRÌNH",
-  "CONTACT": "LIÊN HỆ",
-  "BACK TO PROJECTS": "DANH SÁCH DỰ ÁN",
+  "About": "Giới thiệu",
+  "Background": "Học vấn",
+  "Tech stack": "Kỹ năng",
+  "Projects": "Dự án",
+  "Credentials": "Chứng chỉ",
+  "Roadmap": "Lộ trình",
+  "Contact": "Liên hệ",
+  "Back to projects": "Danh sách dự án",
 
   // Subpage shared navigation & footer
   "&larr; Back to Home": "&larr; Về Trang chủ",
@@ -48,10 +48,10 @@ window.__I18N_VI__.common = {
   "Pareto 80/20 Revenue Analysis": "Phân tích Doanh thu Pareto 80/20",
 
   // 404 Page
-  "HOME": "TRANG CHỦ",
-  "HTTP 404 &bull; PARTITION NOT FOUND": "HTTP 404 &bull; KHÔNG TÌM THẤY PARTITION",
+  "Home": "Trang chủ",
+  "HTTP 404 &middot; Partition not found": "HTTP 404 &middot; Không tìm thấy partition",
   "Query returned 0 rows.": "Truy vấn trả về 0 dòng dữ liệu.",
   "The requested route or S3 prefix does not exist in this portfolio catalog. Return to the main dashboard or jump directly to the flagship Data Engineering &amp; Analytics case studies.":
     "Đường dẫn hoặc S3 prefix bạn truy cập không tồn tại trong danh mục portfolio. Bạn có thể quay về trang chủ hoặc xem trực tiếp các case study Data Engineering &amp; Analytics.",
-  "Explore Projects &rarr;": "Xem Các Dự Án &rarr;",
+  "Explore projects &rarr;": "Xem các dự án &rarr;",
 };
