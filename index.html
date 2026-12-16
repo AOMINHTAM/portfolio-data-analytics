@@ -336,11 +336,33 @@
       </div>
 
       <div class="card profile-sql-card" id="aboutPanelSql" role="tabpanel" hidden>
+        <div class="profile-sql-console-head">
+          <div class="profile-sql-db-badge">
+            <span class="profile-sql-dot" id="aboutSqlDot" aria-hidden="true"></span>
+            <span class="profile-sql-db-name">tam_portfolio_dw</span>
+            <span class="profile-sql-status" id="aboutSqlStatus"></span>
+          </div>
+          <button type="button" class="profile-sql-schema-btn" id="aboutSqlSchemaBtn" aria-expanded="false" aria-controls="aboutSqlSchema">
+            <span id="aboutSqlSchemaLabel">schema</span>
+            <span class="profile-sql-caret" aria-hidden="true">&#9662;</span>
+          </button>
+        </div>
+        <div class="profile-sql-schema-drawer" id="aboutSqlSchema" hidden></div>
         <div class="profile-sql-bar">
           <div class="profile-sql-presets" id="aboutSqlPresets" role="group" aria-label="Profile SQL presets"></div>
+        </div>
+        <div class="profile-sql-editor-wrap">
+          <textarea id="aboutSqlEditor" class="profile-sql-editor" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL query editor"></textarea>
+        </div>
+        <div class="profile-sql-actions">
+          <div class="profile-sql-btn-group">
+            <button type="button" class="profile-sql-run-btn" id="aboutSqlRunBtn">&#9654; Run</button>
+            <button type="button" class="profile-sql-reset-btn" id="aboutSqlResetBtn">Reset</button>
+            <span class="profile-sql-shortcut" id="aboutSqlShortcut">Ctrl+Enter</span>
+          </div>
           <span class="profile-sql-meta" id="aboutSqlMeta"></span>
         </div>
-        <pre class="profile-sql-code"><code id="aboutSqlQuery"></code></pre>
+        <div class="profile-sql-error" id="aboutSqlError" role="alert" hidden></div>
         <div class="table-scroll">
           <table class="data-table profile-sql-table" id="aboutSqlTable"></table>
         </div>

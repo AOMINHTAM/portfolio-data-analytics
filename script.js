@@ -1055,8 +1055,8 @@ let updateScrollProgress = function () {};
     ".case-nav-title",
     ".not-found-badge",
     ".not-found-desc",
-    "table th",
-    "table td",
+    "table:not(.profile-sql-table) th",
+    "table:not(.profile-sql-table) td",
     ".sim-eyebrow",
     ".sim-controls button",
     ".sim-node span",
@@ -3007,21 +3007,47 @@ let updateScrollProgress = function () {};
   const summaryPanel = document.getElementById("aboutPanelSummary");
   const sqlPanel = document.getElementById("aboutPanelSql");
   const presetsWrap = document.getElementById("aboutSqlPresets");
-  const queryEl = document.getElementById("aboutSqlQuery");
+  const editorEl = document.getElementById("aboutSqlEditor");
+  const runBtn = document.getElementById("aboutSqlRunBtn");
+  const resetBtn = document.getElementById("aboutSqlResetBtn");
+  const dotEl = document.getElementById("aboutSqlDot");
+  const statusEl = document.getElementById("aboutSqlStatus");
+  const schemaBtn = document.getElementById("aboutSqlSchemaBtn");
+  const schemaLabelEl = document.getElementById("aboutSqlSchemaLabel");
+  const schemaDrawerEl = document.getElementById("aboutSqlSchema");
+  const shortcutEl = document.getElementById("aboutSqlShortcut");
   const metaEl = document.getElementById("aboutSqlMeta");
+  const errorEl = document.getElementById("aboutSqlError");
   const tableEl = document.getElementById("aboutSqlTable");
-  if (!modeBtns.length || !summaryPanel || !sqlPanel || !presetsWrap || !queryEl || !metaEl || !tableEl) {
+  if (
+    !modeBtns.length ||
+    !summaryPanel ||
+    !sqlPanel ||
+    !presetsWrap ||
+    !editorEl ||
+    !runBtn ||
+    !metaEl ||
+    !tableEl
+  ) {
     return;
   }
 
-  const PRESETS = {
-    candidate: {
-      labelEn: "Candidate",
-      labelVi: "Hồ sơ",
-      sql: "SELECT name, target_roles, education, location, languages\nFROM mart_candidate_profile;",
-      colsEn: ["Candidate", "Target roles", "Education", "Location", "Languages"],
-      colsVi: ["Ứng viên", "Vị trí mục tiêu", "Học vấn", "Địa điểm", "Ngôn ngữ"],
-      rowsEn: [
+  const SQL_JS_CDN_BASE = "https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/";
+  const MAX_RENDER_ROWS = 100;
+
+  const DW_TABLES = [
+    {
+      name: "mart_candidate_profile",
+      columns: ["name", "target_roles", "education", "location", "languages"],
+      ddl: `CREATE TABLE mart_candidate_profile (
+        name TEXT NOT NULL,
+        target_roles TEXT NOT NULL,
+        education TEXT NOT NULL,
+        location TEXT NOT NULL,
+        languages TEXT NOT NULL
+      );`,
+      insertSql: "INSERT INTO mart_candidate_profile (name, target_roles, education, location, languages) VALUES (?, ?, ?, ?, ?);",
+      rows: [
         [
           "Ao Minh Tâm",
           "DA / DE / Analytics Engineer Intern",
@@ -3030,13 +3056,142 @@ let updateScrollProgress = function () {};
           "Vietnamese (Native), English (Intermediate)",
         ],
       ],
-      rowsVi: [
+    },
+    {
+      name: "dim_experience",
+      columns: ["entry_order", "period", "start_year", "entry_type", "role", "organization", "track", "highlights"],
+      ddl: `CREATE TABLE dim_experience (
+        entry_order INTEGER PRIMARY KEY,
+        period TEXT NOT NULL,
+        start_year INTEGER NOT NULL,
+        entry_type TEXT NOT NULL,
+        role TEXT NOT NULL,
+        organization TEXT NOT NULL,
+        track TEXT NOT NULL,
+        highlights TEXT NOT NULL
+      );`,
+      insertSql: "INSERT INTO dim_experience (entry_order, period, start_year, entry_type, role, organization, track, highlights) VALUES (?, ?, ?, ?, ?, ?, ?, ?);",
+      rows: [
         [
-          "Ao Minh Tâm",
-          "Thực tập DA / DE / Analytics Engineer",
-          "HCMUNRE (CNTT Năm 3, 2024–2028)",
-          "TP. Hồ Chí Minh, VN",
-          "Tiếng Việt (Bản ngữ), Tiếng Anh (Trung cấp)",
+          1,
+          "2024 – Expected 2028",
+          2024,
+          "Education",
+          "B.Sc. Information Technology (Year 3)",
+          "HCMUNRE",
+          "DBMS · SQL · Modeling · Cloud ELT",
+          "Coursework & labs in Relational DBMS, Kimball modeling, Python analytics, and cloud data workflows.",
+        ],
+        [
+          2,
+          "2026",
+          2026,
+          "Cloud Program",
+          "AWS First Cloud Journey (FCJ) Trainee",
+          "AWS Community Program",
+          "S3 · SQS · CloudFormation · Redshift",
+          "Applied FCJ cloud patterns to build an event-driven, idempotent ELT pipeline processing 99,441 Olist orders at $0 idle compute.",
+        ],
+      ],
+    },
+    {
+      name: "stg_technical_skills",
+      columns: ["domain_order", "domain", "hands_on", "working_knowledge"],
+      ddl: `CREATE TABLE stg_technical_skills (
+        domain_order INTEGER PRIMARY KEY,
+        domain TEXT NOT NULL,
+        hands_on TEXT NOT NULL,
+        working_knowledge TEXT NOT NULL
+      );`,
+      insertSql: "INSERT INTO stg_technical_skills (domain_order, domain, hands_on, working_knowledge) VALUES (?, ?, ?, ?);",
+      rows: [
+        [1, "Analytics & BI", "Python (Pandas, NumPy), SQL, Plotly, Seaborn", "Power BI (DAX), Excel, mlxtend (Apriori)"],
+        [2, "Cloud & Warehouse", "AWS S3, SQS + DLQ, Redshift Serverless", "CloudFormation (IaC), CloudWatch/SNS, Snowflake, DuckDB"],
+        [3, "Orchestration & CI", "Apache Airflow 3, dbt Core & MetricFlow, Star Schema", "Docker, GitHub Actions CI, Unittest / Pytest"],
+      ],
+    },
+    {
+      name: "dim_projects",
+      columns: ["id", "title", "category", "tier", "featured", "timeline", "primary_metric", "stack"],
+      ddl: `CREATE TABLE dim_projects (
+        id TEXT PRIMARY KEY,
+        title TEXT NOT NULL,
+        category TEXT NOT NULL,
+        tier TEXT NOT NULL,
+        featured INTEGER NOT NULL,
+        timeline TEXT NOT NULL,
+        primary_metric TEXT NOT NULL,
+        stack TEXT NOT NULL
+      );`,
+      insertSql: "INSERT INTO dim_projects (id, title, category, tier, featured, timeline, primary_metric, stack) VALUES (?, ?, ?, ?, ?, ?, ?, ?);",
+      rows: [
+        ["aws-data-pipeline", "AWS E-Commerce Modern Data Pipeline", "DE", "flagship", 1, "Oct – Nov 2026", "99,441 orders · 36 MetricFlow KPIs · 161 dbt tests · $0 idle compute", "AWS CloudFormation, S3 / SQS + DLQ, Redshift & DuckDB, Airflow 3 & dbt MetricFlow"],
+        ["data-pipeline", "Automated Cloud ELT (Snowflake & dbt)", "DE", "flagship", 1, "Jun 2026", "Star Schema marts (fct_orders) · automated key-integrity checks", "Snowflake, dbt Core, Airflow (Cosmos), Docker & SQL"],
+        ["rfm-segmentation", "Customer 360 & Dynamic RFM Segmentation", "DA", "case_study", 1, "Sep 2026", ">53% revenue ($3.45M+) from <29% VIPs across 17,415 buyers", "Python, Pandas & NumPy, Seaborn, squarify"],
+        ["product-funnel", "Product & Conversion Funnel Diagnostics", "DA", "case_study", 1, "Sep 2026", "66% checkout drop-off across 261,231 sessions · Love Bear 55.6% cart rate", "Python, Plotly (Funnel), Pandas & NumPy, Seaborn"],
+        ["cohort-retention", "Cohort & Customer Retention Dynamics", "DA", "case_study", 0, "Sep 2026", "1%–3% M1 B2C churn vs. 5%–6% M5/M8 B2B restock cycles", "Python, Pandas & NumPy, Seaborn, Matplotlib"],
+        ["user-journey-sankey", "User Journey & Traffic Flow Sankey", "DA", "case_study", 0, "Sep 2026", "1.18M+ pageviews mapped across 261,231 engaged journeys", "Python, Plotly (Sankey), Pandas, NumPy"],
+        ["market-basket", "Market Basket & Bundling Strategy", "DA", "case_study", 0, "Aug – Sep 2026", "4.25x lift bundles (45% confidence) across 25,728 orders", "Python, mlxtend (Apriori), Pandas, Seaborn"],
+        ["abc-inventory", "Customer Profitability (Pareto ABC)", "DA", "case_study", 0, "Sep 2026", "1,754 Group A accounts driving 80% of profit across 17,415 buyers", "Python, Pandas & NumPy, Seaborn, Matplotlib"],
+        ["pareto-revenue", "E-Commerce Revenue Pareto (80/20)", "DA", "case_study", 0, "Sep 2026", "80.4% net revenue from 2 core SKUs across 32,313 orders", "Python, Pandas & NumPy, Matplotlib, Seaborn"],
+        ["olist-dbt-ae-lab", "Olist dbt Analytics Engineering Lab", "DE", "practice_lab", 0, "Dec 2026", "14 dbt models · 115 data tests · 3 unit tests · 2 enforced contracts · SCD2", "dbt Core 1.12, DuckDB, Model Contracts, SQLFluff"],
+      ],
+    },
+    {
+      name: "fct_portfolio_highlights",
+      columns: ["scope", "metric_focus", "verified_output"],
+      ddl: `CREATE TABLE fct_portfolio_highlights (
+        scope TEXT NOT NULL,
+        metric_focus TEXT NOT NULL,
+        verified_output TEXT NOT NULL
+      );`,
+      insertSql: "INSERT INTO fct_portfolio_highlights (scope, metric_focus, verified_output) VALUES (?, ?, ?);",
+      rows: [
+        ["AWS Event-Driven ELT (v5.4.0)", "Pipeline & Governance", "99,441 orders · 36 MetricFlow KPIs · 161 dbt tests · $0 idle compute"],
+        ["Olist dbt AE Practice Lab", "Pure AE Craft (dbt 1.12)", "14 models · 115 data tests · 3 unit tests · 2 enforced contracts · SCD2"],
+        ["Customer 360 & RFM", "VIP Concentration", "17,415 buyers · <29% VIPs drive >53% revenue ($3.45M+)"],
+        ["Product Funnel Diagnostics", "Checkout Bottleneck", "261,231 sessions · 66% checkout drop-off · Love Bear 55.6% cart rate"],
+        ["Credentials & Training", "Verified Badges", "23 certificates (Google, dbt Labs, ASEAN Foundation)"],
+      ],
+    },
+  ];
+
+  const PRESETS = {
+    candidate: {
+      labelEn: "Candidate",
+      labelVi: "Hồ sơ",
+      sql: "SELECT name, target_roles, education, location, languages\nFROM mart_candidate_profile;",
+      cols: ["name", "target_roles", "education", "location", "languages"],
+      rows: DW_TABLES[0].rows,
+    },
+    experience: {
+      labelEn: "Experience",
+      labelVi: "Kinh nghiệm",
+      sql: "SELECT period, entry_type, role, organization, track\nFROM dim_experience\nORDER BY start_year DESC, entry_order;",
+      cols: ["period", "entry_type", "role", "organization", "track"],
+      rows: DW_TABLES[1].rows
+        .slice()
+        .sort((a, b) => b[2] - a[2] || a[0] - b[0])
+        .map((r) => [r[1], r[3], r[4], r[5], r[6]]),
+    },
+    projects: {
+      labelEn: "Projects by category",
+      labelVi: "Dự án theo nhóm",
+      sql: "SELECT category, tier, COUNT(*) AS project_count,\n       GROUP_CONCAT(title, ' · ') AS projects\nFROM dim_projects\nGROUP BY category, tier\nORDER BY category DESC, project_count DESC;",
+      cols: ["category", "tier", "project_count", "projects"],
+      rows: [
+        [
+          "DE",
+          "flagship",
+          2,
+          "AWS E-Commerce Modern Data Pipeline · Automated Cloud ELT (Snowflake & dbt)",
+        ],
+        ["DE", "practice_lab", 1, "Olist dbt Analytics Engineering Lab"],
+        [
+          "DA",
+          "case_study",
+          7,
+          "Customer 360 & Dynamic RFM Segmentation · Product & Conversion Funnel Diagnostics · Cohort & Customer Retention Dynamics · User Journey & Traffic Flow Sankey · Market Basket & Bundling Strategy · Customer Profitability (Pareto ABC) · E-Commerce Revenue Pareto (80/20)",
         ],
       ],
     },
@@ -3044,47 +3199,308 @@ let updateScrollProgress = function () {};
       labelEn: "Core stack",
       labelVi: "Công nghệ lõi",
       sql: "SELECT domain, hands_on, working_knowledge\nFROM stg_technical_skills\nORDER BY domain_order;",
-      colsEn: ["Domain", "Hands-on", "Working knowledge"],
-      colsVi: ["Nhóm kỹ năng", "Thực chiến", "Đã thực hành"],
-      rowsEn: [
-        ["Analytics & BI", "Python (Pandas, NumPy), SQL, Plotly, Seaborn", "Power BI (DAX), Excel, mlxtend (Apriori)"],
-        ["Cloud & Warehouse", "AWS S3, SQS + DLQ, Redshift Serverless", "CloudFormation (IaC), CloudWatch/SNS, Snowflake, DuckDB"],
-        ["Orchestration & CI", "Apache Airflow 3, dbt Core & MetricFlow, Star Schema", "Docker, GitHub Actions CI, Unittest / Pytest"],
-      ],
-      rowsVi: [
-        ["Phân tích & BI", "Python (Pandas, NumPy), SQL, Plotly, Seaborn", "Power BI (DAX), Excel, mlxtend (Apriori)"],
-        ["Cloud & Warehouse", "AWS S3, SQS + DLQ, Redshift Serverless", "CloudFormation (IaC), CloudWatch/SNS, Snowflake, DuckDB"],
-        ["Điều phối & CI", "Apache Airflow 3, dbt Core & MetricFlow, Star Schema", "Docker, GitHub Actions CI, Unittest / Pytest"],
-      ],
+      cols: ["domain", "hands_on", "working_knowledge"],
+      rows: DW_TABLES[2].rows.map((r) => [r[1], r[2], r[3]]),
     },
-    impact: {
+    highlights: {
       labelEn: "Verified highlights",
       labelVi: "Số liệu xác thực",
       sql: "SELECT scope, metric_focus, verified_output\nFROM fct_portfolio_highlights;",
-      colsEn: ["Scope", "Focus", "Verified output"],
-      colsVi: ["Phạm vi", "Trọng tâm", "Kết quả xác thực"],
-      rowsEn: [
-        ["AWS Event-Driven ELT (v5.4.0)", "Pipeline & Governance", "99,441 orders · 36 MetricFlow KPIs · 161 dbt tests · $0 idle compute"],
-        ["Olist dbt AE Practice Lab", "Pure AE Craft (dbt 1.12)", "14 models · 115 data tests · 3 unit tests · 2 enforced contracts · SCD2"],
-        ["Customer 360 & RFM", "VIP Concentration", "17,415 buyers · <29% VIPs drive >53% revenue ($3.45M+)"],
-        ["Product Funnel Diagnostics", "Checkout Bottleneck", "261,231 sessions · 66% checkout drop-off · Love Bear 55.6% cart rate"],
-        ["Credentials & Training", "Verified Badges", "23 certificates (Google, dbt Labs, ASEAN Foundation)"],
-      ],
-      rowsVi: [
-        ["AWS Event-Driven ELT (v5.4.0)", "Pipeline & Chuẩn hóa", "99.441 đơn · 36 KPI MetricFlow · 161 dbt tests · $0 chi phí chờ"],
-        ["Olist dbt AE Practice Lab", "Kỹ năng AE thuần (dbt 1.12)", "14 models · 115 data tests · 3 unit tests · 2 contracts · SCD2"],
-        ["Customer 360 & RFM", "Tập trung doanh thu VIP", "17.415 khách · <29% VIP tạo >53% doanh thu ($3.45M+)"],
-        ["Phễu chuyển đổi sản phẩm", "Nghẽn thanh toán", "261.231 phiên · 66% rớt thanh toán · Love Bear 55,6% vào giỏ"],
-        ["Chứng chỉ & Đào tạo", "Chứng chỉ xác thực", "23 chứng chỉ (Google, dbt Labs, ASEAN Foundation)"],
-      ],
+      cols: ["scope", "metric_focus", "verified_output"],
+      rows: DW_TABLES[4].rows,
     },
   };
 
   let activePreset = "candidate";
+  let engineState = "idle"; // "idle" | "loading" | "ready" | "fallback"
+  let dbInstance = null;
+  let dbPromise = null;
+  let lastRender = {
+    cols: PRESETS.candidate.cols,
+    rows: PRESETS.candidate.rows,
+    elapsedMs: null,
+    truncated: false,
+    liveEngine: false,
+  };
 
-  function renderSqlView() {
+  function escapeHtml(val) {
+    return String(val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function setError(message) {
+    if (!errorEl) return;
+    if (!message) {
+      errorEl.textContent = "";
+      errorEl.hidden = true;
+      return;
+    }
+    errorEl.textContent = message;
+    errorEl.hidden = false;
+  }
+
+  function loadExternalScript(src, timeoutMs) {
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector(`script[src="${src}"]`);
+      if (existing && typeof window.initSqlJs === "function") {
+        resolve();
+        return;
+      }
+      if (existing) {
+        existing.remove();
+      }
+      const script = document.createElement("script");
+      script.src = src;
+      script.async = true;
+      let settled = false;
+      const timer = window.setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        script.remove();
+        reject(new Error("Timed out loading SQLite WASM"));
+      }, timeoutMs || 10000);
+
+      script.onload = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        if (typeof window.initSqlJs === "function") {
+          resolve();
+        } else {
+          reject(new Error("initSqlJs global unavailable"));
+        }
+      };
+
+      script.onerror = () => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        script.remove();
+        reject(new Error("Failed to load sql.js script"));
+      };
+
+      document.head.appendChild(script);
+    });
+  }
+
+  function ensureSqlDb() {
+    if (dbInstance) return Promise.resolve(dbInstance);
+    if (dbPromise) return dbPromise;
+
+    engineState = "loading";
+    renderUiChrome();
+
+    dbPromise = (async () => {
+      try {
+        if (typeof window.initSqlJs !== "function") {
+          await loadExternalScript(`${SQL_JS_CDN_BASE}sql-wasm.js`, 10000);
+        }
+        const SQL = await window.initSqlJs({
+          locateFile: (file) => `${SQL_JS_CDN_BASE}${file}`,
+        });
+        const db = new SQL.Database();
+        DW_TABLES.forEach((tbl) => {
+          db.run(tbl.ddl);
+          tbl.rows.forEach((row) => db.run(tbl.insertSql, row));
+        });
+        dbInstance = db;
+        engineState = "ready";
+        renderUiChrome();
+        return db;
+      } catch (err) {
+        dbPromise = null;
+        engineState = "fallback";
+        renderUiChrome();
+        throw err;
+      }
+    })();
+
+    return dbPromise;
+  }
+
+  function stripCommentsAndLiterals(rawSql) {
+    let uncommented = "";
+    let strippedLiterals = "";
+    let i = 0;
+    const len = rawSql.length;
+
+    while (i < len) {
+      const ch = rawSql[i];
+      const next = i + 1 < len ? rawSql[i + 1] : "";
+
+      if (ch === "-" && next === "-") {
+        i += 2;
+        while (i < len && rawSql[i] !== "\n") i += 1;
+        uncommented += " ";
+        strippedLiterals += " ";
+        continue;
+      }
+
+      if (ch === "/" && next === "*") {
+        i += 2;
+        while (i < len && !(rawSql[i] === "*" && rawSql[i + 1] === "/")) i += 1;
+        i += 2;
+        uncommented += " ";
+        strippedLiterals += " ";
+        continue;
+      }
+
+      if (ch === "'" || ch === '"') {
+        const quote = ch;
+        let lit = ch;
+        i += 1;
+        while (i < len) {
+          const qch = rawSql[i];
+          lit += qch;
+          if (qch === quote) {
+            if (i + 1 < len && rawSql[i + 1] === quote) {
+              lit += quote;
+              i += 2;
+              continue;
+            }
+            i += 1;
+            break;
+          }
+          i += 1;
+        }
+        uncommented += lit;
+        strippedLiterals += `${quote}x${quote}`;
+        continue;
+      }
+
+      uncommented += ch;
+      strippedLiterals += ch;
+      i += 1;
+    }
+
+    return { uncommented: uncommented.trim(), strippedLiterals: strippedLiterals.trim() };
+  }
+
+  function validateReadOnlySql(rawSql) {
     const vi = currentLang === "vi";
-    const spec = PRESETS[activePreset] || PRESETS.candidate;
+    const { uncommented, strippedLiterals } = stripCommentsAndLiterals(rawSql || "");
+    if (!uncommented) {
+      return {
+        ok: false,
+        message: vi ? "Vui lòng nhập câu truy vấn SQL (SELECT / WITH)." : "Enter a SQL query starting with SELECT or WITH.",
+      };
+    }
+
+    const normalizedStripped = strippedLiterals.replace(/;+\s*$/, "");
+    if (normalizedStripped.includes(";")) {
+      return {
+        ok: false,
+        message: vi
+          ? "Sandbox chỉ chạy từng câu truy vấn đơn (không hỗ trợ nhiều lệnh ;)."
+          : "Read-only sandbox executes a single statement at a time.",
+      };
+    }
+
+    if (/\b(INSERT|UPDATE|DELETE|DROP|ALTER|CREATE|REPLACE|TRUNCATE|ATTACH|DETACH|PRAGMA|VACUUM|REINDEX)\b/i.test(normalizedStripped)) {
+      return {
+        ok: false,
+        message: vi
+          ? "Sandbox chỉ đọc (read-only): chỉ hỗ trợ truy vấn SELECT / WITH / EXPLAIN."
+          : "Read-only sandbox: write/DDL statements are disabled (SELECT / WITH / EXPLAIN only).",
+      };
+    }
+
+    if (!/^(SELECT|WITH|EXPLAIN)\b/i.test(uncommented)) {
+      return {
+        ok: false,
+        message: vi
+          ? "Chỉ hỗ trợ truy vấn bắt đầu bằng SELECT, WITH hoặc EXPLAIN."
+          : "Only SELECT, WITH, or EXPLAIN queries are supported.",
+      };
+    }
+
+    return { ok: true };
+  }
+
+  function renderTable(cols, rows) {
+    if (!cols.length) {
+      tableEl.innerHTML = "";
+      return;
+    }
+    const vi = currentLang === "vi";
+    const headHtml = `<thead><tr>${cols.map((c) => `<th>${escapeHtml(c)}</th>`).join("")}</tr></thead>`;
+    if (!rows.length) {
+      tableEl.innerHTML = `${headHtml}<tbody><tr><td colspan="${cols.length}">${
+        vi ? "Không có dòng dữ liệu khớp điều kiện." : "0 rows returned."
+      }</td></tr></tbody>`;
+      return;
+    }
+    const bodyHtml = rows
+      .map(
+        (row) =>
+          `<tr>${row
+            .map((cell) =>
+              cell === null || cell === undefined
+                ? `<td><span class="profile-sql-null">NULL</span></td>`
+                : `<td>${escapeHtml(cell)}</td>`
+            )
+            .join("")}</tr>`
+      )
+      .join("");
+    tableEl.innerHTML = `${headHtml}<tbody>${bodyHtml}</tbody>`;
+  }
+
+  function renderMeta() {
+    const vi = currentLang === "vi";
+    const count = lastRender.rows.length;
+    const rowLabel = vi ? `${count} dòng` : `${count} ${count === 1 ? "row" : "rows"}`;
+    const capNote = lastRender.truncated
+      ? vi
+        ? ` (hiển thị ${MAX_RENDER_ROWS} dòng đầu)`
+        : ` (first ${MAX_RENDER_ROWS} shown)`
+      : "";
+
+    if (lastRender.liveEngine && lastRender.elapsedMs !== null) {
+      metaEl.textContent = `✓ ${rowLabel}${capNote} · ${lastRender.elapsedMs.toFixed(1)} ms · SQLite WASM`;
+    } else {
+      metaEl.textContent = vi
+        ? `${rowLabel}${capNote} · dữ liệu preset`
+        : `${rowLabel}${capNote} · preset snapshot`;
+    }
+  }
+
+  function renderSchemaDrawer() {
+    if (!schemaDrawerEl) return;
+    schemaDrawerEl.innerHTML = DW_TABLES.map(
+      (tbl) =>
+        `<button type="button" class="profile-sql-schema-item" data-sql-table="${escapeHtml(tbl.name)}">
+          <span class="profile-sql-schema-table">${escapeHtml(tbl.name)}</span>
+          <span class="profile-sql-schema-cols">${escapeHtml(tbl.columns.join(" · "))}</span>
+        </button>`
+    ).join("");
+  }
+
+  function renderUiChrome() {
+    const vi = currentLang === "vi";
+
+    if (dotEl && statusEl) {
+      dotEl.classList.remove("is-ready", "is-fallback");
+      if (engineState === "ready") {
+        dotEl.classList.add("is-ready");
+        statusEl.textContent = vi ? "· đã kết nối (SQLite WASM)" : "· connected (SQLite WASM)";
+      } else if (engineState === "loading") {
+        statusEl.textContent = vi ? "· đang tải SQLite WASM..." : "· loading SQLite WASM...";
+      } else if (engineState === "fallback") {
+        dotEl.classList.add("is-fallback");
+        statusEl.textContent = vi ? "· chế độ preset (offline)" : "· preset mode (offline)";
+      } else {
+        statusEl.textContent = vi ? "· sẵn sàng" : "· ready";
+      }
+    }
+
+    if (schemaLabelEl) schemaLabelEl.textContent = vi ? "lược đồ bảng" : "schema";
+    if (runBtn && !runBtn.disabled) runBtn.textContent = vi ? "▶ Chạy" : "▶ Run";
+    if (resetBtn) resetBtn.textContent = vi ? "Đặt lại" : "Reset";
+    if (shortcutEl) shortcutEl.textContent = "Ctrl+Enter";
 
     presetsWrap.innerHTML = Object.keys(PRESETS)
       .map((key) => {
@@ -3095,19 +3511,119 @@ let updateScrollProgress = function () {};
       })
       .join("");
 
-    queryEl.textContent = spec.sql;
+    renderMeta();
+  }
 
-    const cols = vi ? spec.colsVi : spec.colsEn;
-    const rows = vi ? spec.rowsVi : spec.rowsEn;
-    metaEl.textContent = vi
-      ? `${rows.length} dòng · dữ liệu portfolio tĩnh`
-      : `${rows.length} ${rows.length === 1 ? "row" : "rows"} · static portfolio snapshot`;
+  function executeLiveSql(sqlText) {
+    const check = validateReadOnlySql(sqlText);
+    if (!check.ok) {
+      setError(check.message);
+      return false;
+    }
 
-    tableEl.innerHTML =
-      `<thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead>` +
-      `<tbody>${rows
-        .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`)
-        .join("")}</tbody>`;
+    setError("");
+    const t0 = performance.now();
+    let stmt = null;
+    try {
+      stmt = dbInstance.prepare(sqlText);
+      const cols = stmt.getColumnNames();
+      const rows = [];
+      let truncated = false;
+      while (stmt.step()) {
+        if (rows.length >= MAX_RENDER_ROWS) {
+          truncated = true;
+          break;
+        }
+        rows.push(stmt.get());
+      }
+      const elapsedMs = Math.max(0.1, performance.now() - t0);
+      lastRender = { cols, rows, elapsedMs, truncated, liveEngine: true };
+      renderTable(cols, rows);
+      renderMeta();
+      return true;
+    } catch (err) {
+      setError(err && err.message ? `SQLite error: ${err.message}` : "Invalid SQL query.");
+      return false;
+    } finally {
+      if (stmt) stmt.free();
+    }
+  }
+
+  function autoResizeEditor() {
+    if (sqlPanel.hidden) return;
+    editorEl.style.height = "auto";
+    editorEl.style.height = `${Math.min(Math.max(editorEl.scrollHeight + 2, 92), 240)}px`;
+  }
+
+  function applyPreset(key, options) {
+    const opts = options || {};
+    const spec = PRESETS[key] || PRESETS.candidate;
+    activePreset = key in PRESETS ? key : "candidate";
+    editorEl.value = spec.sql;
+    autoResizeEditor();
+    setError("");
+    renderUiChrome();
+
+    if (dbInstance) {
+      executeLiveSql(spec.sql);
+    } else {
+      lastRender = {
+        cols: spec.cols,
+        rows: spec.rows,
+        elapsedMs: null,
+        truncated: false,
+        liveEngine: false,
+      };
+      renderTable(spec.cols, spec.rows);
+      renderMeta();
+    }
+
+    if (opts.track !== false) {
+      trackEvent("about_sql_preset", { preset: activePreset });
+    }
+  }
+
+  async function handleRunClick() {
+    const sqlText = editorEl.value;
+    const matchedPreset = Object.keys(PRESETS).find((k) => PRESETS[k].sql.trim() === sqlText.trim());
+    activePreset = matchedPreset || "";
+    renderUiChrome();
+
+    const check = validateReadOnlySql(sqlText);
+    if (!check.ok) {
+      setError(check.message);
+      return;
+    }
+
+    if (dbInstance) {
+      if (executeLiveSql(sqlText)) {
+        trackEvent("about_sql_run", { custom: !matchedPreset });
+      }
+      return;
+    }
+
+    const vi = currentLang === "vi";
+    runBtn.disabled = true;
+    runBtn.textContent = vi ? "Đang tải..." : "Loading...";
+    try {
+      await ensureSqlDb();
+      if (executeLiveSql(sqlText)) {
+        trackEvent("about_sql_run", { custom: !matchedPreset });
+      }
+    } catch (_) {
+      if (matchedPreset) {
+        applyPreset(matchedPreset, { track: false });
+      } else {
+        setError(
+          vi
+            ? "Không thể tải SQLite WASM (offline/chặn CDN). Bạn vẫn có thể dùng các preset phía trên."
+            : "Could not load SQLite WASM offline. Static presets above remain available."
+        );
+      }
+    } finally {
+      runBtn.disabled = false;
+      renderUiChrome();
+    }
   }
 
   function setMode(mode) {
@@ -3119,9 +3635,25 @@ let updateScrollProgress = function () {};
     });
     summaryPanel.hidden = showSql;
     sqlPanel.hidden = !showSql;
+
     if (showSql) {
-      renderSqlView();
+      if (!editorEl.value.trim()) {
+        applyPreset(activePreset || "candidate", { track: false });
+      } else {
+        autoResizeEditor();
+        renderUiChrome();
+      }
+      if (!dbInstance && engineState === "idle") {
+        ensureSqlDb()
+          .then(() => {
+            if (!sqlPanel.hidden && editorEl.value.trim()) {
+              executeLiveSql(editorEl.value);
+            }
+          })
+          .catch(() => {});
+      }
     }
+
     trackEvent("about_view_mode", { mode });
   }
 
@@ -3137,11 +3669,68 @@ let updateScrollProgress = function () {};
     if (!btn) return;
     const key = btn.getAttribute("data-sql-preset");
     if (!key || !(key in PRESETS)) return;
-    activePreset = key;
-    renderSqlView();
-    trackEvent("about_sql_preset", { preset: key });
+    applyPreset(key, { track: true });
   });
 
-  window.__refreshAboutQuery = renderSqlView;
-  renderSqlView();
+  if (schemaBtn && schemaDrawerEl) {
+    schemaBtn.addEventListener("click", () => {
+      const nextOpen = schemaDrawerEl.hidden;
+      schemaDrawerEl.hidden = !nextOpen;
+      schemaBtn.setAttribute("aria-expanded", String(nextOpen));
+    });
+
+    schemaDrawerEl.addEventListener("click", (e) => {
+      const item = e.target.closest(".profile-sql-schema-item");
+      if (!item) return;
+      const tbl = item.getAttribute("data-sql-table");
+      if (!tbl) return;
+      activePreset = "";
+      editorEl.value = `SELECT *\nFROM ${tbl}\nLIMIT 10;`;
+      autoResizeEditor();
+      schemaDrawerEl.hidden = true;
+      schemaBtn.setAttribute("aria-expanded", "false");
+      handleRunClick();
+    });
+  }
+
+  runBtn.addEventListener("click", handleRunClick);
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      applyPreset(activePreset || "candidate", { track: false });
+    });
+  }
+
+  editorEl.addEventListener("input", autoResizeEditor);
+
+  editorEl.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+      e.preventDefault();
+      handleRunClick();
+    }
+  });
+
+  function checkSqlDeepLink() {
+    const h = (window.location.hash || "").toLowerCase();
+    if (h === "#sql" || h === "#about-sql") {
+      setMode("sql");
+      const aboutSec = document.getElementById("about");
+      if (aboutSec) {
+        aboutSec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }
+
+  window.addEventListener("hashchange", checkSqlDeepLink);
+
+  window.__refreshAboutQuery = function refreshAboutQueryLang() {
+    renderUiChrome();
+    if (!lastRender.liveEngine && lastRender.rows.length === 0) {
+      renderTable(lastRender.cols, lastRender.rows);
+    }
+  };
+
+  renderSchemaDrawer();
+  applyPreset("candidate", { track: false });
+  checkSqlDeepLink();
 })();
