@@ -28,6 +28,7 @@ window.__I18N_VI__.home = {
   "lift product bundles": "bundle sản phẩm có độ lift cao",
   "accounts drive 80% of profit": "tài khoản tạo ra 80% lợi nhuận",
   "of net revenue from 2 core SKUs": "doanh thu ròng đến từ 2 SKU cốt lõi",
+  "dbt models &amp; tests passing": "dbt models &amp; tests đạt 100%",
 
   // Section headings & leads
   "About me": "Giới thiệu bản thân",
@@ -40,8 +41,8 @@ window.__I18N_VI__.home = {
   "Core stack grouped by hands-on depth. Click any skill tag below to filter matching projects.":
     "Công nghệ cốt lõi chia theo mức độ thực hành. Bấm vào từng kỹ năng để lọc các dự án áp dụng.",
   "Featured projects": "Dự án tiêu biểu",
-  "2 cloud ELT pipelines and 7 e-commerce analytics case studies — flip any card for summary or open the full write-up.":
-    "2 cloud ELT pipeline và 7 case study phân tích e-commerce — lật thẻ để xem nhanh hoặc mở bài phân tích chi tiết.",
+  "3 data & analytics engineering projects and 7 e-commerce analytics case studies — flip any card for summary or open the full write-up.":
+    "3 dự án kỹ thuật dữ liệu & analytics engineering cùng 7 case study e-commerce — lật thẻ để xem nhanh hoặc mở bài phân tích chi tiết.",
   "Credentials &amp; training": "Chứng chỉ &amp; đào tạo",
   "Verified certificates across analytics engineering, BI, Python, and cloud fundamentals.":
     "Chứng chỉ xác thực về analytics engineering, BI, Python và nền tảng dữ liệu cloud.",
@@ -84,10 +85,10 @@ window.__I18N_VI__.home = {
   "Working knowledge": "Kiến thức nền &amp; Đã thực hành",
   "<strong>Applied in:</strong> Customer RFM 360, Conversion Funnel, Cohort Retention, Sankey Flow, Market Basket &amp; Pareto ABC":
     "<strong>Áp dụng tại:</strong> Customer RFM 360, Phễu Chuyển đổi, Cohort Retention, Sankey Flow, Giỏ hàng &amp; Pareto ABC",
-  "<strong>Applied in:</strong> AWS E-Commerce Event-Driven ELT (V5.4.0) &amp; Snowflake Cloud ELT Pipeline":
-    "<strong>Áp dụng tại:</strong> AWS E-Commerce Event-Driven ELT (V5.4.0) &amp; Snowflake Cloud ELT Pipeline",
-  "<strong>Applied in:</strong> Two-Phase Atomic Swaps, Audit Ledger Safe ACK, dbt Marts &amp; 3-Job CI Pipelines":
-    "<strong>Áp dụng tại:</strong> Atomic Swaps hai pha, Audit Ledger Safe ACK, dbt Marts &amp; CI Pipeline 3 bước",
+  "<strong>Applied in:</strong> AWS E-Commerce Event-Driven ELT (V5.4.0), Snowflake ELT &amp; Olist dbt AE Lab":
+    "<strong>Áp dụng tại:</strong> AWS Event-Driven ELT (V5.4.0), Snowflake ELT &amp; Olist dbt AE Lab",
+  "<strong>Applied in:</strong> Atomic Swaps, Safe ACK, dbt Marts, Model Contracts, Unit Tests &amp; SQLFluff":
+    "<strong>Áp dụng tại:</strong> Atomic Swaps, Safe ACK, dbt Marts, Model Contracts, Unit Tests &amp; SQLFluff",
 
   // Project Filter & Buttons
   "Featured (4)": "Tiêu biểu (4)",
@@ -150,6 +151,12 @@ window.__I18N_VI__.home = {
   "E-Commerce Revenue Pareto (80/20)":
     "Đóng góp Doanh thu Pareto (80/20)",
 
+  "AE Practice Lab &middot; dbt &amp; DuckDB &middot; Dec 2026":
+    "Lab Thực hành AE &middot; dbt &amp; DuckDB &middot; 12/2026",
+  "AE Practice Lab &middot; dbt": "Lab Thực hành AE &middot; dbt",
+  "Olist dbt Analytics Engineering Lab":
+    "Lab Thực hành Analytics Engineering (Olist &amp; dbt)",
+
   // Project 1-Line Overview Hooks (Front Face)
   "Turned 9 raw Olist CSVs (<strong>99,441</strong> orders) into a 2-Fact/3-Dim Star Schema &amp; <strong>36</strong> MetricFlow KPIs at <strong>$0</strong> idle compute.":
     "Biến 9 file CSV Olist (<strong>99.441</strong> đơn) thành Star Schema 2-Fact/3-Dim &amp; <strong>36</strong> KPI MetricFlow với <strong>$0</strong> chi phí nhàn rỗi.",
@@ -169,6 +176,8 @@ window.__I18N_VI__.home = {
     "Khắc phục hạn mức 500 quà khiến <strong>1.754</strong> khách hàng nhóm lợi nhuận cao (<strong>80%</strong> Profit) bị bỏ sót.",
   "Proved <strong>2 core SKUs</strong> drive <strong>80.4%</strong> of net revenue—exposing stockout &amp; concentration risk.":
     "Chứng minh <strong>2 SKU lõi</strong> tạo <strong>80,4%</strong> doanh thu ròng—cảnh báo rủi ro đứt hàng và phụ thuộc sản phẩm.",
+  "Built a local DuckDB Star Schema from scratch with Model Contracts, 3 dbt unit tests, incremental <code>delete+insert</code> &amp; SCD2.":
+    "Tự dựng Star Schema trên DuckDB từ con số 0 kèm Model Contracts, 3 dbt unit tests, incremental <code>delete+insert</code> &amp; SCD2.",
 
   // Project Overview Bullets (Back Face - Problem / Approach / Business Value)
   "<strong>Problem:</strong> Raw CSVs, late reviews, and per-order ID resets distorted LTV and SLA tracking, while cron polling wasted budget.":
@@ -233,6 +242,13 @@ window.__I18N_VI__.home = {
     "<strong>Cách giải quyết:</strong> Khấu trừ hoàn tiền trên <strong>32.313</strong> đơn để xếp hạng Doanh thu ròng và Biên lợi nhuận thực theo đường cong Pareto 80/20.",
   "<strong>Business Value:</strong> Recommended safety-stock buffers for Top-3 SKUs (<strong>62.0%</strong> on Mr. Fuzzy) and bundling to monetize long-tail items.":
     "<strong>Giá trị mang lại:</strong> Đề xuất mức tồn kho an toàn cho Top 3 SKU (Mr. Fuzzy chiếm <strong>62,0%</strong>) và gom combo để thúc đẩy nhóm sản phẩm đuôi dài.",
+
+  "<strong>Problem:</strong> Needed pure AE practice isolating Medallion grain, fan-out fixes, and schema contracts without cloud infrastructure overhead.":
+    "<strong>Bài toán:</strong> Cần môi trường luyện tay AE thuần túy về thiết kế grain Medallion, xử lý fan-out và schema contracts mà không bị phân tán bởi hạ tầng cloud.",
+  "<strong>Approach:</strong> Modeled 14 dbt models (7 staging, 3 <code>1-N &rarr; 1-1</code> intermediate, 4 Star Schema marts) + <code>snap_customers</code> SCD2 on DuckDB across 5 tickets.":
+    "<strong>Cách giải quyết:</strong> Tự viết 14 dbt models (7 staging, 3 intermediate <code>1-N &rarr; 1-1</code>, 4 Star Schema marts) + snapshot SCD2 <code>snap_customers</code> trên DuckDB qua 5 ticket.",
+  "<strong>Business Value:</strong> Proved zero-drift accounting via 4 reconciliation tests, 2 enforced contracts, 3 unit tests, <code>exposures.yml</code>, and SQLFluff Exit 0.":
+    "<strong>Giá trị mang lại:</strong> Đảm bảo đối soát kế toán 0 sai lệch qua 4 singular tests, 2 model contracts, 3 unit tests, <code>exposures.yml</code> và đạt chuẩn SQLFluff Exit 0.",
 
   // Credentials & Training
   "Verified Credential": "Chứng chỉ đã xác thực",

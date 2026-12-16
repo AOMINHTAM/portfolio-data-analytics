@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: Olist dbt Analytics Engineering Practice Lab | Ao Minh Tâm</title>
+  <meta name="description" content="Hands-on local Analytics Engineering lab on DuckDB and dbt Core 1.12 featuring 14 models, enforced Model Contracts, 3 dbt unit tests, incremental delete+insert, SCD Type 2 snapshots, and 115 schema/reconciliation tests." />
+  <meta name="author" content="Ao Minh Tâm" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0b0d14" />
+  <link rel="canonical" href="https://aominhtam-portfolio.vercel.app/projects/olist-dbt-ae-lab.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Ao Minh Tâm Portfolio" />
+  <meta property="og:title" content="Olist dbt Analytics Engineering Practice Lab | Ao Minh Tâm" />
+  <meta property="og:description" content="Pure Analytics Engineering craft on dbt-duckdb: 14 Medallion-to-Kimball models, enforced Model Contracts, 3 unit tests, SCD2 snapshots, 4 financial reconciliation tests, and SQLFluff." />
+  <meta property="og:url" content="https://aominhtam-portfolio.vercel.app/projects/olist-dbt-ae-lab.html" />
+  <meta property="og:image" content="https://aominhtam-portfolio.vercel.app/images/og-cover.png" />
+  <meta property="og:image:secure_url" content="https://aominhtam-portfolio.vercel.app/images/og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ao Minh Tâm — Olist dbt Analytics Engineering Practice Lab Case Study" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Olist dbt Analytics Engineering Practice Lab | Ao Minh Tâm" />
+  <meta name="twitter:description" content="Hands-on dbt-duckdb practice lab covering Model Contracts, dbt Unit Tests, incremental modeling, SCD Type 2, and accounting reconciliation tests." />
+  <meta name="twitter:image" content="https://aominhtam-portfolio.vercel.app/images/og-cover.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "name": "Olist dbt Analytics Engineering Practice Lab",
+        "description": "Hands-on local Analytics Engineering lab on DuckDB and dbt Core 1.12 featuring 14 Medallion-to-Kimball models, enforced Model Contracts, 3 dbt unit tests, incremental delete+insert, SCD Type 2 snapshots, and 115 schema and reconciliation tests.",
+        "url": "https://aominhtam-portfolio.vercel.app/projects/olist-dbt-ae-lab.html",
+        "image": "https://aominhtam-portfolio.vercel.app/images/og-cover.png",
+        "codeRepository": "https://github.com/AOMINHTAM/olist-dbt-ae-lab",
+        "dateModified": "2026-12-17",
+        "author": { "@id": "https://aominhtam-portfolio.vercel.app/#person", "@type": "Person", "name": "Ao Minh Tâm", "url": "https://aominhtam-portfolio.vercel.app/" },
+        "keywords": ["dbt Core", "DuckDB", "Analytics Engineering", "Model Contracts", "dbt Unit Tests", "SCD Type 2", "Kimball Star Schema", "SQLFluff"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://aominhtam-portfolio.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://aominhtam-portfolio.vercel.app/#projects" },
+          { "@type": "ListItem", "position": 3, "name": "Olist dbt AE Practice Lab", "item": "https://aominhtam-portfolio.vercel.app/projects/olist-dbt-ae-lab.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../images/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <!-- Google tag (gtag.js) GA4 Tracking -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VRB4RENV7J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VRB4RENV7J');
+  </script>
+</head>
+<body>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.body.classList.add("light-theme");
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.setAttribute("content", "#f5f7fa");
+        }
+      } catch (_) {}
+    })();
+  </script>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="logo">AT<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#projects">Back to projects</a></li>
+        <li><a href="../index.html#certifications">Credentials</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeBtn" type="button"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>Light</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PROJECT DETAILS -->
+  <main class="section">
+    <div class="container">
+      <a href="../index.html" class="back-link">&larr; Back to Home</a>
+
+      <div class="detail-header">
+        <span class="project-badge">AE PRACTICE LAB &bull; DBT CORE 1.12 &amp; DUCKDB &bull; CASE STUDY</span>
+        <h1>Olist dbt Analytics Engineering Practice Lab</h1>
+        <div class="detail-meta">
+          <span><strong>Role:</strong> Analytics Engineer (Hands-on Practice Lab)</span>
+          <span><strong>Timeline:</strong> Dec 2026 (5 Progressive Tickets)</span>
+          <span><strong>Stack:</strong> dbt Core 1.12, DuckDB 1.11, SQL, Python, SQLFluff</span>
+        </div>
+      </div>
+
+      <div class="detail-card">
+
+        <!-- 1. Scope & Motivation -->
+        <div class="detail-block">
+          <h2>1. Lab Purpose, Dataset &amp; Engineering Scope</h2>
+          <div class="scope-box">
+            <div class="scope-grid">
+              <div class="scope-item">
+                <strong>Project Type</strong>
+                Self-Guided Analytics Engineering Practice Lab (Built from Scratch)
+              </div>
+              <div class="scope-item">
+                <strong>Dataset Source</strong>
+                Olist Brazilian E-Commerce (9 CSVs loaded to DuckDB <code>raw_data.*</code>)
+              </div>
+              <div class="scope-item">
+                <strong>Warehouse Scale</strong>
+                99,441 orders, 112,650 order items, 96,096 unique buyers, 32,951 products
+              </div>
+              <div class="scope-item">
+                <strong>Verification Status</strong>
+                14 models, 115 data tests, 3 dbt unit tests, 1 SCD2 snapshot, SQLFluff Exit 0
+              </div>
+            </div>
+          </div>
+          <p>
+            While the flagship <a href="aws-data-pipeline.html">AWS Event-Driven ELT Pipeline (V5.4.0)</a> focuses on cloud infrastructure and orchestration (CloudFormation, S3, SQS DLQ, Airflow 3, Redshift Serverless), this repository was created as a clean, distraction-free sandbox to sharpen <strong>pure Analytics Engineering craft</strong> locally on DuckDB—without copying old models or delegating SQL/YAML authoring to code generators.
+          </p>
+          <p>
+            Work was structured into <strong>5 engineering tickets</strong> (<a href="https://github.com/AOMINHTAM/olist-dbt-ae-lab/blob/master/TICKETS.md" target="_blank" rel="noopener noreferrer"><code>TICKETS.md</code></a>), enforcing explicit ERD &amp; grain design before writing each SQL layer and requiring clean <code>dbt build</code> + <code>SQLFluff</code> gates at every milestone.
+          </p>
+        </div>
+
+        <!-- 2. Medallion & Kimball Architecture -->
+        <div class="detail-block">
+          <h2>2. Medallion Layers, Grain Design &amp; Star Schema</h2>
+          <div class="arch-flow">
+            raw_data.* (9 Olist CSVs) &rarr; main_staging (7 1:1 Views) &rarr; main_intermediate (3 Pre-Agg Views, 1-N &rarr; 1-1) &rarr; main_marts (2 Facts + 2 Dims) &rarr; snapshots.snap_customers (SCD2) &amp; olist_executive_dashboard
+          </div>
+          <p>
+            In marketplace order modeling, joining <code>orders</code> directly to <code>order_items</code>, <code>order_payments</code>, and <code>order_reviews</code> creates a multiplicative <code>1-N</code> fan-out that silently inflates LTV and revenue totals. Introducing a dedicated <code>main_intermediate</code> aggregation layer collapses every child entity strictly to <code>1 order_id</code> before joining into Gold marts.
+          </p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Layer / Model</th>
+                  <th>Materialization</th>
+                  <th>Grain</th>
+                  <th>Verified Rows</th>
+                  <th>Key Design Pattern</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>main_staging.stg_*</code> (7)</td>
+                  <td>View</td>
+                  <td>1:1 with source</td>
+                  <td>—</td>
+                  <td>No joins/aggregations; explicit <code>CAST</code>, snake_case naming, column typo cleanup</td>
+                </tr>
+                <tr>
+                  <td><code>main_intermediate.int_*</code> (3)</td>
+                  <td>View</td>
+                  <td><code>1 order_id</code></td>
+                  <td>—</td>
+                  <td>Pre-aggregates items, split payments (<code>ROW_NUMBER()</code> primary type), and reviews</td>
+                </tr>
+                <tr>
+                  <td><code>main_marts.fct_orders</code></td>
+                  <td>Incremental (<code>delete+insert</code>)</td>
+                  <td><code>1 order_id</code></td>
+                  <td><strong>99,441</strong></td>
+                  <td>Enforced Model Contract, <code>IS DISTINCT FROM</code> diff, delivery SLA flags</td>
+                </tr>
+                <tr>
+                  <td><code>main_marts.fct_order_items</code></td>
+                  <td>Incremental (<code>delete+insert</code>)</td>
+                  <td><code>(order_id, order_item_id)</code></td>
+                  <td><strong>112,650</strong></td>
+                  <td>Surrogate <code>order_item_key</code>, composite uniqueness test, product &amp; buyer FKs</td>
+                </tr>
+                <tr>
+                  <td><code>main_marts.dim_customers</code></td>
+                  <td>Incremental (<code>delete+insert</code>)</td>
+                  <td><code>1 customer_unique_id</code></td>
+                  <td><strong>96,096</strong></td>
+                  <td>Enforced Model Contract, deduplicated latest address via <code>ROW_NUMBER()</code></td>
+                </tr>
+                <tr>
+                  <td><code>main_marts.dim_products</code></td>
+                  <td>Table</td>
+                  <td><code>1 product_id</code></td>
+                  <td><strong>32,951</strong></td>
+                  <td>Portuguese-to-English category translation with <code>coalesce(..., 'unknown')</code> fallback</td>
+                </tr>
+                <tr>
+                  <td><code>snapshots.snap_customers</code></td>
+                  <td>Snapshot (<code>check</code>)</td>
+                  <td>Customer state version</td>
+                  <td><strong>96,096</strong></td>
+                  <td>Tracks SCD Type 2 changes across <code>city</code>, <code>state</code>, <code>zip_code</code>, <code>customer_segment</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. AE Standards & Testing Rigor -->
+        <div class="detail-block">
+          <h2>3. Testing Rigor, Contracts &amp; Software Engineering Craft</h2>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Ticket</th>
+                  <th>Engineering Standard Applied</th>
+                  <th>Implementation Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ticket #1 &amp; #2</strong></td>
+                  <td>Source Governance &amp; Generic Tests</td>
+                  <td>Declared 9 <code>raw_data</code> sources; built custom generic tests <code>composite_unique</code> (for <code>order_reviews</code> and <code>order_items</code>) and <code>non_negative</code>; handled 13 untranslated categories via intentional <code>severity: warn</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ticket #3</strong></td>
+                  <td>Accounting Reconciliation Tests</td>
+                  <td>4 singular tests in <code>dbt/tests/</code> verifying <code>fct_orders.total_order_cost == stg_order_items.total_item_value</code> (&le; 0.01), <code>dim_customers.lifetime_spend == fct_orders.total_payment_value</code> (&le; 0.01), item-to-order reconciliation, and SLA flag consistency.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ticket #4</strong></td>
+                  <td>Idempotent Incremental &amp; SCD Type 2</td>
+                  <td><code>fct_orders</code>, <code>fct_order_items</code>, and <code>dim_customers</code> compare incoming rows against <code>{{ this }}</code> via <code>IS DISTINCT FROM</code> to safely absorb <code>NULL</code> and late-arriving updates across cold-start and incremental runs; <code>snap_customers</code> tracks slow-changing attributes only.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ticket #5</strong></td>
+                  <td>Contracts, Unit Tests, Exposures &amp; Lint</td>
+                  <td>Enforced schema contracts (<code>contract: { enforced: true }</code>) on <code>fct_orders</code> and <code>dim_customers</code>; wrote 3 isolated dbt unit tests (<code>_unit_tests.yml</code>) mocking pending delivery, multi-tender payments, and customer deduplication; declared <code>olist_executive_dashboard</code> exposure, generated <code>dbt docs</code>, and passed <code>SQLFluff</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4. Verification Summary -->
+        <div class="detail-block">
+          <h2>4. Verification Summary &amp; Local Workflow</h2>
+          <p>
+            Verified end-to-end against DuckDB <code>warehouse.duckdb</code> (loaded via <code>scripts/load_raw_olist.py</code> with portable <code>OLIST_DATA_DIR</code> override) and documented alongside an Airflow production migration guide (<a href="https://github.com/AOMINHTAM/olist-dbt-ae-lab/blob/master/docs/AIRFLOW_DBT_PRODUCTION_GUIDE.md" target="_blank" rel="noopener noreferrer"><code>AIRFLOW_DBT_PRODUCTION_GUIDE.md</code></a>):
+          </p>
+          <ul>
+            <li><strong>Isolated Unit Tests:</strong> <code>dbt test --select test_type:unit</code> &rarr; <strong>3/3 PASS</strong> (0 errors, 1.58s, zero database dependency).</li>
+            <li><strong>Full-Refresh &amp; Incremental Build:</strong> <code>dbt build --full-refresh</code> and incremental <code>dbt build</code> &rarr; <strong>132 PASS, 1 expected warning, 0 ERROR</strong> across 14 models, 115 data tests, 3 unit tests, 1 snapshot, and 1 exposure.</li>
+            <li><strong>SQL Style &amp; Documentation:</strong> <code>sqlfluff lint dbt/models/ dbt/tests/</code> exited cleanly with code <code>0</code>; <code>dbt docs generate</code> compiled the full catalog and lineage manifest.</li>
+          </ul>
+          <div class="project-actions" style="margin-top: 24px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="https://github.com/AOMINHTAM/olist-dbt-ae-lab" target="_blank" rel="noopener noreferrer" class="btn btn-amber">
+              View Repository on GitHub &rarr;
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <nav class="case-nav" aria-label="Case study navigation">
+        <a href="pareto-revenue.html" class="case-nav-link case-nav-link--prev" data-case-slug="pareto-revenue">
+          <span class="case-nav-dir">&larr; Previous Case Study</span>
+          <span class="case-nav-title">Pareto 80/20 Revenue Analysis</span>
+        </a>
+        <a href="aws-data-pipeline.html" class="case-nav-link case-nav-link--next" data-case-slug="aws-data-pipeline">
+          <span class="case-nav-dir">Next Case Study &rarr;</span>
+          <span class="case-nav-title">AWS Event-Driven ELT (V5.4.0)</span>
+        </a>
+      </nav>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-content">
+      <p>&copy; 2026 Ao Minh Tâm. Designed with Steel Cobalt Aesthetic.</p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

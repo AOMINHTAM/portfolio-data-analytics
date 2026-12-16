@@ -12,6 +12,7 @@ window.__I18N_VI__.titles = {
   "market-basket": "Phân tích Giỏ hàng (Market Basket) & Chiến lược Bundle | Ao Minh Tâm",
   "abc-inventory": "Phân khúc Lợi nhuận Khách hàng theo Pareto ABC | Ao Minh Tâm",
   "pareto-revenue": "Phân tích Đóng góp Doanh thu E-Commerce (Pareto 80/20) | Ao Minh Tâm",
+  "olist-dbt-ae-lab": "Lab Thực hành Analytics Engineering với dbt & DuckDB | Ao Minh Tâm",
 };
 
 window.__I18N_VI__.common = {
@@ -46,6 +47,7 @@ window.__I18N_VI__.common = {
   "Market Basket &amp; Apriori": "Phân tích Giỏ hàng &amp; Apriori",
   "Pareto ABC Profitability": "Phân khúc Lợi nhuận Pareto ABC",
   "Pareto 80/20 Revenue Analysis": "Phân tích Doanh thu Pareto 80/20",
+  "Olist dbt AE Practice Lab": "Lab Thực hành dbt Analytics Engineering (Olist)",
 
   // 404 Page
   "Home": "Trang chủ",

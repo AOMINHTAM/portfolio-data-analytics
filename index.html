@@ -294,7 +294,7 @@
             <div class="avatar-meta">
               <div class="avatar-caption">Ao Minh Tâm &middot; HCMUNRE</div>
               <div class="avatar-stats">
-                <span><strong>9</strong> <span class="i18n-text">projects</span></span>
+                <span><strong>10</strong> <span class="i18n-text">projects</span></span>
                 <span><strong>23</strong> <span class="i18n-text">verified certs</span></span>
               </div>
             </div>
@@ -352,7 +352,7 @@
   <section id="projects" class="section section-alt">
     <div class="container">
       <h2 class="section-title">Featured projects</h2>
-      <p class="section-lead">2 cloud ELT pipelines and 7 e-commerce analytics case studies — flip any card for summary or open the full write-up.</p>
+      <p class="section-lead">3 data &amp; analytics engineering projects and 7 e-commerce analytics case studies — flip any card for summary or open the full write-up.</p>
 
       <!-- Filter Tabs -->
       <div class="project-filters" role="group" aria-label="Filter projects by role">
@@ -787,6 +787,67 @@
           </div>
         </article>
 
+        <!-- Project 10: Olist dbt AE Practice Lab (DE #3) -->
+        <article class="project-card project-flip-card" data-categories="de" data-featured="false" tabindex="0" role="group" aria-label="Olist dbt Analytics Engineering Practice Lab">
+          <div class="project-flip-inner">
+            <div class="project-flip-face project-flip-front">
+              <div class="project-flip-top">
+                <div class="project-badge">AE Practice Lab &middot; dbt &amp; DuckDB &middot; Dec 2026</div>
+                <div class="project-flip-main">
+                  <div class="project-flip-media project-flip-media--diagram" aria-hidden="true">
+                    <div class="dbt-mini-lineage">
+                      <div class="dbt-mini-row">
+                        <span class="dbt-mini-node">raw (9)</span>
+                        <span class="dbt-mini-arrow">&rarr;</span>
+                        <span class="dbt-mini-node">stg (7)</span>
+                        <span class="dbt-mini-arrow">&rarr;</span>
+                        <span class="dbt-mini-node">int (3)</span>
+                      </div>
+                      <div class="dbt-mini-row">
+                        <span class="dbt-mini-node is-accent">marts (4)</span>
+                        <span class="dbt-mini-arrow">&rarr;</span>
+                        <span class="dbt-mini-node">SCD2 + BI</span>
+                      </div>
+                      <div class="dbt-mini-foot">115 tests &middot; 3 unit &middot; 2 contracts</div>
+                    </div>
+                  </div>
+                  <div class="project-flip-copy">
+                    <h3>Olist dbt Analytics Engineering Lab</h3>
+                    <div class="project-metric"><span class="project-metric-value">14 / 115</span> <span class="project-metric-label">dbt models &amp; tests passing</span></div>
+                    <p class="project-hook">Built a local DuckDB Star Schema from scratch with Model Contracts, 3 dbt unit tests, incremental <code>delete+insert</code> &amp; SCD2.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="project-flip-bottom">
+                <div class="tech-tags">
+                  <span>dbt Core 1.12</span>
+                  <span>DuckDB</span>
+                  <span>Model Contracts</span>
+                  <span>SQLFluff</span>
+                </div>
+                <div class="project-flip-hint">Hover to reveal details &#8635;</div>
+              </div>
+            </div>
+
+            <div class="project-flip-face project-flip-back">
+              <div class="project-flip-back-head">
+                <div class="project-badge">AE Practice Lab &middot; dbt</div>
+                <button type="button" class="project-flip-close" aria-label="Flip card back">&#8634;</button>
+              </div>
+              <h4>Olist dbt Analytics Engineering Lab</h4>
+              <ul class="project-bullets">
+                <li><strong>Problem:</strong> Needed pure AE practice isolating Medallion grain, fan-out fixes, and schema contracts without cloud infrastructure overhead.</li>
+                <li><strong>Approach:</strong> Modeled 14 dbt models (7 staging, 3 <code>1-N &rarr; 1-1</code> intermediate, 4 Star Schema marts) + <code>snap_customers</code> SCD2 on DuckDB across 5 tickets.</li>
+                <li><strong>Business Value:</strong> Proved zero-drift accounting via 4 reconciliation tests, 2 enforced contracts, 3 unit tests, <code>exposures.yml</code>, and SQLFluff Exit 0.</li>
+              </ul>
+              <div class="project-links">
+                <a href="projects/olist-dbt-ae-lab.html" class="btn btn-amber btn-sm" data-case-slug="olist-dbt-ae-lab">Read Case Study &rarr;</a>
+                <a href="https://github.com/AOMINHTAM/olist-dbt-ae-lab" target="_blank" rel="noopener noreferrer" class="btn btn-subtle btn-sm">GitHub Repo</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
 
       <nav class="cert-pagination project-pagination" id="project-pagination" aria-label="Projects pagination"></nav>
@@ -846,7 +907,7 @@
             </div>
           </div>
           <div class="skill-applied">
-            <strong>Applied in:</strong> AWS E-Commerce Event-Driven ELT (V5.4.0) &amp; Snowflake Cloud ELT Pipeline
+            <strong>Applied in:</strong> AWS E-Commerce Event-Driven ELT (V5.4.0), Snowflake ELT &amp; Olist dbt AE Lab
           </div>
         </div>
         <div class="card skill-card">
@@ -871,7 +932,7 @@
             </div>
           </div>
           <div class="skill-applied">
-            <strong>Applied in:</strong> Two-Phase Atomic Swaps, Audit Ledger Safe ACK, dbt Marts &amp; 3-Job CI Pipelines
+            <strong>Applied in:</strong> Atomic Swaps, Safe ACK, dbt Marts, Model Contracts, Unit Tests &amp; SQLFluff
           </div>
         </div>
       </div>

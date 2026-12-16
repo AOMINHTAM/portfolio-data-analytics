@@ -3065,12 +3065,14 @@ let updateScrollProgress = function () {};
       colsVi: ["Phạm vi", "Trọng tâm", "Kết quả xác thực"],
       rowsEn: [
         ["AWS Event-Driven ELT (v5.4.0)", "Pipeline & Governance", "99,441 orders · 36 MetricFlow KPIs · 161 dbt tests · $0 idle compute"],
+        ["Olist dbt AE Practice Lab", "Pure AE Craft (dbt 1.12)", "14 models · 115 data tests · 3 unit tests · 2 enforced contracts · SCD2"],
         ["Customer 360 & RFM", "VIP Concentration", "17,415 buyers · <29% VIPs drive >53% revenue ($3.45M+)"],
         ["Product Funnel Diagnostics", "Checkout Bottleneck", "261,231 sessions · 66% checkout drop-off · Love Bear 55.6% cart rate"],
         ["Credentials & Training", "Verified Badges", "23 certificates (Google, dbt Labs, ASEAN Foundation)"],
       ],
       rowsVi: [
         ["AWS Event-Driven ELT (v5.4.0)", "Pipeline & Chuẩn hóa", "99.441 đơn · 36 KPI MetricFlow · 161 dbt tests · $0 chi phí chờ"],
+        ["Olist dbt AE Practice Lab", "Kỹ năng AE thuần (dbt 1.12)", "14 models · 115 data tests · 3 unit tests · 2 contracts · SCD2"],
         ["Customer 360 & RFM", "Tập trung doanh thu VIP", "17.415 khách · <29% VIP tạo >53% doanh thu ($3.45M+)"],
         ["Phễu chuyển đổi sản phẩm", "Nghẽn thanh toán", "261.231 phiên · 66% rớt thanh toán · Love Bear 55,6% vào giỏ"],
         ["Chứng chỉ & Đào tạo", "Chứng chỉ xác thực", "23 chứng chỉ (Google, dbt Labs, ASEAN Foundation)"],
