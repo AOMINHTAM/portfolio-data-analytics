@@ -47,7 +47,7 @@ window.__I18N_VI__.home = {
   "Verified certificates across analytics engineering, BI, Python, and cloud fundamentals.":
     "Chứng chỉ xác thực về analytics engineering, BI, Python và nền tảng dữ liệu cloud.",
   "Career roadmap": "Lộ trình nghề nghiệp",
-  "Get in touch": "Liên hệ",
+  "Let's Connect": "Kết nối với mình",
 
   // About Me
   "Third-Year IT undergraduate at <strong>HCMUNRE</strong> targeting <strong>Data Analyst, Data Engineer, and Analytics Engineer Intern</strong> roles.":
