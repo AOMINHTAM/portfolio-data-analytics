@@ -359,16 +359,17 @@ body {
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--text-main);
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .hero-role {
+  display: block;
   font-size: 1.25rem;
   font-weight: 500;
   line-height: 1.35;
   letter-spacing: -0.015em;
   color: var(--accent-main);
-  margin-bottom: 16px;
+  margin-top: 12px;
 }
 
 .accent-text {
@@ -638,6 +639,166 @@ body.light-theme .btn-amber:hover {
   letter-spacing: -0.02em;
   color: var(--text-main);
   margin-bottom: 24px;
+}
+
+.section-title:has(+ .section-lead),
+.section-head .section-title,
+.cert-section-header:has(+ .section-lead) {
+  margin-bottom: 8px;
+}
+
+.section-lead {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  max-width: 680px;
+  margin-bottom: 24px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+
+.section-head .section-lead {
+  margin-bottom: 0;
+}
+
+/* ABOUT VIEW SWITCHER & SQL PROFILE */
+.about-mode-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.about-mode-btn {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.about-mode-btn:hover {
+  color: var(--text-main);
+}
+
+.about-mode-btn.is-active {
+  background-color: var(--bg-card);
+  border-color: var(--border-strong);
+  color: var(--text-main);
+  box-shadow: var(--surface-highlight);
+}
+
+.profile-sql-card[hidden],
+.card-body[hidden] {
+  display: none;
+}
+
+.profile-sql-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-sql-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.profile-sql-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-sql-preset {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-alt);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.profile-sql-preset:hover {
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+
+.profile-sql-preset.is-active {
+  border-color: var(--border-focus);
+  background-color: var(--accent-subtle);
+  color: var(--accent-light);
+}
+
+body.light-theme .profile-sql-preset.is-active {
+  color: var(--accent-main);
+}
+
+.profile-sql-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.profile-sql-code {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background-color: var(--bg-alt);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.profile-sql-code code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.profile-sql-card .table-scroll {
+  margin: 0;
+}
+
+.profile-sql-table td,
+.profile-sql-table th {
+  font-size: 0.8125rem;
+}
+
+.profile-sql-table td:first-child {
+  color: var(--text-main);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .card {
@@ -1457,14 +1618,6 @@ body.light-theme .cert-page-btn.active {
 }
 
 /* CAREER ROADMAP — 3D FLIP CARDS */
-.roadmap-vision {
-  color: var(--text-secondary);
-  font-size: 0.9375rem;
-  max-width: 680px;
-  margin-bottom: 24px;
-  line-height: 1.65;
-}
-
 .roadmap-grid {
   perspective: 1200px;
 }
@@ -3699,15 +3852,6 @@ body.light-theme .skill-card .tech-tags span.is-skill-selected {
 
 .project-flip-card.is-skill-match .project-flip-face {
   border-color: var(--border-focus) !important;
-}
-
-.project-card.is-skill-dimmed {
-  opacity: 0.35;
-  transition: opacity var(--t-med) var(--ease);
-}
-
-.project-card.is-skill-dimmed:hover {
-  opacity: 0.82;
 }
 
 /* --- DA WHAT-IF FUNNEL SIMULATOR --- */

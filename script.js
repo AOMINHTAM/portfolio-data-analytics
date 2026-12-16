@@ -321,6 +321,7 @@ const projectPagination = document.getElementById("project-pagination");
 const PROJECTS_PER_PAGE = 4;
 let currentFilter = "all";
 let currentProjectPage = 1;
+let activeSkillMatchedSet = null;
 
 function renderProjectPagination(totalItems) {
   if (!projectPagination) return;
@@ -361,13 +362,16 @@ function renderProjectsVisibility(animateTransition) {
     });
   }
 
+  const hasSkillFilter = activeSkillMatchedSet instanceof Set;
+
   filterBtns.forEach((btn) => {
-    const isMatch = btn.getAttribute("data-filter") === currentFilter;
+    const isMatch = !hasSkillFilter && btn.getAttribute("data-filter") === currentFilter;
     btn.classList.toggle("active", isMatch);
     btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
   });
 
   const matchingCards = Array.from(projectCards).filter((card) => {
+    if (hasSkillFilter) return activeSkillMatchedSet.has(card);
     if (currentFilter === "all") return true;
     const categories = (card.getAttribute("data-categories") || "").split(/\s+/);
     return categories.includes(currentFilter);
@@ -392,8 +396,12 @@ function renderProjectsVisibility(animateTransition) {
       card.classList.remove("is-flipped");
     }
 
+    if (shouldShow && animateTransition) {
+      card.classList.remove("reveal-item", "is-revealed", "reveal-done");
+    }
+
     if (shouldShow && useFlip) {
-      card.classList.remove("reveal-item", "is-revealed", "reveal-done", "is-filter-enter");
+      card.classList.remove("is-filter-enter");
       if (wasVisible) {
         stayedVisible.push(card);
       } else {
@@ -469,14 +477,11 @@ if (filterBtns.length && projectCards.length) {
       if (!btn || btn.disabled) return;
       const nextPage = Number(btn.dataset.page);
       if (!Number.isFinite(nextPage) || nextPage < 1) return;
-      if (typeof window.__clearSkillCrossFilter === "function") {
-        window.__clearSkillCrossFilter();
-      }
       currentProjectPage = nextPage;
       renderProjectsVisibility(true);
       if (typeof updateScrollProgress === "function") updateScrollProgress();
       trackEvent("paginate_projects", {
-        filter: currentFilter,
+        filter: activeSkillMatchedSet ? "skill" : currentFilter,
         page: currentProjectPage,
       });
     });
@@ -996,6 +1001,7 @@ let updateScrollProgress = function () {};
     ".avatar-caption",
     "h1", "h2", "h3", "h3 a", "h4",
     ".section-title",
+    ".section-lead",
     ".card-body p",
     ".timeline-date",
     ".timeline-role",
@@ -1019,7 +1025,6 @@ let updateScrollProgress = function () {};
     ".cert-status",
     ".cert-issuer",
     ".cert-action a",
-    ".roadmap-vision",
     ".roadmap-horizon",
     ".roadmap-years",
     ".flip-year-display",
@@ -1101,7 +1106,7 @@ let updateScrollProgress = function () {};
     SELECTORS.forEach((sel) => {
       document.querySelectorAll(sel).forEach((el) => {
         if (el.closest("svg")) return;
-        if (el.querySelector(".i18n-text, .resume-link-text")) return;
+        if (el.querySelector(".i18n-text, .resume-link-text, .hero-role")) return;
         if (el.tagName === "H3" && el.children.length === 1 && el.children[0].tagName === "A") {
           return;
         }
@@ -1137,6 +1142,9 @@ let updateScrollProgress = function () {};
     }
     if (typeof window.__refreshCertBadge === "function") {
       window.__refreshCertBadge();
+    }
+    if (typeof window.__refreshAboutQuery === "function") {
+      window.__refreshAboutQuery();
     }
   }
 
@@ -2320,8 +2328,9 @@ let updateScrollProgress = function () {};
     let lastMatchCount = 0;
 
     function resolveTokens(labelLower) {
-      const hit = SKILL_MATCHERS.find((m) => labelLower.includes(m.test));
-      return hit ? hit.tokens : [labelLower];
+      const hits = SKILL_MATCHERS.filter((m) => labelLower.includes(m.test));
+      if (!hits.length) return [labelLower];
+      return Array.from(new Set(hits.flatMap((m) => m.tokens)));
     }
 
     function renderBanner() {
@@ -2331,31 +2340,45 @@ let updateScrollProgress = function () {};
         return;
       }
       const vi = isVi();
+      const countText = vi
+        ? `${lastMatchCount} dự án`
+        : `${lastMatchCount} ${lastMatchCount === 1 ? "match" : "matches"}`;
       banner.hidden = false;
       banner.innerHTML = vi
-        ? `<span>Đang làm nổi bật theo kỹ năng: <strong>${activeTagLabel}</strong> (${lastMatchCount} dự án)</span><button type="button" class="skill-clear-btn" id="clearSkillFilterBtn">Xóa lọc &times;</button>`
-        : `<span>Cross-filtering by skill: <strong>${activeTagLabel}</strong> (${lastMatchCount} matches)</span><button type="button" class="skill-clear-btn" id="clearSkillFilterBtn">Clear &times;</button>`;
+        ? `<span>Đang lọc theo kỹ năng: <strong>${activeTagLabel}</strong> (${countText})</span><button type="button" class="skill-clear-btn" id="clearSkillFilterBtn">Xóa lọc &times;</button>`
+        : `<span>Filtered by skill: <strong>${activeTagLabel}</strong> (${countText})</span><button type="button" class="skill-clear-btn" id="clearSkillFilterBtn">Clear &times;</button>`;
       const clearBtn = document.getElementById("clearSkillFilterBtn");
       if (clearBtn) {
-        clearBtn.addEventListener("click", clearCrossFilter);
+        clearBtn.addEventListener("click", () => clearCrossFilter(true));
       }
     }
 
-    function clearCrossFilter() {
+    function resetSkillStateOnly() {
       activeTagEl = null;
       activeTagLabel = "";
       lastMatchCount = 0;
+      activeSkillMatchedSet = null;
       skillTags.forEach((s) => s.classList.remove("is-skill-selected"));
-      cards.forEach((c) => c.classList.remove("is-skill-match", "is-skill-dimmed"));
+      cards.forEach((c) => c.classList.remove("is-skill-match"));
       renderBanner();
     }
 
-    window.__clearSkillCrossFilter = clearCrossFilter;
+    function clearCrossFilter(shouldRender) {
+      const wasActive = Boolean(activeSkillMatchedSet);
+      resetSkillStateOnly();
+      if (shouldRender && wasActive && typeof renderProjectsVisibility === "function") {
+        currentProjectPage = 1;
+        renderProjectsVisibility(true);
+        if (typeof updateScrollProgress === "function") updateScrollProgress();
+      }
+    }
+
+    window.__clearSkillCrossFilter = () => clearCrossFilter(false);
     window.__refreshSkillCrossFilter = renderBanner;
 
     function handleTagActivate(tagEl) {
       if (activeTagEl === tagEl) {
-        clearCrossFilter();
+        clearCrossFilter(true);
         return;
       }
 
@@ -2380,24 +2403,20 @@ let updateScrollProgress = function () {};
       activeTagEl = tagEl;
       activeTagLabel = label;
       lastMatchCount = matched.length;
+      activeSkillMatchedSet = new Set(matched);
       skillTags.forEach((s) => s.classList.toggle("is-skill-selected", s === tagEl));
-
-      const firstMatchIdx = Array.from(projectCards).indexOf(matched[0]);
-      const targetPage = firstMatchIdx >= 0 ? Math.floor(firstMatchIdx / PROJECTS_PER_PAGE) + 1 : 1;
-      if (currentFilter !== "all" || currentProjectPage !== targetPage) {
-        currentFilter = "all";
-        currentProjectPage = targetPage;
-        renderProjectsVisibility(false);
-      }
-
-      const matchedSet = new Set(matched);
       cards.forEach((card) => {
-        const isHit = matchedSet.has(card);
-        card.classList.toggle("is-skill-match", isHit);
-        card.classList.toggle("is-skill-dimmed", !isHit);
+        card.classList.toggle("is-skill-match", activeSkillMatchedSet.has(card));
       });
 
+      currentProjectPage = 1;
+      if (typeof renderProjectsVisibility === "function") {
+        renderProjectsVisibility(true);
+      }
+      if (typeof updateScrollProgress === "function") updateScrollProgress();
+
       renderBanner();
+
       const target = document.getElementById("projects");
       if (target) {
         const top = target.getBoundingClientRect().top + window.scrollY - 78;
@@ -2980,4 +2999,147 @@ let updateScrollProgress = function () {};
 
   renderFilters();
   renderCards();
+})();
+
+// --- ABOUT PROFILE SQL VIEW ---
+(function initProfileSqlView() {
+  const modeBtns = document.querySelectorAll(".about-mode-btn[data-about-mode]");
+  const summaryPanel = document.getElementById("aboutPanelSummary");
+  const sqlPanel = document.getElementById("aboutPanelSql");
+  const presetsWrap = document.getElementById("aboutSqlPresets");
+  const queryEl = document.getElementById("aboutSqlQuery");
+  const metaEl = document.getElementById("aboutSqlMeta");
+  const tableEl = document.getElementById("aboutSqlTable");
+  if (!modeBtns.length || !summaryPanel || !sqlPanel || !presetsWrap || !queryEl || !metaEl || !tableEl) {
+    return;
+  }
+
+  const PRESETS = {
+    candidate: {
+      labelEn: "Candidate",
+      labelVi: "Hồ sơ",
+      sql: "SELECT name, target_roles, education, location, languages\nFROM mart_candidate_profile;",
+      colsEn: ["Candidate", "Target roles", "Education", "Location", "Languages"],
+      colsVi: ["Ứng viên", "Vị trí mục tiêu", "Học vấn", "Địa điểm", "Ngôn ngữ"],
+      rowsEn: [
+        [
+          "Ao Minh Tâm",
+          "DA / DE / Analytics Engineer Intern",
+          "HCMUNRE (IT Year 3, 2024–2028)",
+          "Ho Chi Minh City, VN",
+          "Vietnamese (Native), English (Intermediate)",
+        ],
+      ],
+      rowsVi: [
+        [
+          "Ao Minh Tâm",
+          "Thực tập DA / DE / Analytics Engineer",
+          "HCMUNRE (CNTT Năm 3, 2024–2028)",
+          "TP. Hồ Chí Minh, VN",
+          "Tiếng Việt (Bản ngữ), Tiếng Anh (Trung cấp)",
+        ],
+      ],
+    },
+    stack: {
+      labelEn: "Core stack",
+      labelVi: "Công nghệ lõi",
+      sql: "SELECT domain, hands_on, working_knowledge\nFROM stg_technical_skills\nORDER BY domain_order;",
+      colsEn: ["Domain", "Hands-on", "Working knowledge"],
+      colsVi: ["Nhóm kỹ năng", "Thực chiến", "Đã thực hành"],
+      rowsEn: [
+        ["Analytics & BI", "Python (Pandas, NumPy), SQL, Plotly, Seaborn", "Power BI (DAX), Excel, mlxtend (Apriori)"],
+        ["Cloud & Warehouse", "AWS S3, SQS + DLQ, Redshift Serverless", "CloudFormation (IaC), CloudWatch/SNS, Snowflake, DuckDB"],
+        ["Orchestration & CI", "Apache Airflow 3, dbt Core & MetricFlow, Star Schema", "Docker, GitHub Actions CI, Unittest / Pytest"],
+      ],
+      rowsVi: [
+        ["Phân tích & BI", "Python (Pandas, NumPy), SQL, Plotly, Seaborn", "Power BI (DAX), Excel, mlxtend (Apriori)"],
+        ["Cloud & Warehouse", "AWS S3, SQS + DLQ, Redshift Serverless", "CloudFormation (IaC), CloudWatch/SNS, Snowflake, DuckDB"],
+        ["Điều phối & CI", "Apache Airflow 3, dbt Core & MetricFlow, Star Schema", "Docker, GitHub Actions CI, Unittest / Pytest"],
+      ],
+    },
+    impact: {
+      labelEn: "Verified highlights",
+      labelVi: "Số liệu xác thực",
+      sql: "SELECT scope, metric_focus, verified_output\nFROM fct_portfolio_highlights;",
+      colsEn: ["Scope", "Focus", "Verified output"],
+      colsVi: ["Phạm vi", "Trọng tâm", "Kết quả xác thực"],
+      rowsEn: [
+        ["AWS Event-Driven ELT (v5.4.0)", "Pipeline & Governance", "99,441 orders · 36 MetricFlow KPIs · 161 dbt tests · $0 idle compute"],
+        ["Customer 360 & RFM", "VIP Concentration", "17,415 buyers · <29% VIPs drive >53% revenue ($3.45M+)"],
+        ["Product Funnel Diagnostics", "Checkout Bottleneck", "261,231 sessions · 66% checkout drop-off · Love Bear 55.6% cart rate"],
+        ["Credentials & Training", "Verified Badges", "23 certificates (Google, dbt Labs, ASEAN Foundation)"],
+      ],
+      rowsVi: [
+        ["AWS Event-Driven ELT (v5.4.0)", "Pipeline & Chuẩn hóa", "99.441 đơn · 36 KPI MetricFlow · 161 dbt tests · $0 chi phí chờ"],
+        ["Customer 360 & RFM", "Tập trung doanh thu VIP", "17.415 khách · <29% VIP tạo >53% doanh thu ($3.45M+)"],
+        ["Phễu chuyển đổi sản phẩm", "Nghẽn thanh toán", "261.231 phiên · 66% rớt thanh toán · Love Bear 55,6% vào giỏ"],
+        ["Chứng chỉ & Đào tạo", "Chứng chỉ xác thực", "23 chứng chỉ (Google, dbt Labs, ASEAN Foundation)"],
+      ],
+    },
+  };
+
+  let activePreset = "candidate";
+
+  function renderSqlView() {
+    const vi = currentLang === "vi";
+    const spec = PRESETS[activePreset] || PRESETS.candidate;
+
+    presetsWrap.innerHTML = Object.keys(PRESETS)
+      .map((key) => {
+        const item = PRESETS[key];
+        const isActive = key === activePreset;
+        const label = vi ? item.labelVi : item.labelEn;
+        return `<button type="button" class="profile-sql-preset${isActive ? " is-active" : ""}" data-sql-preset="${key}" aria-pressed="${isActive}">${label}</button>`;
+      })
+      .join("");
+
+    queryEl.textContent = spec.sql;
+
+    const cols = vi ? spec.colsVi : spec.colsEn;
+    const rows = vi ? spec.rowsVi : spec.rowsEn;
+    metaEl.textContent = vi
+      ? `${rows.length} dòng · dữ liệu portfolio tĩnh`
+      : `${rows.length} ${rows.length === 1 ? "row" : "rows"} · static portfolio snapshot`;
+
+    tableEl.innerHTML =
+      `<thead><tr>${cols.map((c) => `<th>${c}</th>`).join("")}</tr></thead>` +
+      `<tbody>${rows
+        .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`)
+        .join("")}</tbody>`;
+  }
+
+  function setMode(mode) {
+    const showSql = mode === "sql";
+    modeBtns.forEach((btn) => {
+      const match = btn.getAttribute("data-about-mode") === mode;
+      btn.classList.toggle("is-active", match);
+      btn.setAttribute("aria-selected", String(match));
+    });
+    summaryPanel.hidden = showSql;
+    sqlPanel.hidden = !showSql;
+    if (showSql) {
+      renderSqlView();
+    }
+    trackEvent("about_view_mode", { mode });
+  }
+
+  modeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.getAttribute("data-about-mode") || "summary";
+      setMode(mode);
+    });
+  });
+
+  presetsWrap.addEventListener("click", (e) => {
+    const btn = e.target.closest(".profile-sql-preset");
+    if (!btn) return;
+    const key = btn.getAttribute("data-sql-preset");
+    if (!key || !(key in PRESETS)) return;
+    activePreset = key;
+    renderSqlView();
+    trackEvent("about_sql_preset", { preset: key });
+  });
+
+  window.__refreshAboutQuery = renderSqlView;
+  renderSqlView();
 })();

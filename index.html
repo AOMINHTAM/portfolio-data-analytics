@@ -70,7 +70,7 @@
         "url": "https://aominhtam-portfolio.vercel.app/",
         "name": "Ao Minh Tâm | Data & Analytics Engineer Portfolio",
         "isPartOf": { "@id": "https://aominhtam-portfolio.vercel.app/#website" },
-        "dateModified": "2026-11-27",
+        "dateModified": "2026-12-17",
         "mainEntity": { "@id": "https://aominhtam-portfolio.vercel.app/#person" }
       },
       {
@@ -99,6 +99,39 @@
           "alternateName": "HCMUNRE"
         },
         "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Google Advanced Data Analytics Professional Certificate (v.2)",
+            "credentialCategory": "certificate",
+            "datePublished": "2026-12",
+            "url": "https://www.credly.com/badges/a9af9c8d-f25a-4c7a-8ad6-629b83f2ea93/public_url",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Google (Credly)"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Google Data Analytics Professional Certificate (v.3)",
+            "credentialCategory": "certificate",
+            "datePublished": "2026-12",
+            "url": "https://www.credly.com/badges/68e1f325-f29c-4998-be7f-bd7fdf9a663a/public_url",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Google (Credly)"
+            }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "Google Business Intelligence Professional Certificate (v.2)",
+            "credentialCategory": "certificate",
+            "datePublished": "2026-12",
+            "url": "https://www.credly.com/go/zwGdQCRW",
+            "recognizedBy": {
+              "@type": "Organization",
+              "name": "Google (Credly)"
+            }
+          },
           {
             "@type": "EducationalOccupationalCredential",
             "name": "dbt Fundamentals — Verified Credential",
@@ -202,8 +235,10 @@
           <span>Open to Data Intern roles &middot; Aspiring Analytics Engineer</span>
         </div>
 
-        <h1 class="hero-title">Ao Minh Tâm</h1>
-        <p class="hero-role">Data &amp; Analytics Engineering</p>
+        <h1 class="hero-title">
+          Ao Minh Tâm
+          <span class="hero-role">Data &amp; Analytics Engineering</span>
+        </h1>
 
         <p class="hero-tagline">Just do it. Ship data, learn fast, iterate.</p>
 
@@ -273,8 +308,22 @@
   <!-- 3. ABOUT ME -->
   <section id="about" class="section">
     <div class="container">
-      <h2 class="section-title">About me</h2>
-      <div class="card card-body">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">About me</h2>
+          <p class="section-lead">Background at a glance, or query my profile as structured data.</p>
+        </div>
+        <div class="about-mode-tabs" role="tablist" aria-label="About view mode">
+          <button type="button" class="about-mode-btn is-active" data-about-mode="summary" role="tab" aria-selected="true" aria-controls="aboutPanelSummary">
+            <span class="i18n-text">Summary</span>
+          </button>
+          <button type="button" class="about-mode-btn" data-about-mode="sql" role="tab" aria-selected="false" aria-controls="aboutPanelSql">
+            <span class="i18n-text">Query profile (SQL)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="card card-body" id="aboutPanelSummary" role="tabpanel">
         <p>
           Third-Year IT undergraduate at <strong>HCMUNRE</strong> targeting <strong>Data Analyst, Data Engineer, and Analytics Engineer Intern</strong> roles.
         </p>
@@ -285,6 +334,17 @@
           <strong>Languages:</strong> Native Vietnamese | Intermediate English.
         </p>
       </div>
+
+      <div class="card profile-sql-card" id="aboutPanelSql" role="tabpanel" hidden>
+        <div class="profile-sql-bar">
+          <div class="profile-sql-presets" id="aboutSqlPresets" role="group" aria-label="Profile SQL presets"></div>
+          <span class="profile-sql-meta" id="aboutSqlMeta"></span>
+        </div>
+        <pre class="profile-sql-code"><code id="aboutSqlQuery"></code></pre>
+        <div class="table-scroll">
+          <table class="data-table profile-sql-table" id="aboutSqlTable"></table>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -292,6 +352,7 @@
   <section id="projects" class="section section-alt">
     <div class="container">
       <h2 class="section-title">Featured projects</h2>
+      <p class="section-lead">2 cloud ELT pipelines and 7 e-commerce analytics case studies — flip any card for summary or open the full write-up.</p>
 
       <!-- Filter Tabs -->
       <div class="project-filters" role="group" aria-label="Filter projects by role">
@@ -736,6 +797,7 @@
   <section id="architecture" class="section">
     <div class="container">
       <h2 class="section-title">Technical skills</h2>
+      <p class="section-lead">Core stack grouped by hands-on depth. Click any skill tag below to filter matching projects.</p>
       <div class="grid-3">
         <div class="card skill-card">
           <h3>Data Analytics &amp; BI</h3>
@@ -883,6 +945,7 @@
         <h2 class="section-title">Credentials &amp; training</h2>
         <span class="cert-verified-badge" id="cert-verified-badge">23 verified</span>
       </div>
+      <p class="section-lead">Verified certificates across analytics engineering, BI, Python, and cloud fundamentals.</p>
       <div class="cert-filter-bar" id="cert-filter-bar" role="tablist" aria-label="Filter certifications by issuer"></div>
       <div class="cert-grid" id="cert-grid"></div>
       <nav class="cert-pagination" id="cert-pagination" aria-label="Certifications pagination"></nav>
@@ -893,7 +956,7 @@
   <section id="roadmap" class="section section-alt">
     <div class="container">
       <h2 class="section-title">Career roadmap</h2>
-      <p class="roadmap-vision">
+      <p class="section-lead">
         Long-term vision: Grow from technical execution to business-minded problem solving, then pass practical knowledge back to the data community.
       </p>
       <div class="grid-3 roadmap-grid">

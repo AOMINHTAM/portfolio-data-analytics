@@ -29,12 +29,22 @@ window.__I18N_VI__.home = {
   "accounts drive 80% of profit": "tài khoản tạo ra 80% lợi nhuận",
   "of net revenue from 2 core SKUs": "doanh thu ròng đến từ 2 SKU cốt lõi",
 
-  // Section headings
+  // Section headings & leads
   "About me": "Giới thiệu bản thân",
+  "Background at a glance, or query my profile as structured data.":
+    "Tóm tắt hồ sơ nhanh, hoặc truy vấn thông tin theo dạng dữ liệu SQL.",
+  "Summary": "Tóm tắt",
+  "Query profile (SQL)": "Truy vấn hồ sơ (SQL)",
   "Education &amp; activities": "Học vấn &amp; hoạt động",
   "Technical skills": "Kỹ năng chuyên môn",
+  "Core stack grouped by hands-on depth. Click any skill tag below to filter matching projects.":
+    "Công nghệ cốt lõi chia theo mức độ thực hành. Bấm vào từng kỹ năng để lọc các dự án áp dụng.",
   "Featured projects": "Dự án tiêu biểu",
+  "2 cloud ELT pipelines and 7 e-commerce analytics case studies — flip any card for summary or open the full write-up.":
+    "2 cloud ELT pipeline và 7 case study phân tích e-commerce — lật thẻ để xem nhanh hoặc mở bài phân tích chi tiết.",
   "Credentials &amp; training": "Chứng chỉ &amp; đào tạo",
+  "Verified certificates across analytics engineering, BI, Python, and cloud fundamentals.":
+    "Chứng chỉ xác thực về analytics engineering, BI, Python và nền tảng dữ liệu cloud.",
   "Career roadmap": "Lộ trình nghề nghiệp",
   "Get in touch": "Liên hệ",
 
