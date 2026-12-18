@@ -806,6 +806,11 @@ let updateScrollProgress = function () {};
         method: "send_email",
         location: detectLinkLocation(anchor),
       });
+    } else if (href.includes("cal.com")) {
+      trackEvent("click_contact", {
+        method: "cal_com",
+        location: detectLinkLocation(anchor),
+      });
     } else if (href.includes("linkedin.com")) {
       trackEvent("click_contact", {
         method: "linkedin",

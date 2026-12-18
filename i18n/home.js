@@ -18,7 +18,7 @@ window.__I18N_VI__.home = {
 
   // Hero tagline, CTA & project headline metrics
   "Just do it. Ship data, learn fast, iterate.": "Cứ làm đi. Chỉ có làm mới có cơ hội thành công.",
-  "Book a chat": "Đặt lịch trò chuyện",
+  "Book a coffee chat": "Đặt lịch coffee chat",
   "Olist orders modeled": "đơn hàng Olist được mô hình hóa",
   "dbt-automated ELT": "ELT tự động hóa bằng dbt",
   "of revenue from &lt;29% VIPs": "doanh thu đến từ &lt;29% khách VIP",
@@ -297,8 +297,8 @@ window.__I18N_VI__.home = {
   "Open to Data Intern roles (DA / DE / Analytics Engineering), as well as discussions on dbt modeling, cloud ELT, and business analytics.":
     "Sẵn sàng cho các vị trí Thực tập sinh Data (DA / DE / Analytics Engineering), cũng như trao đổi về dbt modeling, cloud ELT và phân tích kinh doanh.",
   "Send Email": "Gửi Email",
-  "Book a chat": "Đặt lịch trò chuyện",
-  "Schedule a quick chat": "Trao đổi nhanh qua tin nhắn",
+  "Book a coffee chat": "Đặt lịch coffee chat",
+  "15 or 30 min": "15 hoặc 30 phút",
   "Professional Network": "Mạng lưới Nghề nghiệp",
   "Code &amp; Case Studies": "Mã nguồn &amp; Case Studies",
 };
