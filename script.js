@@ -1465,11 +1465,11 @@ let updateScrollProgress = function () {};
   };
 })();
 
-// --- 17. AWS V5.0.1 SIMULATOR, DBT LINEAGE & BEFORE/AFTER SLIDER ---
+// --- 17. AWS V5.4.0 SIMULATOR, DBT LINEAGE & BEFORE/AFTER SLIDER ---
 (function initAwsInteractiveWidgets() {
   const isVi = () => document.documentElement.lang === "vi";
 
-  // 17a. Interactive V5.0.1 CloudOps Pipeline Simulator
+  // 17a. Interactive V5.4.0 CloudOps Pipeline Simulator
   let refreshSimLang = null;
   (function initAwsPipelineSimulator() {
     const root = document.getElementById("awsPipelineSimulator");
@@ -2184,11 +2184,12 @@ let updateScrollProgress = function () {};
   (function initDevToolsEgg() {
     const profile = {
       candidate: "Ao Minh Tam",
-      role: "Data Engineering / Data Analytics Intern",
+      role: "Data / Analytics Engineering Intern",
       university: "HCMUNRE (IT Year 3)",
       flagship: "AWS Event-Driven ELT V5.4.0 (S3 -> SQS/DLQ -> Airflow 3 -> Redshift & DuckDB -> dbt MetricFlow)",
       email: "aominhtam@gmail.com",
       github: "https://github.com/AOMINHTAM",
+      cal: "https://cal.com/aominhtam",
       quickAction: "Run window.hireTam() in this console to copy email & open CV PDF",
     };
 
@@ -2323,8 +2324,8 @@ let updateScrollProgress = function () {};
       { test: "dbt", tokens: ["dbt"] },
       { test: "star schema", tokens: ["star schema", "fct_orders"] },
       { test: "docker", tokens: ["docker"] },
-      { test: "github actions", tokens: ["28/28 unit tests", "cloudformation"] },
-      { test: "unit testing", tokens: ["28/28 unit tests"] },
+      { test: "github actions", tokens: ["28/28 unit tests", "cloudformation", "sqlfluff"] },
+      { test: "unit testing", tokens: ["28/28 unit tests", "unit tests"] },
       { test: "duckdb", tokens: ["duckdb"] },
     ];
 
@@ -2333,7 +2334,9 @@ let updateScrollProgress = function () {};
     let lastMatchCount = 0;
 
     function resolveTokens(labelLower) {
-      const hits = SKILL_MATCHERS.filter((m) => labelLower.includes(m.test));
+      const hits = SKILL_MATCHERS.filter((m) =>
+        new RegExp(`\\b${m.test.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(labelLower)
+      );
       if (!hits.length) return [labelLower];
       return Array.from(new Set(hits.flatMap((m) => m.tokens)));
     }

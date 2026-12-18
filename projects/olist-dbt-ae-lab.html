@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Case Study: Olist dbt Analytics Engineering Practice Lab | Ao Minh Tâm</title>
-  <meta name="description" content="Hands-on local Analytics Engineering lab on DuckDB and dbt Core 1.12 featuring 14 models, enforced Model Contracts, 3 dbt unit tests, incremental delete+insert, SCD Type 2 snapshots, and 115 schema/reconciliation tests." />
+  <meta name="description" content="Local Analytics Engineering lab on DuckDB and dbt Core 1.12: 14 Medallion-to-Kimball models, Model Contracts, 3 unit tests, SCD2, and 115 data tests." />
   <meta name="author" content="Ao Minh Tâm" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="theme-color" content="#0b0d14" />
@@ -82,7 +82,7 @@
   </script>
 
   <!-- NAVBAR -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary navigation">
     <div class="container nav-container">
       <a href="../index.html" class="logo">AT<span>.</span></a>
       <ul class="nav-links">
@@ -157,11 +157,11 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Layer / Model</th>
-                  <th>Materialization</th>
-                  <th>Grain</th>
-                  <th>Verified Rows</th>
-                  <th>Key Design Pattern</th>
+                  <th scope="col">Layer / Model</th>
+                  <th scope="col">Materialization</th>
+                  <th scope="col">Grain</th>
+                  <th scope="col">Verified Rows</th>
+                  <th scope="col">Key Design Pattern</th>
                 </tr>
               </thead>
               <tbody>
@@ -226,9 +226,9 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Ticket</th>
-                  <th>Engineering Standard Applied</th>
-                  <th>Implementation Details</th>
+                  <th scope="col">Ticket</th>
+                  <th scope="col">Engineering Standard Applied</th>
+                  <th scope="col">Implementation Details</th>
                 </tr>
               </thead>
               <tbody>

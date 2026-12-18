@@ -1,11 +1,11 @@
 {
-  "name": "Ao Minh Tâm | Data Analyst & Data Engineer Portfolio",
+  "name": "Ao Minh Tâm | Data & Analytics Engineer Portfolio",
   "short_name": "Ao Minh Tâm",
-  "description": "Portfolio of Ao Minh Tâm — Data Analytics (SQL, Python, Power BI) and Cloud Data Engineering (AWS, Snowflake, Airflow 3, dbt).",
+  "description": "Portfolio of Ao Minh Tâm — Data & Analytics Engineering (SQL, Python, Power BI, AWS, Snowflake, Airflow 3, dbt).",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0c10",
-  "theme_color": "#0a0c10",
+  "background_color": "#0b0d14",
+  "theme_color": "#0b0d14",
   "icons": [
     {
       "src": "/images/icon-192.png",

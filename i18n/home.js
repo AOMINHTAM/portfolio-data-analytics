@@ -297,7 +297,6 @@ window.__I18N_VI__.home = {
   "Open to Data Intern roles (DA / DE / Analytics Engineering), as well as discussions on dbt modeling, cloud ELT, and business analytics.":
     "Sẵn sàng cho các vị trí Thực tập sinh Data (DA / DE / Analytics Engineering), cũng như trao đổi về dbt modeling, cloud ELT và phân tích kinh doanh.",
   "Send Email": "Gửi Email",
-  "Book a coffee chat": "Đặt lịch coffee chat",
   "15 or 30 min": "15 hoặc 30 phút",
   "Professional Network": "Mạng lưới Nghề nghiệp",
   "Code &amp; Case Studies": "Mã nguồn &amp; Case Studies",
