@@ -49,6 +49,8 @@ window.__I18N_VI__["pareto-revenue"] = {
   "Pareto Segment": "Phân nhóm Pareto",
   "Top 80% (Core)": "Top 80% (Cốt lõi)",
   "Bottom 20% (Tail)": "20% Đuôi dài",
+  "Note: Individual SKU net revenue values are rounded to the nearest dollar, so the four displayed rows sum to $1,853,170 vs. the exact $1,853,171 total.":
+    "Lưu ý: Doanh thu ròng từng SKU được làm tròn đến hàng đô-la, nên tổng 4 dòng hiển thị là $1.853.170 so với tổng chính xác $1.853.171.",
 
   "3. Business Insights &amp; Engineering Notes":
     "3. Insight Kinh doanh &amp; Lưu ý Kỹ thuật",

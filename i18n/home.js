@@ -24,7 +24,7 @@ window.__I18N_VI__.home = {
   "of revenue from &lt;29% VIPs": "doanh thu đến từ &lt;29% khách VIP",
   "checkout drop-off": "tỷ lệ rời bỏ ở bước thanh toán",
   "M1 B2C repeat rate": "tỷ lệ mua lại B2C tháng đầu (M1)",
-  "engaged journeys mapped": "hành trình tương tác được phân tích",
+  "engaged sessions mapped": "phiên tương tác được phân tích",
   "lift product bundles": "bundle sản phẩm có độ lift cao",
   "Group A VIPs drive 80% of profit": "khách VIP nhóm A tạo 80% lợi nhuận",
   "of net revenue from 2 of 4 SKUs": "doanh thu ròng đến từ 2 trên 4 SKU",
@@ -168,7 +168,7 @@ window.__I18N_VI__.home = {
     "Chỉ ra điểm nghẽn <strong>66%</strong> rớt đơn khi thanh toán và 1 SKU chuyển đổi cao bị thiếu lượt xem (<strong>10%</strong>).",
   "Separated steep early B2C drop-off (<strong>1%–3%</strong> M1 repeat rate) from B2B restock cycles (<strong>5%–6%</strong> at M5/M8) to time CRM.":
     "Tách độ sụt giảm sớm B2C (tỷ lệ mua lại T1 chỉ <strong>1%–3%</strong>) khỏi chu kỳ nhập lại B2B (<strong>5%–6%</strong> T5/T8) để hẹn lịch CRM.",
-  "Filtered 211k bounces from <strong>1.18M+</strong> pageviews to map <strong>261,231</strong> engaged journeys &amp; repeat paths.":
+  "Filtered 211k bounces from <strong>1.18M+</strong> pageviews to map <strong>261,231</strong> engaged sessions &amp; repeat paths.":
     "Lọc bỏ 211k phiên bounce từ <strong>1,18M+</strong> lượt xem để dựng luồng <strong>261.231</strong> phiên tương tác &amp; mua lặp lại.",
   "Mined <strong>25,728</strong> orders to uncover <strong>4.25x-lift</strong> product bundles for data-backed cross-selling.":
     "Khai phá <strong>25.728</strong> đơn hàng để tìm các combo bán kèm đạt độ nâng tới <strong>4,25 lần</strong> giúp tăng giá trị đơn.",
@@ -217,7 +217,7 @@ window.__I18N_VI__.home = {
 
   "<strong>Problem:</strong> Channel-level metrics couldn't explain how shoppers actually navigated or dropped off between pages.":
     "<strong>Bài toán:</strong> Chỉ số tổng hợp theo kênh không giải thích được khách hàng đã điều hướng qua các trang và rơi rụng ở bước nào.",
-  "<strong>Approach:</strong> Filtered 211k single-page bounces to map <strong>261,231</strong> engaged customer journeys across device &amp; order sequence.":
+  "<strong>Approach:</strong> Filtered 211k single-page bounces to map <strong>261,231</strong> engaged sessions across device &amp; order sequence.":
     "<strong>Cách giải quyết:</strong> Loại bỏ 211k phiên thoát sớm để vẽ hành trình của <strong>261.231</strong> phiên tương tác thực theo thiết bị và thứ tự đơn hàng.",
   "<strong>Business Value:</strong> Flagged mobile checkout UX as the top leak to fix and surfaced 14-day cross-sell paths from Mr. Fuzzy &rarr; Love Bear.":
     "<strong>Giá trị mang lại:</strong> Chỉ ra thanh toán trên mobile là điểm rò rỉ lớn nhất và gợi ý bán chéo sau 14 ngày theo luồng Mr. Fuzzy &rarr; Love Bear.",
