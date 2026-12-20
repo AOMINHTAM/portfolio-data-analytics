@@ -23,11 +23,11 @@ window.__I18N_VI__.home = {
   "dbt-automated ELT": "ELT tự động hóa bằng dbt",
   "of revenue from &lt;29% VIPs": "doanh thu đến từ &lt;29% khách VIP",
   "checkout drop-off": "tỷ lệ rời bỏ ở bước thanh toán",
-  "M1 B2C churn": "churn B2C ở tháng đầu (M1)",
-  "pageviews mapped": "lượt xem trang được phân tích",
+  "M1 B2C repeat rate": "tỷ lệ mua lại B2C tháng đầu (M1)",
+  "engaged journeys mapped": "hành trình tương tác được phân tích",
   "lift product bundles": "bundle sản phẩm có độ lift cao",
-  "accounts drive 80% of profit": "tài khoản tạo ra 80% lợi nhuận",
-  "of net revenue from 2 core SKUs": "doanh thu ròng đến từ 2 SKU cốt lõi",
+  "Group A VIPs drive 80% of profit": "khách VIP nhóm A tạo 80% lợi nhuận",
+  "of net revenue from 2 of 4 SKUs": "doanh thu ròng đến từ 2 trên 4 SKU",
   "dbt models &amp; tests passing": "dbt models &amp; tests đạt 100%",
 
   // Section headings & leads
@@ -166,16 +166,16 @@ window.__I18N_VI__.home = {
     "Chấm dứt giảm giá đại trà bằng cách khoanh vùng <strong>&lt;29%</strong> nhóm VIP tạo <strong>&gt;53%</strong> doanh thu ($3.45M+).",
   "Exposed a <strong>66%</strong> checkout drop-off and a high-converting SKU starved at <strong>10%</strong> catalog views.":
     "Chỉ ra điểm nghẽn <strong>66%</strong> rớt đơn khi thanh toán và 1 SKU chuyển đổi cao bị thiếu lượt xem (<strong>10%</strong>).",
-  "Separated early B2C churn (<strong>1%–3%</strong> M1) from B2B restock cycles (<strong>5%–6%</strong> at M5/M8) to time CRM.":
-    "Tách nhịp rời bỏ sớm B2C (<strong>1%–3%</strong> T1) khỏi chu kỳ nhập lại B2B (<strong>5%–6%</strong> T5/T8) để hẹn lịch CRM.",
-  "Mapped <strong>1.18M+</strong> pageviews to reveal mobile checkout leaks and cross-product repeat paths.":
-    "Dựng bản đồ <strong>1,18M+</strong> lượt xem trang để tìm điểm rớt đơn mobile và luồng mua lại chéo sản phẩm.",
+  "Separated steep early B2C drop-off (<strong>1%–3%</strong> M1 repeat rate) from B2B restock cycles (<strong>5%–6%</strong> at M5/M8) to time CRM.":
+    "Tách độ sụt giảm sớm B2C (tỷ lệ mua lại T1 chỉ <strong>1%–3%</strong>) khỏi chu kỳ nhập lại B2B (<strong>5%–6%</strong> T5/T8) để hẹn lịch CRM.",
+  "Filtered 211k bounces from <strong>1.18M+</strong> pageviews to map <strong>261,231</strong> engaged journeys &amp; repeat paths.":
+    "Lọc bỏ 211k phiên bounce từ <strong>1,18M+</strong> lượt xem để dựng luồng <strong>261.231</strong> phiên tương tác &amp; mua lặp lại.",
   "Mined <strong>25,728</strong> orders to uncover <strong>4.25x-lift</strong> product bundles for data-backed cross-selling.":
     "Khai phá <strong>25.728</strong> đơn hàng để tìm các combo bán kèm đạt độ nâng tới <strong>4,25 lần</strong> giúp tăng giá trị đơn.",
-  "Fixed a 500-gift VIP cap that left <strong>1,754</strong> top-profit accounts (<strong>80%</strong> Profit) unrewarded.":
-    "Khắc phục hạn mức 500 quà khiến <strong>1.754</strong> khách hàng nhóm lợi nhuận cao (<strong>80%</strong> Profit) bị bỏ sót.",
-  "Proved <strong>2 core SKUs</strong> drive <strong>80.4%</strong> of net revenue—exposing stockout &amp; concentration risk.":
-    "Chứng minh <strong>2 SKU lõi</strong> tạo <strong>80,4%</strong> doanh thu ròng—cảnh báo rủi ro đứt hàng và phụ thuộc sản phẩm.",
+  "Found <strong>2,254</strong> Group A VIPs (<strong>80%</strong> Profit) — fixing a 500-gift cap that left <strong>1,754</strong> top accounts unrewarded.":
+    "Xác định <strong>2.254</strong> khách VIP nhóm A (<strong>80%</strong> lợi nhuận) — gỡ hạn mức 500 quà vốn bỏ sót <strong>1.754</strong> tài khoản top.",
+  "Proved <strong>2 of 4 catalog SKUs</strong> drive <strong>80.4%</strong> of net revenue—exposing stockout &amp; concentration risk.":
+    "Chứng minh <strong>2 trên 4 SKU</strong> tạo <strong>80,4%</strong> doanh thu ròng—cảnh báo rủi ro đứt hàng và phụ thuộc sản phẩm.",
   "Built a local DuckDB Star Schema from scratch with Model Contracts, 3 dbt unit tests, incremental <code>delete+insert</code> &amp; SCD2.":
     "Tự dựng Star Schema trên DuckDB từ con số 0 kèm Model Contracts, 3 dbt unit tests, incremental <code>delete+insert</code> &amp; SCD2.",
 
@@ -240,8 +240,8 @@ window.__I18N_VI__.home = {
     "<strong>Bài toán:</strong> Doanh số gộp che khuất tỷ lệ hoàn tiền và rủi ro doanh thu phụ thuộc quá lớn vào một sản phẩm chủ lực.",
   "<strong>Approach:</strong> Deducted refunds across <strong>32,313</strong> orders to rank true Net Revenue and Gross Margin via Pareto 80/20 curves.":
     "<strong>Cách giải quyết:</strong> Khấu trừ hoàn tiền trên <strong>32.313</strong> đơn để xếp hạng Doanh thu ròng và Biên lợi nhuận thực theo đường cong Pareto 80/20.",
-  "<strong>Business Value:</strong> Recommended safety-stock buffers for Top-3 SKUs (<strong>62.0%</strong> on Mr. Fuzzy) and bundling to monetize long-tail items.":
-    "<strong>Giá trị mang lại:</strong> Đề xuất mức tồn kho an toàn cho Top 3 SKU (Mr. Fuzzy chiếm <strong>62,0%</strong>) và gom combo để thúc đẩy nhóm sản phẩm đuôi dài.",
+  "<strong>Business Value:</strong> Recommended safety-stock buffers for Top-2 core SKUs (<strong>62.0%</strong> on Mr. Fuzzy) and bundling to monetize long-tail items.":
+    "<strong>Giá trị mang lại:</strong> Đề xuất mức tồn kho an toàn cho Top 2 SKU cốt lõi (Mr. Fuzzy chiếm <strong>62,0%</strong>) và gom combo để thúc đẩy nhóm sản phẩm đuôi dài.",
 
   "<strong>Problem:</strong> Needed pure AE practice isolating Medallion grain, fan-out fixes, and schema contracts without cloud infrastructure overhead.":
     "<strong>Bài toán:</strong> Cần môi trường luyện tay AE thuần túy về thiết kế grain Medallion, xử lý fan-out và schema contracts mà không bị phân tán bởi hạ tầng cloud.",
