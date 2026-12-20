@@ -149,7 +149,7 @@
             <strong>Denominator &amp; Funnel Definitions (Verified in Code):</strong>
             Each milestone counts deduplicated <code>website_session_id</code>s (<code>groupby.max()</code>) progressing sequentially from <code>/products</code> (<strong>261,231</strong> sessions):
             <em>Mr. Fuzzy</em> (<strong>162,525</strong> PDP &rarr; <strong>69,957</strong> Cart &rarr; <strong>23,861</strong> Order Confirmation, 34.1% Cart-to-Order) vs. <em>Love Bear</em> (<strong>26,033</strong> PDP &rarr; <strong>14,485</strong> Cart &rarr; <strong>4,803</strong> Order Confirmation, 33.2% Cart-to-Order).
-            Sessions landing directly on a PDP without <code>/products</code> are outside this catalog-anchored funnel, and refunds are deducted separately in SKU Net Revenue rather than removed from clickstream progression.
+            Sessions landing directly on a PDP without <code>/products</code> are outside this catalog-anchored funnel, and refunds are deducted separately in SKU Net Revenue rather than removed from clickstream progression. This <code>261,231</code> catalog-session set is identical (<code>0</code> mismatches on raw CSVs) to the <code>261,231</code> engaged (<code>pageviews &gt; 1</code>) session denominator in the User Journey Sankey study.
           </div>
         </div>
 

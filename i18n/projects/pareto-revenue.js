@@ -37,8 +37,8 @@ window.__I18N_VI__["pareto-revenue"] = {
     "2. Phát hiện Chính &amp; Tỷ trọng Đóng góp Tích lũy",
   "Dual-Axis Pareto 80/20 Chart: SKU Net Revenue After Refunds &amp; Cumulative Contribution across 32,313 Maven Fuzzy Factory orders. Click image to zoom.":
     "Biểu đồ Pareto 80/20 hai trục: Doanh thu Ròng sau Hoàn tiền theo SKU &amp; Tỷ trọng Tích lũy trên 32.313 đơn hàng Maven Fuzzy Factory. Bấm vào ảnh để phóng to.",
-  "The Pareto Principle (80/20 Rule) was clearly observed across the 4-SKU, 32,313-order catalog: <strong>2 of 4 SKUs</strong> account for <strong>80.4% of Net Revenue After Refunds</strong> ($1.49M out of $1.85M total).":
-    "Nguyên lý Pareto (Quy tắc 80/20) thể hiện rõ trên danh mục 4 SKU (32.313 đơn hàng): <strong>2 trên 4 SKU</strong> chiếm tới <strong>80,4% Doanh thu Ròng sau Hoàn tiền</strong> ($1,49M trên tổng $1,85M).",
+  "The Pareto Principle (80/20 Rule) was clearly observed across the 4-SKU, 32,313-order catalog: <strong>2 of 4 SKUs</strong> account for <strong>80.4% of Net Revenue After Refunds</strong> ($1,489,183 out of <strong>$1,853,171</strong> net revenue, after deducting <strong>$85,339</strong> in refunds from $1,938,510 gross sales).":
+    "Nguyên lý Pareto (Quy tắc 80/20) thể hiện rõ trên danh mục 4 SKU (32.313 đơn hàng): <strong>2 trên 4 SKU</strong> chiếm tới <strong>80,4% Doanh thu Ròng sau Hoàn tiền</strong> ($1.489.183 trên tổng <strong>$1.853.171</strong> doanh thu ròng, sau khi khấu trừ <strong>$85.339</strong> hoàn tiền từ $1.938.510 doanh thu gộp).",
 
   "Rank": "Hạng",
   "Product Name": "Tên Sản phẩm",
