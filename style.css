@@ -1145,6 +1145,233 @@ body.light-theme .profile-sql-error {
   max-width: 720px;
 }
 
+/* EXPERIENCE TABS & CARDS (STEEL COBALT & CARBON) */
+.exp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.exp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.exp-tab .icon {
+  color: var(--text-muted);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.exp-tab:hover {
+  color: var(--text-main);
+  border-color: var(--border-strong);
+  background: var(--bg-card);
+}
+
+.exp-tab.is-active {
+  background: var(--accent-subtle);
+  border-color: var(--border-focus);
+  color: var(--accent-light);
+  box-shadow: var(--surface-highlight);
+}
+
+.exp-tab.is-active .icon {
+  color: var(--accent-main);
+}
+
+.exp-tab:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+}
+
+.exp-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--bg-card-hover);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-tab.is-active .exp-tab-count {
+  background: rgba(var(--accent-rgb), 0.2);
+  color: var(--accent-light);
+}
+
+.exp-panel[hidden] {
+  display: none;
+}
+
+.exp-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.exp-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--surface-highlight);
+  transition: var(--transition);
+}
+
+.exp-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.exp-logo {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-alt);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.exp-logo--brand {
+  background: var(--accent-subtle);
+  border-color: rgba(var(--accent-rgb), 0.35);
+  color: var(--accent-light);
+}
+
+.exp-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 8px;
+}
+
+.exp-org,
+.exp-org-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.exp-org-link {
+  color: var(--accent-light);
+}
+
+.exp-org-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.exp-sep {
+  color: var(--text-muted);
+}
+
+.exp-role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.exp-badge-current {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: rgba(var(--accent-rgb), 0.14);
+  border: 1px solid rgba(var(--accent-rgb), 0.35);
+  color: var(--accent-light);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.exp-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-desc {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  max-width: 780px;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .exp-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .exp-logo {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+    font-size: 0.72rem;
+  }
+
+  .exp-sep {
+    display: none;
+  }
+
+  .exp-tab {
+    padding: 8px 11px;
+    font-size: 0.82rem;
+  }
+}
+
 /* PROJECT FILTER TABS & LIST */
 .project-filters {
   display: flex;

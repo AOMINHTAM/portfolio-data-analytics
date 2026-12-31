@@ -2,8 +2,8 @@ window.__I18N_VI__ = window.__I18N_VI__ || {};
 
 window.__I18N_VI__.home = {
   // Hero
-  "Open to Data Intern roles &middot; Aspiring Analytics Engineer":
-    "Tìm cơ hội Thực tập Data &middot; Định hướng Analytics Engineer",
+  "Data Engineer Intern @ Reputyze Asia &middot; Aspiring Analytics Engineer":
+    "Data Engineer Intern @ Reputyze Asia &middot; Định hướng Analytics Engineer",
   "Data &amp; Analytics Engineering": "Kỹ thuật Dữ liệu &amp; Phân tích",
   "Ao Minh Tâm &middot; HCMUNRE": "Ao Minh Tâm &middot; HCMUNRE",
   "projects": "dự án",
@@ -36,6 +36,9 @@ window.__I18N_VI__.home = {
     "Tóm tắt hồ sơ nhanh, hoặc truy vấn thông tin theo dạng dữ liệu SQL.",
   "Summary": "Tóm tắt",
   "Query profile (SQL)": "Truy vấn hồ sơ (SQL)",
+  "Experience": "Kinh nghiệm",
+  "Activities": "Hoạt động",
+  "Education": "Học vấn",
   "Education &amp; activities": "Học vấn &amp; hoạt động",
   "Technical skills": "Kỹ năng chuyên môn",
   "Core stack grouped by hands-on depth. Click any skill tag below to filter matching projects.":
@@ -57,7 +60,11 @@ window.__I18N_VI__.home = {
   "<strong>Languages:</strong> Native Vietnamese | Intermediate English.":
     "<strong>Ngôn ngữ:</strong> Tiếng Việt (Bản ngữ) | Tiếng Anh (Trung cấp).",
 
-  // Education & Activities
+  // Experience, Activities & Education
+  "Current": "Hiện tại",
+  "Jan 2027 – Present": "01/2027 – Hiện tại",
+  "Data Engineer Intern supporting data pipeline engineering, relational database workflows, and platform data reliability.":
+    "Thực tập sinh Data Engineer hỗ trợ xây dựng pipeline dữ liệu, quy trình cơ sở dữ liệu quan hệ và độ tin cậy dữ liệu nền tảng.",
   "2024 – Expected 2028": "2024 – Dự kiến 2028",
   "Ho Chi Minh City University of Natural Resources and Environment (HCMUNRE)":
     "Đại học Tài nguyên và Môi trường TP. Hồ Chí Minh (HCMUNRE)",

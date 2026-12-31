@@ -18,6 +18,7 @@ window.__I18N_VI__.titles = {
 window.__I18N_VI__.common = {
   // Navbar (Home + Case Study pages)
   "About": "Giới thiệu",
+  "Experience": "Kinh nghiệm",
   "Background": "Học vấn",
   "Tech stack": "Kỹ năng",
   "Projects": "Dự án",

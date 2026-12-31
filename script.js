@@ -1011,6 +1011,12 @@ let updateScrollProgress = function () {};
     ".timeline-date",
     ".timeline-role",
     ".timeline-desc",
+    ".exp-tab-label",
+    ".exp-org",
+    ".exp-role",
+    ".exp-badge-current",
+    ".exp-date span",
+    ".exp-desc",
     ".pipeline-pulse-title",
     ".pipeline-pulse-link",
     ".skill-card .card-sub",
@@ -3100,6 +3106,16 @@ let updateScrollProgress = function () {};
           "S3 · SQS · CloudFormation · Redshift",
           "Applied FCJ cloud patterns to build an event-driven, idempotent ELT pipeline processing 99,441 Olist orders at $0 idle compute.",
         ],
+        [
+          3,
+          "Jan 2027 – Present",
+          2027,
+          "Internship",
+          "Data Engineer Intern",
+          "Reputyze Asia",
+          "Data Pipelines · PostgreSQL · Reliability",
+          "Incoming Data Engineer Intern supporting data pipeline engineering, relational database workflows, and platform data reliability.",
+        ],
       ],
     },
     {
@@ -3741,4 +3757,33 @@ let updateScrollProgress = function () {};
   renderSchemaDrawer();
   applyPreset("candidate", { track: false });
   checkSqlDeepLink();
+})();
+
+// --- EXPERIENCE CATEGORY TABS ---
+(function initExperienceTabs() {
+  const tabs = Array.from(document.querySelectorAll(".exp-tab[data-exp-tab]"));
+  const panels = Array.from(document.querySelectorAll(".exp-panel[data-exp-panel]"));
+  if (!tabs.length || !panels.length) return;
+
+  function activateTab(tabKey) {
+    tabs.forEach((tab) => {
+      const isMatch = tab.dataset.expTab === tabKey;
+      tab.classList.toggle("is-active", isMatch);
+      tab.setAttribute("aria-selected", isMatch ? "true" : "false");
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.dataset.expPanel !== tabKey;
+    });
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener("click", () => activateTab(tab.dataset.expTab));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const nextIdx = (idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[nextIdx].focus();
+      activateTab(tabs[nextIdx].dataset.expTab);
+    });
+  });
 })();
