@@ -1269,6 +1269,29 @@ body.light-theme .profile-sql-error {
   color: var(--accent-light);
 }
 
+.exp-logo--img {
+  padding: 5px;
+  overflow: hidden;
+}
+
+.exp-logo--img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.exp-logo--light {
+  background: #ffffff;
+  border-color: rgba(17, 24, 39, 0.12);
+}
+
+.exp-logo--aws {
+  padding: 0;
+  background: #232f3e;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
 .exp-body {
   min-width: 0;
   flex: 1;
@@ -1282,24 +1305,13 @@ body.light-theme .profile-sql-error {
   margin-bottom: 8px;
 }
 
-.exp-org,
-.exp-org-link {
+.exp-org {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--text-main);
-  text-decoration: none;
-}
-
-.exp-org-link {
-  color: var(--accent-light);
-}
-
-.exp-org-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .exp-sep {
