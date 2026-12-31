@@ -39,7 +39,6 @@ window.__I18N_VI__.home = {
   "Experience": "Kinh nghiệm",
   "Activities": "Hoạt động",
   "Education": "Học vấn",
-  "Education &amp; activities": "Học vấn &amp; hoạt động",
   "Technical skills": "Kỹ năng chuyên môn",
   "Core stack grouped by hands-on depth. Click any skill tag below to filter matching projects.":
     "Công nghệ cốt lõi chia theo mức độ thực hành. Bấm vào từng kỹ năng để lọc các dự án áp dụng.",
@@ -301,8 +300,8 @@ window.__I18N_VI__.home = {
     "Đóng góp lại qua việc <strong>chia sẻ tri thức mở</strong> và các case study thực tiễn, góp phần xây dựng cộng đồng dữ liệu Việt Nam ngày càng vững mạnh.",
 
   // Contact
-  "Open to Data Intern roles (DA / DE / Analytics Engineering), as well as discussions on dbt modeling, cloud ELT, and business analytics.":
-    "Sẵn sàng cho các vị trí Thực tập sinh Data (DA / DE / Analytics Engineering), cũng như trao đổi về dbt modeling, cloud ELT và phân tích kinh doanh.",
+  "Currently a Data Engineer Intern @ Reputyze Asia — happy to connect on Analytics Engineering, dbt modeling, cloud ELT, and business analytics.":
+    "Hiện là Data Engineer Intern tại Reputyze Asia — rất vui được kết nối và trao đổi về Analytics Engineering, dbt modeling, cloud ELT và phân tích kinh doanh.",
   "Send Email": "Gửi Email",
   "15 or 30 min": "15 hoặc 30 phút",
   "Professional Network": "Mạng lưới Nghề nghiệp",

@@ -1305,6 +1305,19 @@ body.light-theme .profile-sql-error {
   margin-bottom: 8px;
 }
 
+.exp-head--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.exp-subline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
 .exp-org {
   display: inline-flex;
   align-items: center;
